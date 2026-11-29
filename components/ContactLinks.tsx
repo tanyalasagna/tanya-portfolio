@@ -26,8 +26,13 @@ const sparkleIcon = (
 
 const baseCls = 'text-[var(--accent)] transition-colors duration-150';
 
-export default function ContactLinks({ sizeCls = 'text-[18px]', stacked = false }: { sizeCls?: string; stacked?: boolean }) {
+// `quiet` gives both links the same emphasis as the "more" link in the bio: normal weight and the bio's grey, underlined.
+// It is used on desktop; phones keep the bold look.
+export default function ContactLinks({ sizeCls = 'text-[18px]', stacked = false, quiet = false }: { sizeCls?: string; stacked?: boolean; quiet?: boolean }) {
   const [copied, setCopied] = useState(false);
+
+  const underlineCls = 'underline decoration-[1.5px] decoration-current hover:no-underline';
+  const style = quiet ? { ...linkStyle, fontWeight: 400, color: 'var(--text-muted)', opacity: 0.8 } : linkStyle;
 
   const handleCopy = () => {
     navigator.clipboard.writeText('tanyabsingh25@gmail.com').then(() => {
@@ -43,8 +48,8 @@ export default function ContactLinks({ sizeCls = 'text-[18px]', stacked = false 
     >
       <button
         onClick={handleCopy}
-        className={`${sizeCls} underline-offset-[4px] cursor-pointer px-[2px] -mx-[2px] rounded-[2px] ${baseCls} ${copied ? '' : 'underline decoration-[1.5px] decoration-current hover:no-underline'}`}
-        style={linkStyle}
+        className={`${sizeCls} underline-offset-[4px] cursor-pointer px-[2px] -mx-[2px] rounded-[2px] ${baseCls} ${copied ? '' : underlineCls}`}
+        style={style}
         data-cuelume-tap=""
         data-cuelume-emphasis="subtle"
       >
@@ -55,8 +60,8 @@ export default function ContactLinks({ sizeCls = 'text-[18px]', stacked = false 
         href="https://www.linkedin.com/in/tanya-singh2735/"
         target="_blank"
         rel="noopener noreferrer"
-        className={`${sizeCls} decoration-[1.5px] decoration-current underline-offset-[4px] underline hover:no-underline px-[2px] -mx-[2px] rounded-[2px] ${baseCls}`}
-        style={linkStyle}
+        className={`${sizeCls} underline-offset-[4px] ${underlineCls} px-[2px] -mx-[2px] rounded-[2px] ${baseCls}`}
+        style={style}
         data-cuelume-tap=""
         data-cuelume-emphasis="subtle"
       >

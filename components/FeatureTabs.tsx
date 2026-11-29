@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import SparklePrompt from './SparklePrompt';
+import HintPrompt from './HintPrompt';
 import { Pause, Play } from 'lucide-react';
 
 type Feature = { label: string; lead?: string; body: string; src: string };
@@ -82,7 +82,7 @@ export default function FeatureTabs({ items }: { items: Feature[] }) {
 
   return (
     <div className="mb-10">
-      <SparklePrompt className="mb-3">View each feature by selecting a tab below.</SparklePrompt>
+      <HintPrompt className="mb-3">View each feature by selecting a tab below</HintPrompt>
       <div
         role="tablist"
         aria-label="Sift features"

@@ -141,8 +141,8 @@ export default function LeftPanel() {
           <div style={{ opacity: 0.8 }}>
           <p className="leading-normal" style={{ color: 'var(--text-muted)', fontSize: '17px', marginBottom: `${blockGap}px` }}>
             Hi! I&rsquo;m a product designer with a background in content. I&rsquo;ve worked with agency clients at{' '}
-            <a href="https://www.tossthe.co.in/company/about-us/" data-cuelume-tap="" data-cuelume-emphasis="subtle" target="_blank" rel="noopener noreferrer" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit underline hover:no-underline px-[2px] -mx-[2px] rounded-[2px]">Toss the Coin{externalIcon}</a>,{' '}
-            <span style={{ whiteSpace: 'nowrap' }}>in&#8209;house</span> teams at <a href="https://ankogcc.com/" data-cuelume-tap="" data-cuelume-emphasis="subtle" target="_blank" rel="noopener noreferrer" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit underline hover:no-underline px-[2px] -mx-[2px] rounded-[2px]">Anko{externalIcon}</a>, and <Link href="/resume" data-cuelume-navigate="" data-cuelume-emphasis="subtle" className="underline decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit hover:no-underline px-[2px] -mx-[2px] rounded-[2px]">more</Link>.
+            <a href="https://www.tossthe.co.in/company/about-us/" data-cuelume-tap="" data-cuelume-emphasis="subtle" target="_blank" rel="noopener noreferrer" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline hover:underline px-[2px] -mx-[2px] rounded-[2px]">Toss the Coin{externalIcon}</a>,{' '}
+            <span style={{ whiteSpace: 'nowrap' }}>in&#8209;house</span> teams at <a href="https://ankogcc.com/" data-cuelume-tap="" data-cuelume-emphasis="subtle" target="_blank" rel="noopener noreferrer" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline hover:underline px-[2px] -mx-[2px] rounded-[2px]">Anko{externalIcon}</a>, and <Link href="/resume" data-cuelume-navigate="" data-cuelume-emphasis="subtle" className="underline decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit hover:no-underline px-[2px] -mx-[2px] rounded-[2px]">more</Link>.
           </p>
           </div>
 
@@ -162,7 +162,7 @@ export default function LeftPanel() {
             }}>
               Say hi:
             </span>
-            <ContactLinks sizeCls="text-[17px]" />
+            <ContactLinks sizeCls="text-[17px]" quiet />
           </div>
         </>
       )}
@@ -210,8 +210,9 @@ export default function LeftPanel() {
                 <span
                   aria-hidden
                   style={{
-                    display: 'inline-block', width: 20, height: 20, flexShrink: 0,
-                    backgroundColor: 'var(--text)',
+                    display: 'inline-block', width: 16, height: 16, flexShrink: 0,
+                    // the same grey as the text on either side of it, and a little smaller than the sparkle between "Copy email" and "LinkedIn"
+                    backgroundColor: 'var(--text-muted)', opacity: 0.6,
                     WebkitMaskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")',
                     maskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")',
                     WebkitMaskSize: 'contain', maskSize: 'contain',

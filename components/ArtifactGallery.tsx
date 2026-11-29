@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { PixelPill } from './PixelEdge';
-import SparklePrompt from './SparklePrompt';
+import HintPrompt from './HintPrompt';
 import LazyImg from './LazyImg';
 
 const BORDER = '0.5px solid var(--text)';
@@ -63,7 +63,7 @@ export default function ArtifactGallery({ images, columns = 3, prompt = 'Click a
 
   return (
     <>
-      {prompt && <SparklePrompt className="mb-4">{prompt}</SparklePrompt>}
+      {prompt && <HintPrompt className="mb-4">{prompt}</HintPrompt>}
       <div className={`grid grid-cols-1 ${columns === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'} gap-3 items-start`}>
         {images.map(thumb)}
       </div>

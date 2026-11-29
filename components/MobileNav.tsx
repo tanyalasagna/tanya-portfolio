@@ -164,7 +164,15 @@ export default function MobileNav() {
                 {/* Row 2: year + colophon */}
                 <div className="text-[15px] sm:text-[16px]" style={{ color: 'var(--text-muted)', fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', fontWeight: 400, display: 'flex', alignItems: 'center', gap: '5px' }}>
                   <span>2026</span>
-                  <img src="/images/Chunky Black Pixel Sparkle Icon (1).png" alt="" aria-hidden width="20" height="20" style={{ flexShrink: 0 }} />
+                  <span
+                    aria-hidden
+                    style={{
+                      display: 'inline-block', width: 16, height: 16, flexShrink: 0,
+                      backgroundColor: 'var(--text-muted)', // the same colour as the text on either side of it
+                      WebkitMaskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")', maskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")',
+                      WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center',
+                    }}
+                  />
                   <button
                     onClick={e => { e.stopPropagation(); play(colophonOpen ? 'close' : 'open', { theme: 'bubble', emphasis: 'subtle' }); setColophonOpen(v => !v); }}
                     aria-expanded={colophonOpen}

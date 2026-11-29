@@ -232,11 +232,20 @@ function Thumbnail({ project }: { project: Project }) {
           </p>
           </Link>
           <p className="text-[15px] lg:text-[18px]" style={{ lineHeight: 1.2, display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '5px' }}>
-            {[project.tags.join(', '), ...(project.description ? project.description.split(' \\ ') : [])].map((part, i, arr) => (
+            {/* Under the thumbnails only the year shows: whatever comes before the last comma ("Graduate capstone," and so on) is left off. The case study pages keep the full text. */}
+            {[project.tags.join(', ').split(',').pop()!.trim(), ...(project.description ? project.description.split(' \\ ') : [])].map((part, i, arr) => (
               <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                 <span style={{ color: i === 0 ? 'var(--text)' : 'var(--text-muted)', fontStyle: 'normal', fontFamily: i === 0 ? 'var(--font-dm-sans)' : undefined, opacity: 0.8 }}>{part}</span>
                 {i < arr.length - 1 && (
-                  <span aria-hidden style={{ color: 'var(--text-muted)', opacity: 0.8 }}>{'\\'}</span>
+                  // The site's pixel sparkle between the tags: 20px like the one between "Copy email" and "LinkedIn", in the tags' own grey
+                  <span
+                    aria-hidden
+                    style={{
+                      display: 'inline-block', width: 20, height: 20, flexShrink: 0, backgroundColor: 'var(--text-muted)', opacity: 0.8,
+                      WebkitMaskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")', maskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")',
+                      WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center',
+                    }}
+                  />
                 )}
               </span>
             ))}
