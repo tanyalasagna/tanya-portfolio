@@ -62,7 +62,7 @@ export default function AboutHoverLine() {
 
   // The phrase is highlighted while its pictures are showing (hovered with a mouse, tapped on a phone)
   const marked = (w: Exclude<Which, null>): React.CSSProperties => ({
-    background: open === w ? 'color-mix(in srgb, var(--ink) 13%, transparent)' : 'transparent',
+    background: open === w ? '#FBEFB0' : 'transparent', // a pale butter yellow, light enough that the dark text stays crisp
     transition: 'background-color 200ms ease',
     padding: '1px 3px', margin: '-1px -3px', borderRadius: 3,
     WebkitBoxDecorationBreak: 'clone', boxDecorationBreak: 'clone',

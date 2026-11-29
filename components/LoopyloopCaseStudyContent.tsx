@@ -155,7 +155,7 @@ export default function LoopyloopCaseStudyContent() {
                 <p className={pColCls} style={pStyle}>
                   As an avid crocheter, I&rsquo;d seen friends struggle to turn inspiration into actual projects. Finding ideas was easy; sourcing materials, learning techniques, and navigating multiple platforms wasn&rsquo;t.
                 </p>
-                <p className={`${pColCls} pl-4`} style={{ ...pStyle, borderLeft: '2px solid var(--text)' }}>
+                <p className={`${pColCls} pl-4`} style={{ ...pStyle, borderLeft: '1.5px dotted var(--text)' }}>
                   Pinterest offered inspiration, retailers sold supplies, and Etsy connected buyers and sellers. But the journey from inspiration to making remains fragmented.
                 </p>
                 <p className={pColCls} style={{ ...pStyle, marginBottom: 0 }}>
@@ -212,7 +212,7 @@ export default function LoopyloopCaseStudyContent() {
               <p className={pColCls} style={pStyle}>
                 To explore what happened beyond purchasing supplies, the team ran a participatory workshop with a simple prompt:
               </p>
-              <p className={`${pColCls} pl-4`} style={{ ...pStyle, borderLeft: '2px solid var(--text)' }}>
+              <p className={`${pColCls} pl-4`} style={{ ...pStyle, borderLeft: '1.5px dotted var(--text)' }}>
                 Here&rsquo;s a sweater. Show us how you&rsquo;d make it.
               </p>
             </div>
@@ -278,7 +278,7 @@ export default function LoopyloopCaseStudyContent() {
             </div>
 
             <div className="mt-10">
-              <div className="md:w-[85%] pl-4" style={{ borderLeft: '2px solid var(--text)' }}>
+              <div className="md:w-[85%] pl-4" style={{ borderLeft: '1.5px dotted var(--text)' }}>
                 <IterationTitle>Nowhere to save the results</IterationTitle>
                 <p className={pColCls} style={pStyle}>
                   Testers liked the Material Identifier but had no way to keep the lists it generated.
@@ -302,7 +302,7 @@ export default function LoopyloopCaseStudyContent() {
             </div>
 
             <div className="mt-16">
-              <div className="md:w-[85%] pl-4" style={{ borderLeft: '2px solid var(--text)' }}>
+              <div className="md:w-[85%] pl-4" style={{ borderLeft: '1.5px dotted var(--text)' }}>
                 <IterationTitle>The blank-page problem</IterationTitle>
                 <p className={pColCls} style={pStyle}>
                   The Pattern Writing Tool initially left testers unsure where to begin or how to use its shortcuts.

@@ -71,7 +71,7 @@ export default async function CaseStudyPage({ params }: Props) {
               </div>
               <div className="text-[15px] sm:text-[16px] lg:text-[18px]" style={{ color: 'var(--text)', fontFamily: 'var(--font-dm-sans), sans-serif', lineHeight: 1.5 }}>
                 <p style={{ margin: '0 0 12px' }}>
-                  LoopyLoop was designed as a complete marketplace where fiber artists could buy, sell, and manage their creative projects. <span style={{ fontWeight: 600 }}>This case study highlights two flagship features: the <em>Material Identifier</em> and <em>Pattern Writing Tool</em>.</span>
+                  LoopyLoop was designed as a complete marketplace where fiber artists could buy, sell, and manage their creative projects. <span style={{ fontWeight: 500 }}>This case study highlights two flagship features: the <em>Material Identifier</em> and <em>Pattern Writing Tool</em>.</span>
                 </p>
                 <p style={{ margin: 0 }}>
                   For a closer look at the rest of the platform, <ReachOutLink topic="LoopyLoop">feel free to reach out</ReachOutLink>

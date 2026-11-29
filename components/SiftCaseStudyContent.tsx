@@ -188,7 +188,7 @@ export default function SiftCaseStudyContent() {
             '/images/sift/process-notes-2.webp',
           ]} />
           <div className="lg:flex lg:items-start lg:gap-8 mt-[72px] mb-6">
-            <p className="mb-4 lg:mb-0 lg:w-[288px] lg:flex-none pl-4 text-[20px] sm:text-[22px] lg:text-[24px] leading-snug font-bold" style={{ ...pDark, borderLeft: '2px solid var(--text)' }}>Four findings shaped how I<br className="hidden lg:block" /> approached Sift:</p>
+            <p className="mb-4 lg:mb-0 lg:w-[288px] lg:flex-none pl-4 text-[20px] sm:text-[22px] lg:text-[24px] leading-snug font-bold" style={{ ...pDark, borderLeft: '1.5px dotted var(--text)' }}>Four findings shaped how I<br className="hidden lg:block" /> approached Sift:</p>
             <FindingAccordion
               className="lg:flex-1 lg:min-w-0"
               items={[
@@ -200,7 +200,7 @@ export default function SiftCaseStudyContent() {
             />
           </div>
 
-          <p className="mb-4 mt-[72px] pl-4 text-[19px] sm:text-[20px] lg:text-[22px] font-bold" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)', borderLeft: '2px solid var(--text)' }}>Who is Sift for?</p>
+          <p className="mb-4 mt-[72px] pl-4 text-[19px] sm:text-[20px] lg:text-[22px] font-bold" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)', borderLeft: '1.5px dotted var(--text)' }}>Who is Sift for?</p>
           <div className="lg:w-[88%] xl:w-[75%] lg:ml-auto">
             <Persona />
           </div>
@@ -209,7 +209,7 @@ export default function SiftCaseStudyContent() {
               The takeaway sits in the same left column, bottom-aligned with the table's bottom edge.
               Source order (heading, table, takeaway) is also the phone order. */}
           <div className="mt-[72px] lg:grid lg:grid-cols-[288px_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-8">
-            <div className="mb-4 lg:mb-0 pl-4 lg:col-start-1 lg:row-start-1" style={{ borderLeft: '2px solid var(--text)' }}>
+            <div className="mb-4 lg:mb-0 pl-4 lg:col-start-1 lg:row-start-1" style={{ borderLeft: '1.5px dotted var(--text)' }}>
               <p className="text-[19px] sm:text-[20px] lg:text-[22px] font-bold" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}>Why current tools aren&rsquo;t enough:</p>
             </div>
             <div className="lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:min-w-0">

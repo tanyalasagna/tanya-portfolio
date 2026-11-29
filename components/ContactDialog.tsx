@@ -99,7 +99,7 @@ export default function ReachOutLink({ topic, children }: { topic: string; child
         ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
-        className="underline hover:no-underline decoration-[1.5px] underline-offset-[4px]"
+        className="no-underline hover:underline decoration-[1.5px] underline-offset-[4px]"
         style={{ border: 0, background: 'none', padding: 0, margin: 0, font: 'inherit', fontWeight: 700, color: 'inherit', cursor: 'pointer' }}
         aria-haspopup="dialog"
         data-cuelume-open=""
