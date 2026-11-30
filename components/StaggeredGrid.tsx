@@ -237,11 +237,11 @@ function Thumbnail({ project }: { project: Project }) {
               <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                 <span style={{ color: i === 0 ? 'var(--text)' : 'var(--text-muted)', fontStyle: 'normal', fontFamily: i === 0 ? 'var(--font-dm-sans)' : undefined, opacity: 0.8 }}>{part}</span>
                 {i < arr.length - 1 && (
-                  // The site's pixel sparkle between the tags: 20px like the one between "Copy email" and "LinkedIn", in the tags' own grey
+                  // The site's pixel sparkle between the tags: 20px like the one between "Copy email" and "LinkedIn", in the same dark colour as that one
                   <span
                     aria-hidden
                     style={{
-                      display: 'inline-block', width: 20, height: 20, flexShrink: 0, backgroundColor: 'var(--text-muted)', opacity: 0.8,
+                      display: 'inline-block', width: 20, height: 20, flexShrink: 0, backgroundColor: 'var(--text)',
                       WebkitMaskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")', maskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")',
                       WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center',
                     }}

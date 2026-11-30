@@ -15,8 +15,8 @@ const sparkleIcon = (
   <span
     aria-hidden
     style={{
-      display: 'inline-block', width: 20, height: 20, flexShrink: 0,
-      backgroundColor: 'var(--text)',
+      display: 'inline-block', width: 16, height: 16, flexShrink: 0,
+      backgroundColor: 'var(--text-muted)', opacity: 0.6, // the same size and grey as the sparkle between "2026" and "View colophon"
       WebkitMaskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")',
       maskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")',
       WebkitMaskSize: 'contain', maskSize: 'contain',
