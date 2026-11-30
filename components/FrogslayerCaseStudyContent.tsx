@@ -107,7 +107,7 @@ export default function FrogslayerCaseStudyContent() {
                 <div className="w-[64%] sm:w-[46%] lg:w-full relative mt-9 lg:mt-24 lg:translate-x-5">
                   {/* Logo on a rounded light-grey pill, sitting just above the top right corner of the first photo, overlapping it slightly */}
                   <div className="absolute z-10" style={{ right: 'calc(18% - 40px)', top: -34 }}>
-                    <div className="px-3 py-1.5 lg:px-4 lg:py-2" style={{ borderRadius: 999, background: '#F0F0EE', transform: 'rotate(2deg)' }}>
+                    <div className="px-3 py-1.5 lg:px-4 lg:py-2" style={{ borderRadius: 999, background: '#F0F0EE', border: '1px solid color-mix(in srgb, var(--ink) 18%, transparent)', transform: 'rotate(2deg)' }}>
                       <LazyImg src="/images/frogslayer/logo.png" alt="Frogslayer" className="w-[68px] sm:w-[84px] lg:w-[120px]" style={{ height: 'auto' }} />
                     </div>
                   </div>
