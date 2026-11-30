@@ -67,7 +67,8 @@ function Rail({
   );
 }
 
-export default function HookSidebar() {
+// `plain` is the phone menu: every item in the dark text colour and nothing bold (the line alone marks the current page)
+export default function HookSidebar({ plain = false }: { plain?: boolean }) {
   const pathname = usePathname();
   const listRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
@@ -143,9 +144,9 @@ export default function HookSidebar() {
               onBlur={() => setFocusInside(false)}
               className="text-[15px] sm:text-[16px] lg:text-[17px]"
               style={{
-                color: isActive ? 'var(--text)' : 'var(--text-muted)',
+                color: isActive || plain ? 'var(--text)' : 'var(--text-muted)',
                 fontFamily: 'var(--font-dm-sans)',
-                fontWeight: isActive ? 700 : 400,
+                fontWeight: isActive && !plain ? 700 : 400,
                 transition: 'color 180ms ease',
                 display: 'block',
                 paddingLeft: '30px',
@@ -157,7 +158,7 @@ export default function HookSidebar() {
               <span
                 onMouseEnter={() => { setHoverIndex(index); setPointerInside(true); }}
                 onMouseLeave={() => setPointerInside(false)}
-                className="hover:font-bold"
+                className={plain ? undefined : 'hover:font-bold'}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',

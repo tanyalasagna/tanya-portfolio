@@ -147,7 +147,7 @@ export default function MobileNav() {
 
             {/* Nav */}
             <div className="mb-8" style={{ opacity: colophonOpen ? 0 : 1, transition: 'opacity 200ms ease' }}>
-              <HookSidebar />
+              <HookSidebar plain />
             </div>
 
             <div className="mb-8" style={{ borderTop: '1px dashed color-mix(in srgb, var(--ink) 22%, transparent)' }} />
@@ -159,16 +159,16 @@ export default function MobileNav() {
                 {/* Row 1: clock */}
                 {/* The colophon pop-up covers this row; fade it so nothing peeks out around the pop-up */}
                 <div style={{ opacity: colophonOpen ? 0 : 1, transition: 'opacity 200ms ease' }}>
-                  <LiveClock sizeCls="text-[15px] sm:text-[16px]" />
+                  <LiveClock sizeCls="text-[15px] sm:text-[16px]" color="var(--text)" />
                 </div>
                 {/* Row 2: year + colophon */}
-                <div className="text-[15px] sm:text-[16px]" style={{ color: 'var(--text-muted)', fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', fontWeight: 400, display: 'flex', alignItems: 'center', gap: '5px' }}>
+                <div className="text-[15px] sm:text-[16px]" style={{ color: 'var(--text)', fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', fontWeight: 400, display: 'flex', alignItems: 'center', gap: '5px' }}>
                   <span>2026</span>
                   <span
                     aria-hidden
                     style={{
                       display: 'inline-block', width: 16, height: 16, flexShrink: 0,
-                      backgroundColor: 'var(--text-muted)', // the same colour as the text on either side of it
+                      backgroundColor: 'var(--text)', // the same dark as the text on either side of it
                       WebkitMaskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")', maskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")',
                       WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center',
                     }}
@@ -186,7 +186,7 @@ export default function MobileNav() {
               </div>
               {/* Right column: Copy email (row 1) + LinkedIn (row 2), right-aligned */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'flex-end' }}>
-                <ContactLinks sizeCls="text-[15px] sm:text-[16px]" stacked />
+                <ContactLinks sizeCls="text-[15px] sm:text-[16px]" stacked dark />
               </div>
             </div>
 
@@ -203,7 +203,7 @@ export default function MobileNav() {
                 {colophonLines.map((line, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
                   <span aria-hidden style={{ flex: 'none', marginTop: '0px' }}><PixelNumber n={i + 1} size={20} /></span>
-                  <p className="text-[15px] sm:text-[16px]" style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontStyle: 'normal', color: 'var(--text-muted)', opacity: 0.8, lineHeight: 1.4 }}>
+                  <p className="text-[15px] sm:text-[16px]" style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontStyle: 'normal', color: 'var(--text)', lineHeight: 1.4 }}>
                     {line.before}
                     {line.links.map((lk, j) => (
                       <span key={j}>

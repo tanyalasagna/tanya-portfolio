@@ -162,7 +162,7 @@ export default function LeftPanel() {
             }}>
               Say hi:
             </span>
-            <ContactLinks sizeCls="text-[17px]" quiet />
+            <ContactLinks sizeCls="text-[17px]" />
           </div>
         </>
       )}

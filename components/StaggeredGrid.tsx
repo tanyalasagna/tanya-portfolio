@@ -302,7 +302,7 @@ export default function StaggeredGrid() {
   return (
     <>
       {/* Mobile: single column, 16px padding aligns with wordmark */}
-      <div className="md:hidden px-4 pt-12 pb-20">
+      <div className="md:hidden px-4 pt-10 pb-20">
         <div ref={mobileRef} style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
           {projects.map((p) => (
             <div key={p.slug} style={{ opacity: 0 }}>
@@ -313,7 +313,7 @@ export default function StaggeredGrid() {
       </div>
 
       {/* Tablet: two columns, 16px padding aligns with wordmark, no stagger offset */}
-      <div className="hidden md:block lg:hidden px-4 pt-12 pb-20">
+      <div className="hidden md:block lg:hidden px-4 pt-10 pb-20">
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', alignItems: 'start' }}>
           <div ref={tabletL} style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
             {leftCol.map((p) => (

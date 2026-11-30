@@ -4,7 +4,9 @@ import { ArrowUpRight } from 'lucide-react';
 
 const linkStyle = {
   fontFamily: 'var(--font-dm-sans)',
-  fontWeight: 600,
+  fontWeight: 400,
+  color: 'var(--text-muted)',
+  opacity: 0.8,
 };
 
 const externalIcon = <ArrowUpRight size={12} strokeWidth={1.75} style={{ display: 'inline', verticalAlign: 'middle', position: 'relative', top: '-1px', marginLeft: '2px' }} aria-hidden />;
@@ -26,14 +28,12 @@ const sparkleIcon = (
 
 const baseCls = 'text-[var(--accent)] transition-colors duration-150';
 
-// `quiet` gives both links the same emphasis as the "more" link in the bio: normal weight and the bio's grey, underlined.
-// It is used on desktop; phones keep the bold look.
-export default function ContactLinks({ sizeCls = 'text-[18px]', stacked = false, quiet = false }: { sizeCls?: string; stacked?: boolean; quiet?: boolean }) {
+// Both links have the same emphasis as the "more" link in the bio: normal weight and the bio's grey, underlined. `dark` (the phone menu) uses the full dark text colour instead.
+export default function ContactLinks({ sizeCls = 'text-[18px]', stacked = false, dark = false, alignStart = false }: { sizeCls?: string; stacked?: boolean; dark?: boolean; alignStart?: boolean }) {
   const [copied, setCopied] = useState(false);
 
   const underlineCls = 'underline decoration-[1.5px] decoration-current hover:no-underline';
-  const style = quiet ? { ...linkStyle, fontWeight: 400, color: 'var(--text-muted)', opacity: 0.8 } : linkStyle;
-
+  const style = dark ? { ...linkStyle, color: 'var(--text)', opacity: 1 } : linkStyle;
   const handleCopy = () => {
     navigator.clipboard.writeText('tanyabsingh25@gmail.com').then(() => {
       setCopied(true);
@@ -43,7 +43,7 @@ export default function ContactLinks({ sizeCls = 'text-[18px]', stacked = false,
 
   return (
     <span
-      className={stacked ? 'inline-flex flex-col items-end self-start' : 'inline-flex items-center self-start'}
+      className={stacked ? `inline-flex flex-col self-start ${alignStart ? 'items-start' : 'items-end'}` : 'inline-flex items-center self-start'}
       style={{ gap: stacked ? '6px' : '5px' }}
     >
       <button
