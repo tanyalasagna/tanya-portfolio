@@ -153,7 +153,7 @@ export default function ReachOutLink({ topic, children }: { topic: string; child
             {status === 'sent' ? (
               <div style={{ padding: '8px 0 12px', fontFamily: 'var(--font-dm-sans), sans-serif', color: 'var(--bg)' }}>
                 <p className="text-[20px] sm:text-[22px]" style={{ margin: '0 0 8px', fontWeight: 700 }}>Thanks, your message is on its way.</p>
-                <p className="text-[15px] sm:text-[16px] lg:text-[18px]" style={{ margin: 0, lineHeight: 1.5 }}>I&rsquo;ll reply to the email address you gave.</p>
+                <p className="text-[15px] sm:text-[16px] lg:text-[18px]" style={{ margin: 0, lineHeight: 1.5 }}>I&rsquo;ll reply as soon as I can.</p>
               </div>
             ) : (
               <form onSubmit={submit} noValidate>
