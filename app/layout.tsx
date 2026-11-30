@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 import Link from 'next/link';
 import './globals.css';
 
@@ -61,6 +62,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </main>
 
         </ThemeProvider>
+        {/* Vercel Web Analytics: counts visits on the deployed site (switch it on under Analytics in the Vercel project) */}
+        <Analytics />
       </body>
     </html>
   );
