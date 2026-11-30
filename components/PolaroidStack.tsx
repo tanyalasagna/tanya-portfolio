@@ -61,8 +61,8 @@ export default function PolaroidStack({ photos }: { photos: Photo[] }) {
         return (
           <div
             key={p.src}
-            // On a phone the prints are bigger and overlap more (38% wide, 14% overlap), so the stack still fits; from tablet up they are 23.5% wide with a 6% overlap
-            className={`w-[38%] md:w-[23.5%] ${i === 0 ? 'ml-0' : 'ml-[-14%] md:ml-[-6%]'}`}
+            // On a phone the prints are bigger and overlap more (38% wide, 14% overlap), so the stack still fits; from tablet up they are 33.6% of the centred column with an 8.6% overlap
+            className={`w-[38%] md:w-[33.6%] ${i === 0 ? 'ml-0' : 'ml-[-14%] md:ml-[-8.6%]'}`}
             style={{ flex: 'none', position: 'relative', zIndex: isHovered ? 10 : i + 1 }}
             tabIndex={0}
             onPointerDown={e => { pointerType.current = e.pointerType; }}
@@ -104,7 +104,7 @@ export default function PolaroidStack({ photos }: { photos: Photo[] }) {
           <div
             key={`caption-${p.src}`}
             aria-hidden={!shown}
-            className="pointer-events-none absolute left-0 right-0 top-full mt-3 flex justify-end md:left-[calc(58.5%+44px)] md:right-auto md:top-[calc(100%-24px)] md:mt-0 md:w-[min(260px,34%)] md:justify-start"
+            className="pointer-events-none absolute left-0 right-0 top-full mt-3 flex justify-end md:left-[calc(83.6%+16px)] md:right-auto md:top-[calc(100%-24px)] md:mt-0 md:w-max md:justify-start xl:left-[calc(83.6%+44px)]"
           >
             <div
               className="flex items-start gap-2 text-[14px] sm:text-[15px] lg:text-[16px]"

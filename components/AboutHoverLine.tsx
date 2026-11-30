@@ -6,9 +6,9 @@ import { ArrowUpRight } from 'lucide-react';
 const INSTAGRAM = 'https://www.instagram.com/loopieloopcrochet/';
 
 const CROCHET = [
-  { src: '/images/about/crochet-1.webp', alt: 'A blue crocheted scarf with little white clouds', h: 150, tilt: -6, mt: 14 },
-  { src: '/images/about/crochet-2.webp', alt: 'A pink crocheted shoulder bag with a heart pattern', h: 150, tilt: 2, mt: 0 },
-  { src: '/images/about/crochet-3.webp', alt: 'An orange crocheted shoulder bag with a white butterfly', h: 150, tilt: -4, mt: 10 },
+  { src: '/images/about/crochet-1.webp', alt: 'A blue crocheted scarf with little white clouds', h: 138, tilt: -6, mt: 14 },
+  { src: '/images/about/crochet-2.webp', alt: 'A pink crocheted shoulder bag with a heart pattern', h: 138, tilt: 2, mt: 0 },
+  { src: '/images/about/crochet-3.webp', alt: 'An orange crocheted shoulder bag with a white butterfly', h: 138, tilt: -4, mt: 10 },
 ];
 
 const FILM = [
@@ -84,12 +84,12 @@ export default function AboutHoverLine() {
     ? { opacity: 1, filter: 'blur(0px)', visibility: 'visible', pointerEvents: 'auto' }
     : { opacity: 0, filter: 'blur(6px)', visibility: 'hidden', pointerEvents: 'none' };
 
-  // Beside the text on wide screens (xl and up, where there is room), just underneath it on anything narrower
+  // Beside the text on wide screens (1400px and up, where there is room next to the centred column), just underneath it on anything narrower
   // (beside it, the bottom of the pictures and their caption line up with the last line of the paragraph, so the caption is never pushed below the screen)
-const place = 'top-full mt-3 left-0 xl:top-auto xl:bottom-0 xl:mt-0 xl:left-[calc(100%+32px)]';
+const place = 'top-full mt-3 left-0 min-[1400px]:top-auto min-[1400px]:bottom-0 min-[1400px]:mt-0 min-[1400px]:left-[calc(100%+16px)]';
 
   return (
-    <div ref={wrapRef} className="relative mb-4 md:max-w-[70%]">
+    <div ref={wrapRef} className="relative mb-4">
       <p className="text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)', margin: 0 }}>
         I still enjoy making things in different ways, from designing digital experiences to{' '}
         <a
@@ -117,7 +117,7 @@ const place = 'top-full mt-3 left-0 xl:top-auto xl:bottom-0 xl:mt-0 xl:left-[cal
 
       {/* The crochet pieces, close together like a little pile of prints */}
       <div
-        className={`${place} w-[280px]`}
+        className={`${place} w-[260px]`}
         style={{ ...popoverBase, ...shown('crochet') }}
         onPointerEnter={e => { if (e.pointerType === 'mouse') show('crochet'); }}
         onPointerLeave={e => { if (e.pointerType === 'mouse') hide(); }}
@@ -126,7 +126,7 @@ const place = 'top-full mt-3 left-0 xl:top-auto xl:bottom-0 xl:mt-0 xl:left-[cal
           {CROCHET.map((c, i) => (
             // eslint-disable-next-line @next/next/no-img-element
             <img key={c.src} src={c.src} alt={c.alt} draggable={false}
-              style={{ height: c.h, width: 'auto', marginLeft: i === 0 ? 0 : -16, marginTop: c.mt, transform: `rotate(${c.tilt}deg)`, position: 'relative', zIndex: i === 1 ? 2 : 1 }} />
+              style={{ height: c.h, width: 'auto', marginLeft: i === 0 ? 0 : -17, marginTop: c.mt, transform: `rotate(${c.tilt}deg)`, position: 'relative', zIndex: i === 1 ? 2 : 1 }} />
           ))}
         </div>
         {/* With a mouse this is plain text (the pictures go away as the pointer leaves, so it could not be clicked; the phrase above is the link).

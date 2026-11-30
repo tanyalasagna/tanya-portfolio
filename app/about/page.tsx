@@ -5,7 +5,7 @@ import AboutHoverLine from '@/components/AboutHoverLine';
 
 const headlineCls = 'text-[26px] sm:text-[30px] lg:text-[36px]';
 const headlineStyle = { fontFamily: "'Dreamer TM', serif", fontFeatureSettings: '"ss01"', letterSpacing: '0.045em', lineHeight: 1.15, color: 'var(--text)' };
-const pCls = 'text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed mb-4 md:max-w-[70%]';
+const pCls = 'text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed mb-4';
 const pStyle = { fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' };
 
 // Small line icons in the site's style, in place of emojis, set in the line of text
@@ -21,6 +21,8 @@ export default function AboutPage() {
   return (
     // Centred in the right panel at the case-study width. The band beside the wordmark stays empty: the content starts level with the first line of the bio (88px down).
     <div className="px-4 lg:px-5 xl:px-8 lg:w-[max(75%,min(100%,760px))] lg:mx-auto pb-32 lg:pb-20 pt-6 lg:pt-[88px]">
+      {/* From tablet up the whole page is one column (70% of the space) centred in the middle, the way the CV page sits */}
+      <div className="md:mx-auto md:w-[70%]">
       <BlurInStagger>
       {/* Three Polaroid-style photos in a loose stack that fans out on hover */}
       <PolaroidStack photos={PHOTOS} />
@@ -43,6 +45,7 @@ export default function AboutPage() {
       {/* The last line: two of its phrases are underlined and reveal pictures beside the text on hover */}
       <AboutHoverLine />
       </BlurInStagger>
+      </div>
     </div>
   );
 }
