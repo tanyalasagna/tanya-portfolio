@@ -114,3 +114,16 @@ body {
 * {
   transition: border-color 0.3s ease;
 }
+
+/* The dotted line beside quoted passages in the case studies. The dots are painted as a gradient, because some phone browsers (Safari in particular)
+   barely draw, or skip, a very thin dotted border. */
+.quote-line { position: relative; }
+.quote-line::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background-image: repeating-linear-gradient(to bottom, var(--text) 0, var(--text) 1.5px, transparent 1.5px, transparent 4px);
+}

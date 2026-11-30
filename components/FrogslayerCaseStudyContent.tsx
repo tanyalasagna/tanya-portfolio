@@ -94,7 +94,7 @@ export default function FrogslayerCaseStudyContent() {
                   </a>{' '}
                   builds custom kiosk software for food and entertainment venues, including large arcade chains.
                 </p>
-                <p className={`${pColCls} pl-4`} style={{ ...pStyle, borderLeft: '1.5px dotted var(--text)' }}>
+                <p className={`quote-line ${pColCls} pl-4`} style={{ ...pStyle }}>
                   Frogslayer&rsquo;s research found that <span style={{ fontWeight: 600 }}>66% of users in their client base preferred self-service.</span> Yet their team was also hearing about difficulties from patrons who had chosen kiosks over staff-assisted service.
                 </p>
                 <p className={pColCls} style={pStyle}>
@@ -287,7 +287,7 @@ export default function FrogslayerCaseStudyContent() {
                 <p className={pColCls} style={pStyle}>
                   Testing took place on a full-size kiosk at Purdue&rsquo;s busy student center, simulating distractions found in entertainment venues.
                 </p>
-                <p className={`${pColCls} pl-4`} style={{ ...pStyle, borderLeft: '1.5px dotted var(--text)' }}>
+                <p className={`quote-line ${pColCls} pl-4`} style={{ ...pStyle }}>
                   I led think-aloud sessions where participants purchased and loaded game cards, observing friction points and making rapid prototype iterations between rounds.
                 </p>
                 {/* On desktop this headline sits in the left column, beside the photos, with its bottom edge level with the bottom of the testing photo (46% + 72% = 118% of the row's height) */}
@@ -312,7 +312,7 @@ export default function FrogslayerCaseStudyContent() {
               <p className={pColCls} style={pStyle}>
                 Field research had flagged loyalty pop-ups as a recurring issue. The initial prototype offered short-term credits, but Frogslayer suggested exploring long-term rewards too.
               </p>
-              <p className={`${pColCls} pl-4`} style={{ ...pStyle, borderLeft: '1.5px dotted var(--text)' }}>
+              <p className={`quote-line ${pColCls} pl-4`} style={{ ...pStyle }}>
                 I helped prototype both models, which were A/B tested in rounds two and three with randomly assigned participants.
               </p>
             </div>
@@ -414,7 +414,7 @@ export default function FrogslayerCaseStudyContent() {
             </div>
 
             <div className="mt-16 lg:flex lg:items-start lg:gap-10">
-              <h3 className="mb-4 lg:mb-0 lg:w-[300px] lg:flex-none pl-4 text-[19px] sm:text-[20px] lg:text-[22px] font-bold" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)', borderLeft: '1.5px dotted var(--text)' }}>
+              <h3 className="quote-line mb-4 lg:mb-0 lg:w-[300px] lg:flex-none pl-4 text-[19px] sm:text-[20px] lg:text-[22px] font-bold" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}>
                 Comparing the experience, before and after
               </h3>
               <div className="lg:flex-1 lg:min-w-0">
@@ -429,7 +429,7 @@ export default function FrogslayerCaseStudyContent() {
             </div>
 
             <div className="mt-16 lg:flex lg:items-start lg:gap-10">
-              <h3 className="mb-4 lg:mb-0 lg:w-[300px] lg:flex-none pl-4 text-[19px] sm:text-[20px] lg:text-[22px] font-bold" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)', borderLeft: '1.5px dotted var(--text)' }}>
+              <h3 className="quote-line mb-4 lg:mb-0 lg:w-[300px] lg:flex-none pl-4 text-[19px] sm:text-[20px] lg:text-[22px] font-bold" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}>
                 The estimated impact
               </h3>
               <div className="lg:flex-1 lg:min-w-0">
