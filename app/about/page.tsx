@@ -2,6 +2,7 @@ import { Flower, GraduationCap, House } from 'lucide-react';
 import BlurInStagger from '@/components/BlurInStagger';
 import PolaroidStack from '@/components/PolaroidStack';
 import AboutHoverLine from '@/components/AboutHoverLine';
+import RolesSoFar from '@/components/RolesSoFar';
 
 const headlineCls = 'text-[26px] sm:text-[30px] lg:text-[36px]';
 const headlineStyle = { fontFamily: "'Dreamer TM', serif", fontFeatureSettings: '"ss01"', letterSpacing: '0.045em', lineHeight: 1.15, color: 'var(--text)' };
@@ -44,6 +45,7 @@ export default function AboutPage() {
       </p>
       {/* The last line: two of its phrases are underlined and reveal pictures beside the text on hover */}
       <AboutHoverLine />
+      <RolesSoFar />
       </BlurInStagger>
       </div>
     </div>
