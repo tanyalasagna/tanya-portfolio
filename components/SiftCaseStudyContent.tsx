@@ -4,7 +4,6 @@ import ArtifactGallery from './ArtifactGallery';
 import Persona from './Persona';
 import FindingAccordion from './FindingAccordion';
 import PixelNumber from './PixelNumber';
-import ExpandBlock from './ExpandBlock';
 import ToolsComparison from './ToolsComparison';
 import WorkflowDiagram from './WorkflowDiagram';
 import ClickToExpand from './ClickToExpand';
@@ -56,6 +55,16 @@ function ArrowBullet({ children, last = false }: { children: React.ReactNode; la
       <ArrowRight size={18} strokeWidth={1.5} aria-hidden className="flex-none" style={{ marginTop: '0.32em' }} />
       <span>{children}</span>
     </p>
+  );
+}
+
+// A gray box with a bold heading and its text underneath
+function GrayBlock({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="p-5 sm:p-6 text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed" style={{ background: '#F0F0EE', fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}>
+      <p className="text-[16px] sm:text-[17px] lg:text-[18px] font-bold leading-snug" style={{ margin: '0 0 16px' }}>{title}</p>
+      {children}
+    </div>
   );
 }
 
@@ -257,16 +266,16 @@ export default function SiftCaseStudyContent() {
           </div>
           <Img src="/images/sift/process-cards.webp" />
 
-          {/* Two collapsible blocks side by side (stacked on phones), styled like the findings: heading + "+" until opened. items-start so each opens to its own height. */}
-          <div className="mt-8 flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:items-start">
-            <ExpandBlock title="What I learned">
+          {/* Two gray boxes side by side (stacked on phones and tablets), always open */}
+          <div className="mt-8 flex flex-col gap-3 lg:grid lg:grid-cols-2">
+            <GrayBlock title="What I learned">
               <ArrowBullet>Of the 22 participants who responded, 10 proceeded with their purchase and 12 chose not to. All 22 reported making more intentional decisions and said they&rsquo;d reflect more on future purchases.</ArrowBullet>
               <p className="text-[14px] sm:text-[15px] lg:text-[16px]" style={{ margin: 0, fontStyle: 'italic' }}>These were self-reported outcomes, not a measured reduction in impulsive buying.</p>
-            </ExpandBlock>
-            <ExpandBlock title="How it shaped Sift">
+            </GrayBlock>
+            <GrayBlock title="How it shaped Sift">
               <ArrowBullet>The findings reinforced something important: a meaningful pause didn&rsquo;t have to end in an abandoned purchase.</ArrowBullet>
               <ArrowBullet last>I carried this principle into the extension, keeping both outcomes equally valid. Participant feedback also helped refine the tone and wording of the prompts.</ArrowBullet>
-            </ExpandBlock>
+            </GrayBlock>
           </div>
 
           {/* The deck view and the laid-out view, side by side (frames taken from the "Reflect your way" video) */}
