@@ -1,13 +1,13 @@
 // Newest first. `from` and `to` are [year, month]; leave `to` out for a current role (with no `from`, no dates are shown).
-const ROLES: { company: string; role: string; from?: [number, number]; to?: [number, number] }[] = [
-  { company: 'Purdue University', role: 'Graduate TA (UX Studios I, II & III)', from: [2025, 1], to: [2026, 5] },
+const ROLES: { company: string; role: string; short?: string; detail?: string; from?: [number, number]; to?: [number, number] }[] = [
+  { company: 'Purdue University', role: 'Graduate TA', short: 'Grad TA', detail: '(UX Studios I, II & III)', from: [2025, 1], to: [2026, 5] },
   { company: 'Frogslayer', role: 'UX Designer', from: [2025, 8], to: [2025, 12] },
   { company: 'Toss the Coin', role: 'UX Content Designer', from: [2023, 3], to: [2024, 4] },
   { company: 'Anko GCC', role: 'Content Designer', from: [2022, 8], to: [2023, 3] },
 ];
 
 // "2023 - 2024, (1y 2mos)": both end months are counted. A current role is measured up to the day the site was last built.
-function period(from: [number, number], to?: [number, number]) {
+function Period({ from, to }: { from: [number, number]; to?: [number, number] }) {
   const now = new Date();
   const [y, m] = to ?? [now.getFullYear(), now.getMonth() + 1];
   const total = (y - from[0]) * 12 + (m - from[1]) + 1;
@@ -15,7 +15,13 @@ function period(from: [number, number], to?: [number, number]) {
   const months = total % 12;
   const length = [years && `${years}y`, months && `${months} ${months === 1 ? 'mo' : 'mos'}`].filter(Boolean).join(' ');
   const span = !to ? `${from[0]} - Present` : to[0] === from[0] ? `${from[0]}` : `${from[0]} - ${to[0]}`;
-  return `${span}, (${length})`;
+  // Both sit on one line, except on very narrow phones (under 360px), where the length drops to a second one
+  return (
+    <>
+      <span className="block whitespace-nowrap min-[360px]:inline">{span},</span>{' '}
+      <span className="block whitespace-nowrap min-[360px]:inline">({length})</span>
+    </>
+  );
 }
 
 // The same type as the page's "A little about me" heading
@@ -26,6 +32,19 @@ const textCls = 'text-[14px] sm:text-[15px] lg:text-[16px] leading-relaxed';
 const font = { fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' };
 const soft = { fontStyle: 'italic', opacity: 0.55 } as const;
 
+// A four-leaf clover for luck: the same shape and thin line as the Lucide icons in the photo captions above, with its leaves filled pastel green.
+const LEAVES = 'M4.02 12a2.827 2.827 0 1 1 3.81-4.17A2.827 2.827 0 1 1 12 4.02a2.827 2.827 0 1 1 4.17 3.81A2.827 2.827 0 1 1 19.98 12a2.827 2.827 0 1 1-3.81 4.17A2.827 2.827 0 1 1 12 19.98a2.827 2.827 0 1 1-4.17-3.81A1 1 0 1 1 4 12';
+
+function PastelClover() {
+  return (
+    <svg aria-hidden width={17} height={17} viewBox="0 0 24 24" fill="none" stroke="var(--text)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" style={{ display: 'inline', verticalAlign: 'middle', position: 'relative', top: -1, margin: '0 1px' }}>
+      <path d={LEAVES} fill="#B2E89A" />
+      <path d="M16.17 7.83 2 22" />
+      <path d="m7.83 7.83 8.34 8.34" />
+    </svg>
+  );
+}
+
 export default function RolesSoFar() {
   return (
     <section aria-labelledby="roles-heading" className={`${textCls} mt-14`} style={font}>
@@ -33,18 +52,32 @@ export default function RolesSoFar() {
         Roles so far<span style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 700 }}>,</span>
       </h2>
 
-      {/* From tablet up the rows share three columns (company, title, dates); on phones the title and dates sit under the company */}
-      <ul className="flex flex-col gap-3 md:grid md:grid-cols-[auto_1fr_auto] md:gap-x-5 md:gap-y-1.5">
-        {ROLES.map(({ company, role, from, to }) => (
-          <li key={company} className="flex flex-col md:col-span-3 md:grid md:grid-cols-subgrid md:items-center">
-            <span className="md:whitespace-nowrap">{company}</span>
-            <span style={soft}>{role}</span>
-            <span className="md:text-right md:whitespace-nowrap" style={soft}>{from && period(from, to)}</span>
+      {/* Three columns at every width: company, title, dates */}
+      {/* Below 1280px the spare width is shared equally between the two gaps. The type is a step smaller on phones so all three columns fit */}
+      <ul className="grid grid-cols-[auto_auto_auto] justify-between gap-x-2 gap-y-3 text-[13px] sm:gap-x-4 sm:gap-y-1.5 xl:grid-cols-[auto_auto_1fr] xl:justify-normal xl:gap-x-5 sm:text-[15px] lg:text-[16px]">
+        {ROLES.map(({ company, role, short, detail, from, to }) => (
+          <li key={company} className="col-span-3 grid grid-cols-subgrid items-start sm:items-center">
+            <span className="whitespace-nowrap">{company}</span>
+            {/* `short` replaces the title below 1280px. The detail has its own line on phones; from 640px up it stays on the title's line when there is room */}
+            <span style={soft}>
+              {short ? <><span className="xl:hidden">{short}</span><span className="hidden xl:inline">{role}</span></> : role}
+              {detail && <> <span className="block sm:inline-block">{detail}</span></>}
+            </span>
+            <span className="text-right sm:whitespace-nowrap" style={soft}>{from && <Period from={from} to={to} />}</span>
           </li>
         ))}
+        {/* A last row in the same columns, set further apart from the roles (32px). On phones the sentence runs 64px past the titles column so it fits in about four lines; from 640px to 1279px it stays within that column. From 1280px up it is broken into three set lines, a little wider than the titles column; its zero width stops it from stretching that column. */}
+        <li className="col-span-3 mt-5 grid grid-cols-subgrid items-start sm:mt-[26px]">
+          <span>Currently:</span>
+          <span className="w-0 min-w-[calc(100%+64px)] sm:min-w-full xl:min-w-0 xl:whitespace-nowrap" style={{ fontStyle: 'italic' }}>
+            Growing this portfolio with new <br className="hidden xl:inline" />
+            experiments and projects, volunteering, <br className="hidden xl:inline" />
+            and looking for my next{' '}
+            {/* The clover stays on the same line as the last word */}
+            <span className="whitespace-nowrap">team! <PastelClover /></span>
+          </span>
+        </li>
       </ul>
-
-      <p className="mt-6 font-semibold">Currently: Growing my portfolio with new experiments and projects, volunteering, and looking for my next team :)</p>
     </section>
   );
 }

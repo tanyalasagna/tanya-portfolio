@@ -27,17 +27,16 @@ export default function PolaroidStack({ photos }: { photos: Photo[] }) {
   const lastSound = useRef(0);
 
   // Picks a photo up (or puts them all down), with a sound on desktop only (taps on a touch screen stay silent, like the rest of the site): a soft "select" that rises when you move
-  // on to a later photo and falls going back to an earlier one, and a quiet "close" when the last one is put down.
+  // on to a later photo and falls going back to an earlier one. Putting the photos down is silent.
   const change = (next: number | null, silent = false) => {
     const prev = hoveredRef.current;
     if (next === prev) return;
     setHovered(next);
-    if (silent) return;
+    if (silent || next === null) return;
     const now = performance.now();
     if (now - lastSound.current < 90) return; // never a stutter when the pointer sweeps across the stack
     lastSound.current = now;
-    if (next === null) play('close', { emphasis: 'subtle', theme: 'bubble', volume: 0.7 });
-    else play('select', { emphasis: 'subtle', theme: 'bubble', direction: prev === null || next > prev ? 'forward' : 'back' });
+    play('select', { emphasis: 'subtle', theme: 'bubble', direction: prev === null || next > prev ? 'forward' : 'back' });
   };
 
   // On a touch screen there is no hover, so a tap picks a photo up (tap it again to put it back); tapping anywhere else puts it back too
@@ -53,7 +52,8 @@ export default function PolaroidStack({ photos }: { photos: Photo[] }) {
   }, [hovered]);
 
   return (
-    <div ref={rowRef} className="relative flex items-start" onPointerLeave={e => { if (e.pointerType === 'mouse') change(null); }}>
+    // Up to 1279px the row is capped, so the prints don't grow oversized on tablets
+    <div ref={rowRef} className="relative flex max-w-[480px] items-start md:max-w-[545px] xl:max-w-none" onPointerLeave={e => { if (e.pointerType === 'mouse') change(null); }}>
       {photos.map((p, i) => {
         const isHovered = hovered === i;
         // The photos before the hovered one slide left, the ones after it slide right

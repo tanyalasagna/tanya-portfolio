@@ -77,16 +77,21 @@ export default function AboutHoverLine() {
   });
 
   const popoverBase: React.CSSProperties = {
-    position: 'absolute', zIndex: 5,
-    transition: 'opacity 220ms ease, filter 220ms ease, visibility 220ms',
+    zIndex: 5,
   };
   const shown = (w: Exclude<Which, null>): React.CSSProperties => open === w
     ? { opacity: 1, filter: 'blur(0px)', visibility: 'visible', pointerEvents: 'auto' }
     : { opacity: 0, filter: 'blur(6px)', visibility: 'hidden', pointerEvents: 'none' };
 
-  // Beside the text on wide screens (1400px and up, where there is room next to the centred column), just underneath it on anything narrower
-  // (beside it, the bottom of the pictures and their caption line up with the last line of the paragraph, so the caption is never pushed below the screen)
-const place = 'top-full mt-3 left-0 min-[1400px]:top-auto min-[1400px]:bottom-0 min-[1400px]:mt-0 min-[1400px]:left-[calc(100%+16px)]';
+  // Beside the text on wide screens (1400px and up, where there is room next to the centred column). On anything narrower they open underneath it and push
+  // the rest of the page down: the row grows from no height to the height of the pictures.
+  // (Beside the text, the bottom of the pictures and their caption line up with the last line of the paragraph, so the caption is never pushed below the screen.)
+  const place = (w: Exclude<Which, null>) =>
+    `grid ${open === w ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'} [transition:grid-template-rows_300ms_ease,opacity_220ms_ease,filter_220ms_ease,visibility_220ms] motion-reduce:[transition:none] ` +
+    'min-[1400px]:absolute min-[1400px]:grid-rows-[1fr] min-[1400px]:bottom-0 min-[1400px]:left-[calc(100%+16px)]';
+  // Clips the pictures while the row is closed or growing, with a little room at the sides and bottom for their tilt and shadow
+  const clip = 'min-h-0 overflow-hidden -mx-3 px-3 min-[1400px]:overflow-visible min-[1400px]:mx-0 min-[1400px]:px-0';
+  const inner = 'pt-3 pb-1 min-[1400px]:p-0';
 
   return (
     <div ref={wrapRef} className="relative mb-4">
@@ -117,11 +122,12 @@ const place = 'top-full mt-3 left-0 min-[1400px]:top-auto min-[1400px]:bottom-0 
 
       {/* The crochet pieces, close together like a little pile of prints */}
       <div
-        className={`${place} w-[260px]`}
+        className={place('crochet')}
         style={{ ...popoverBase, ...shown('crochet') }}
         onPointerEnter={e => { if (e.pointerType === 'mouse') show('crochet'); }}
         onPointerLeave={e => { if (e.pointerType === 'mouse') hide(); }}
       >
+        <div className={clip}><div className={`${inner} w-[260px]`}>
         <div className="flex items-start justify-center" style={{ filter: 'drop-shadow(0 2px 5px rgba(56, 54, 54, 0.22))' }}>
           {CROCHET.map((c, i) => (
             // eslint-disable-next-line @next/next/no-img-element
@@ -147,10 +153,12 @@ const place = 'top-full mt-3 left-0 min-[1400px]:top-auto min-[1400px]:bottom-0 
             ) : (<>More on loopieloopcrochet{icon}</>);
           })()}
         </p>
+        </div></div>
       </div>
 
       {/* The film photos, taking turns in one small print */}
-      <div className={`${place} w-[230px] md:w-[255px]`} style={{ ...popoverBase, ...shown('film') }}>
+      <div className={place('film')} style={{ ...popoverBase, ...shown('film') }}>
+        <div className={clip}><div className={`${inner} w-[230px] md:w-[255px]`}>
         <div className="relative" style={{ background: '#fff', padding: 5, boxShadow: '0 2px 8px rgba(56, 54, 54, 0.14)' }}>
           <div className="relative" style={{ aspectRatio: '3 / 2' }}>
             {FILM.map((f, i) => (
@@ -161,6 +169,7 @@ const place = 'top-full mt-3 left-0 min-[1400px]:top-auto min-[1400px]:bottom-0 
           </div>
         </div>
         <p className={captionCls} style={captionStyle}>Shot on 35mm film</p>
+        </div></div>
       </div>
     </div>
   );
