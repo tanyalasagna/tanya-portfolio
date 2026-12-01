@@ -98,7 +98,7 @@ export default async function CaseStudyPage({ params }: Props) {
               <div className="text-[15px] sm:text-[16px] lg:text-[18px]" style={{ color: 'var(--text)', fontFamily: 'var(--font-dm-sans), sans-serif', lineHeight: 1.5 }}>
                 <p style={{ margin: '0 0 12px' }}>
                   This project was completed for a client during my time at{' '}
-                  <a href="https://www.tossthe.co.in/company/about-us/" target="_blank" rel="noopener noreferrer" data-cuelume-tap="" data-cuelume-emphasis="subtle" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline hover:underline px-[2px] -mx-[2px] rounded-[2px]">
+                  <a href="https://www.tossthe.co.in/marketing-studio/cx-branding/" target="_blank" rel="noopener noreferrer" data-cuelume-tap="" data-cuelume-emphasis="subtle" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline hover:underline px-[2px] -mx-[2px] rounded-[2px]">
                     Toss the Coin<ArrowUpRight size={14} strokeWidth={1.75} aria-hidden style={{ display: 'inline', verticalAlign: 'middle', position: 'relative', top: '-1px', marginLeft: '2px' }} />
                   </a>, a marketing agency. Identifying details have been omitted for confidentiality.
                 </p>
