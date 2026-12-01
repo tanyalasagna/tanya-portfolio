@@ -58,7 +58,14 @@ function WordmarkText({ text }: { text: string }) {
 
 function Thumbnail({ project }: { project: Project }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
   const isVideo = /\.(mp4|webm|mov)$/i.test(project.thumbnail ?? '');
+  const [ready, setReady] = useState(false); // the picture, or the video's first frame, has arrived
+  // It may already be there before the page starts listening (a cached file), in which case no load event follows
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) setReady(true);
+    if (videoRef.current && videoRef.current.readyState >= 2) setReady(true);
+  }, []);
   const [hovered, setHovered] = useState(false); // pointer is over the thumbnail image itself
   const [titleHovered, setTitleHovered] = useState(false);
   // After pointer leaves, the frost stays spread out and simply melts away, then resets (collapsing it would look abrupt)
@@ -164,14 +171,17 @@ function Thumbnail({ project }: { project: Project }) {
             <video
               ref={videoRef}
               src={project.thumbnail}
+              onLoadedData={() => setReady(true)}
               muted loop={!project.videoPlayOnce} playsInline preload="none"
               style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transform: hovered ? 'scale(1.008)' : 'scale(1)', opacity: hovered ? 0.9 : 1, transition: 'transform 3000ms cubic-bezier(0.19, 1, 0.22, 1), opacity 600ms ease' }}
               onEnded={project.videoEndOnFirstFrame ? () => { if (videoRef.current) videoRef.current.currentTime = 0; } : undefined}
             />
           ) : (
             /* eslint-disable-next-line @next/next/no-img-element */
-            <img src={project.thumbnail} alt={project.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transform: hovered ? 'scale(1.008)' : 'scale(1)', opacity: hovered ? 0.9 : 1, transition: 'transform 3000ms cubic-bezier(0.19, 1, 0.22, 1), opacity 600ms ease' }} />
+            <img ref={imgRef} onLoad={() => setReady(true)} src={project.thumbnail} alt={project.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transform: hovered ? 'scale(1.008)' : 'scale(1)', opacity: hovered ? 0.9 : 1, transition: 'transform 3000ms cubic-bezier(0.19, 1, 0.22, 1), opacity 600ms ease' }} />
           )}
+          {/* A shimmering gray placeholder until there is something to show; it then fades away */}
+          <div aria-hidden className={`thumb-skeleton${ready ? ' thumb-skeleton-done' : ''}`} />
           {/* Frost: a soft-edged patch of frosted glass, tinted with the site's dark, that spreads out from the centre of the
               thumbnail (same every time, wherever the pointer enters) until it covers it. Blur and tint build up slower than they clear, so it feels like it settles on. */}
           <div ref={frostRef} style={{

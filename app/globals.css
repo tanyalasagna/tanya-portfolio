@@ -127,3 +127,21 @@ body {
   width: 1.5px;
   background-image: repeating-linear-gradient(to bottom, var(--text) 0, var(--text) 1.5px, transparent 1.5px, transparent 4px);
 }
+
+/* The placeholder over a thumbnail that is still loading: a soft gray block with a light band passing across it */
+.thumb-skeleton {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #ECEBE7 linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, 0.7) 50%, transparent 65%) 0 0 / 250% 100% no-repeat;
+  animation: thumb-shimmer 1.4s linear infinite;
+  transition: opacity 400ms ease, visibility 400ms;
+}
+.thumb-skeleton-done { opacity: 0; visibility: hidden; animation: none; }
+@keyframes thumb-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thumb-skeleton { animation: none; background-image: none; }
+}
