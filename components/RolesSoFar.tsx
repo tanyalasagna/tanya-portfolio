@@ -1,6 +1,6 @@
 // Newest first. `from` and `to` are [year, month]; leave `to` out for a current role (with no `from`, no dates are shown).
 const ROLES: { company: string; role: string; short?: string; detail?: string; from?: [number, number]; to?: [number, number] }[] = [
-  { company: 'Purdue University', role: 'Graduate TA', short: 'Grad TA', detail: '(UX Studios I, II & III)', from: [2025, 1], to: [2026, 5] },
+  { company: 'Purdue University', role: 'Teaching Assistant', short: 'TA', detail: '- UX Studios I, II & III', from: [2025, 1], to: [2026, 5] },
   { company: 'Frogslayer', role: 'UX Designer', from: [2025, 8], to: [2025, 12] },
   { company: 'Toss the Coin', role: 'UX Content Designer', from: [2023, 3], to: [2024, 4] },
   { company: 'Anko GCC', role: 'Content Designer', from: [2022, 8], to: [2023, 3] },
@@ -57,9 +57,9 @@ export default function RolesSoFar() {
         {ROLES.map(({ company, role, short, detail, from, to }) => (
           <li key={company} className="col-span-2 grid grid-cols-subgrid items-start sm:col-span-3 sm:items-center">
             <span className="whitespace-nowrap">{company}</span>
-            {/* `short` replaces the title below 1280px. On phones the title and its detail always stay on one line */}
+            {/* `short` replaces the title below 1400px. On phones the title and its detail always stay on one line */}
             <span className="whitespace-nowrap sm:whitespace-normal" style={soft}>
-              {short ? <><span className="xl:hidden">{short}</span><span className="hidden xl:inline">{role}</span></> : role}
+              {short ? <><span className="min-[1400px]:hidden">{short}</span><span className="hidden min-[1400px]:inline">{role}</span></> : role}
               {detail && <> <span className="sm:inline-block">{detail}</span></>}
             </span>
             <span className="col-start-2 sm:col-start-auto sm:text-right sm:whitespace-nowrap" style={soft}>{from && <Period from={from} to={to} />}</span>
