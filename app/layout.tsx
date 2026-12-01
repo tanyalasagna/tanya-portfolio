@@ -3,6 +3,7 @@ import { Analytics } from '@vercel/analytics/next';
 import Script from 'next/script';
 import Link from 'next/link';
 import './globals.css';
+import { DESCRIPTION, SITE_NAME, SITE_URL, TITLE } from '@/data/site';
 
 import { ThemeProvider } from '@/components/ThemeProvider';
 import LeftPanel from '@/components/LeftPanel';
@@ -14,15 +15,15 @@ import MobileBio from '@/components/MobileBio';
 import CaseStudyFooter from '@/components/CaseStudyFooter';
 import CoverTransitionOverlay from '@/components/CoverTransition';
 
-const TITLE = 'Tanya Singh, Product designer';
-
-// The same title in the browser tab and in the preview card when the link is shared. The preview image is a screenshot of the landing page
-// (app/opengraph-image.jpg and app/twitter-image.jpg, 1200x630); replace both files to update it.
+// The title and description for search results, the browser tab and the preview card when a link is shared. Other pages set their own title,
+// shown as "About | Tanya Singh". The preview image is a screenshot of the landing page (app/opengraph-image.jpg and app/twitter-image.jpg,
+// 1200x630); replace both files to update it.
 export const metadata: Metadata = {
-  title: TITLE,
-  // No description on purpose: apps that show a link card would print it under the title
-  openGraph: { type: 'website', title: TITLE },
-  twitter: { card: 'summary_large_image', title: TITLE },
+  metadataBase: new URL(SITE_URL),
+  title: { default: TITLE, template: `%s | ${SITE_NAME}` },
+  description: DESCRIPTION,
+  openGraph: { type: 'website', siteName: SITE_NAME, title: TITLE, description: DESCRIPTION },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

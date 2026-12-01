@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { Flower, GraduationCap, House } from 'lucide-react';
 import BlurInStagger from '@/components/BlurInStagger';
 import PolaroidStack from '@/components/PolaroidStack';
@@ -17,6 +18,8 @@ const PHOTOS = [
   { src: '/images/about/about-2.webp', alt: 'A hand holding a bouquet of crocheted daisies, tulips, and lavender', caption: <>Forever Flowers <Flower {...ICON} /></>, number: 2 },
   { src: '/images/about/about-1.webp', alt: 'Smiling in a graduation gown with a clock tower and sunset sky behind', caption: <>Hi, it&rsquo;s me! <GraduationCap {...ICON} /></>, number: 1 },
 ];
+
+export const metadata: Metadata = { title: 'About', alternates: { canonical: '/about' } };
 
 export default function AboutPage() {
   return (

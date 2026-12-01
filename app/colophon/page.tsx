@@ -1,6 +1,9 @@
+import type { Metadata } from 'next';
 import { ArrowUpRight } from 'lucide-react';
 
 const externalIcon = <ArrowUpRight size={12} strokeWidth={1.75} style={{ display: 'inline', verticalAlign: 'middle', position: 'relative', top: '-1px', marginLeft: '2px' }} aria-hidden />;
+
+export const metadata: Metadata = { title: 'Colophon', alternates: { canonical: '/colophon' } };
 
 export default function ColophonPage() {
   const linkStyle: React.CSSProperties = {

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import BlurInStagger from '@/components/BlurInStagger';
 import CvActions from '@/components/CvActions';
 import ResumeViewer from '@/components/ResumeViewer';
@@ -7,6 +8,8 @@ const PDF_LINKS = [
   { href: 'https://tanyasingh.work', label: 'tanyasingh.work', left: 64.52, top: 7.77, width: 12.13, height: 1.59 },
   { href: 'https://www.linkedin.com/in/tanya-singh-ux/', label: 'LinkedIn profile', left: 79.56, top: 7.77, width: 13.97, height: 1.59 },
 ];
+
+export const metadata: Metadata = { title: 'CV', alternates: { canonical: '/resume' } };
 
 export default function ResumePage() {
   return (
