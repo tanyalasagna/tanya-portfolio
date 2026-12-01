@@ -57,7 +57,7 @@ export default function ContactLinks({ sizeCls = 'text-[18px]', stacked = false,
       </button>
       {!stacked && sparkleIcon}
       <a
-        href="https://www.linkedin.com/in/tanya-singh2735/"
+        href="https://www.linkedin.com/in/tanya-singh-ux/"
         target="_blank"
         rel="noopener noreferrer"
         className={`${sizeCls} underline-offset-[4px] ${underlineCls} px-[2px] -mx-[2px] rounded-[2px] ${baseCls}`}
