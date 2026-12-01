@@ -15,11 +15,10 @@ function Period({ from, to }: { from: [number, number]; to?: [number, number] })
   const months = total % 12;
   const length = [years && `${years}y`, months && `${months} ${months === 1 ? 'mo' : 'mos'}`].filter(Boolean).join(' ');
   const span = !to ? `${from[0]} - Present` : to[0] === from[0] ? `${from[0]}` : `${from[0]} - ${to[0]}`;
-  // Both sit on one line, except on very narrow phones (under 360px), where the length drops to a second one
-  return (
+    return (
     <>
-      <span className="block whitespace-nowrap min-[360px]:inline">{span},</span>{' '}
-      <span className="block whitespace-nowrap min-[360px]:inline">({length})</span>
+      <span className="whitespace-nowrap">{span},</span>{' '}
+      <span className="whitespace-nowrap">({length})</span>
     </>
   );
 }
@@ -52,24 +51,24 @@ export default function RolesSoFar() {
         Roles so far<span style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 700 }}>,</span>
       </h2>
 
-      {/* Three columns at every width: company, title, dates */}
-      {/* Below 1280px the spare width is shared equally between the two gaps. The type is a step smaller on phones so all three columns fit */}
-      <ul className="grid grid-cols-[auto_auto_auto] justify-between gap-x-2 gap-y-3 text-[13px] sm:gap-x-4 sm:gap-y-1.5 xl:grid-cols-[auto_auto_1fr] xl:justify-normal xl:gap-x-5 sm:text-[15px] lg:text-[16px]">
+      {/* On phones: two columns, company and title, with the dates under the title. From 640px up the dates get a third column */}
+      {/* From 640px to 1279px the spare width is shared equally between the two gaps. The type is a step smaller on phones so each title fits on one line */}
+      <ul className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 text-[13px] sm:grid-cols-[auto_auto_auto] sm:justify-between sm:gap-x-4 sm:gap-y-1.5 xl:grid-cols-[auto_auto_1fr] xl:justify-normal xl:gap-x-5 sm:text-[15px] lg:text-[16px]">
         {ROLES.map(({ company, role, short, detail, from, to }) => (
-          <li key={company} className="col-span-3 grid grid-cols-subgrid items-start sm:items-center">
+          <li key={company} className="col-span-2 grid grid-cols-subgrid items-start sm:col-span-3 sm:items-center">
             <span className="whitespace-nowrap">{company}</span>
-            {/* `short` replaces the title below 1280px. The detail has its own line on phones; from 640px up it stays on the title's line when there is room */}
-            <span style={soft}>
+            {/* `short` replaces the title below 1280px. On phones the title and its detail always stay on one line */}
+            <span className="whitespace-nowrap sm:whitespace-normal" style={soft}>
               {short ? <><span className="xl:hidden">{short}</span><span className="hidden xl:inline">{role}</span></> : role}
-              {detail && <> <span className="block sm:inline-block">{detail}</span></>}
+              {detail && <> <span className="sm:inline-block">{detail}</span></>}
             </span>
-            <span className="text-right sm:whitespace-nowrap" style={soft}>{from && <Period from={from} to={to} />}</span>
+            <span className="col-start-2 sm:col-start-auto sm:text-right sm:whitespace-nowrap" style={soft}>{from && <Period from={from} to={to} />}</span>
           </li>
         ))}
-        {/* A last row in the same columns, set further apart from the roles (32px). On phones the sentence runs 64px past the titles column so it fits in about four lines; from 640px to 1279px it stays within that column. From 1280px up it is broken into three set lines, a little wider than the titles column; its zero width stops it from stretching that column. */}
-        <li className="col-span-3 mt-5 grid grid-cols-subgrid items-start sm:mt-[26px]">
+        {/* A last row in the same columns, set further apart from the roles (32px). Below 1280px the sentence fills the titles column (on phones, 80% of it). From 1280px up it is broken into three set lines, a little wider than the titles column; its zero width stops it from stretching that column. */}
+        <li className="col-span-2 mt-5 grid grid-cols-subgrid items-start sm:col-span-3 sm:mt-[26px]">
           <span>Currently:</span>
-          <span className="w-0 min-w-[calc(100%+64px)] sm:min-w-full xl:min-w-0 xl:whitespace-nowrap" style={{ fontStyle: 'italic' }}>
+          <span className="w-0 min-w-[80%] sm:min-w-full xl:min-w-0 xl:whitespace-nowrap" style={{ fontStyle: 'italic' }}>
             Growing this portfolio with new <br className="hidden xl:inline" />
             experiments and projects, volunteering, <br className="hidden xl:inline" />
             and looking for my next{' '}
