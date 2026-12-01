@@ -252,10 +252,7 @@ export default function SiftCaseStudyContent() {
           </h3>
 
           <p className={`${pCls} w-0 min-w-full`} style={pDark}>
-            I started with a question: what could help someone think through an impulse purchase without telling them what to do?
-          </p>
-          <p className={`${pCls} w-0 min-w-full`} style={pDark}>
-            I turned that into three lenses, <span style={{ fontStyle: 'italic' }}>money &middot; space &middot; need</span>, printed them as card packets, and distributed them to about 70 people to use during their shopping session, in real-time.
+            I turned my research into three reflection lenses &mdash; Money, Space, and Need &mdash; and printed them as card packets. Around 70 people received the packets to use during real online shopping sessions, rather than simulated purchases.
           </p>
           </div>
           <Img src="/images/sift/process-cards.webp" />
@@ -263,15 +260,12 @@ export default function SiftCaseStudyContent() {
           {/* Two collapsible blocks side by side (stacked on phones), styled like the findings: heading + "+" until opened. items-start so each opens to its own height. */}
           <div className="mt-8 flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:items-start">
             <ExpandBlock title="What I learned">
-              <ArrowBullet>22 of approximately 70 people responded. Their feedback formed the basis of my findings.</ArrowBullet>
-              <ArrowBullet>About half of the respondents still bought the item. However, all 22 reported making more intentional purchasing decisions during the exercise.</ArrowBullet>
-              <ArrowBullet>All 22 said they would reflect more on future purchases after using the cards.</ArrowBullet>
-              <p className="text-[14px] sm:text-[15px] lg:text-[16px]" style={{ margin: 0, fontStyle: 'italic' }}>Note: These findings reflect participants&rsquo; self-reported experiences, rather than independently measured changes in purchasing behavior.</p>
+              <ArrowBullet>Of the 22 participants who responded, 10 proceeded with their purchase and 12 chose not to. All 22 reported making more intentional decisions and said they&rsquo;d reflect more on future purchases.</ArrowBullet>
+              <p className="text-[14px] sm:text-[15px] lg:text-[16px]" style={{ margin: 0, fontStyle: 'italic' }}>These were self-reported outcomes, not a measured reduction in impulsive buying.</p>
             </ExpandBlock>
             <ExpandBlock title="How it shaped Sift">
-              <ArrowBullet>The feedback reinforced an important distinction: a successful pause didn&rsquo;t have to end in an abandoned purchase.</ArrowBullet>
-              <ArrowBullet>I carried that principle into the extension, keeping both purchasing and walking away equally valid outcomes. Participants&rsquo; responses also helped me refine the wording and tone of the prompts.</ArrowBullet>
-              <ArrowBullet last>The physical card metaphor worked well enough to carry into the digital experience, becoming the foundation for Sift&rsquo;s interface and interactions.</ArrowBullet>
+              <ArrowBullet>The findings reinforced something important: a meaningful pause didn&rsquo;t have to end in an abandoned purchase.</ArrowBullet>
+              <ArrowBullet last>I carried this principle into the extension, keeping both outcomes equally valid. Participant feedback also helped refine the tone and wording of the prompts.</ArrowBullet>
             </ExpandBlock>
           </div>
 
@@ -325,13 +319,13 @@ export default function SiftCaseStudyContent() {
             className="text-[26px] sm:text-[30px] lg:text-[36px] mb-6"
             style={{ fontFamily: "'Dreamer TM', serif", fontFeatureSettings: '"ss01"', letterSpacing: '0.045em', lineHeight: 1.15, color: 'var(--text)' }}
           >
-            Making friction feel like an invitation<span style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 700, letterSpacing: 0 }}>,</span> rather than an obstacle.
+            From Figma to a working Chrome extension.
           </h3>
 
           {/* The first paragraph and the Figma design-system image side by side on desktop (stacked on phones and tablets) */}
           <div className="lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-8 lg:items-start mb-4">
             <p className="text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed mb-4 lg:mb-0" style={pDark}>
-              I started in Figma, experimenting with warm colours, soft accents, and card interactions. I also used Claude with Figma MCP during this stage to help develop and refine the designs.
+              I began in Figma, building a reusable design system with components for cards, tooltips, modals, and interaction states. I also considered accessibility guidelines for contrast and keyboard navigation.
             </p>
             <ClickToExpand label="Expand the Sift design system" bordered hint="(Click to expand)" expanded={<>{/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/images/sift/figma-design-system.png" alt="" style={{ display: 'block', margin: '0 auto', maxWidth: '100%', maxHeight: '85vh', width: 'auto' }} /></>}>
@@ -342,7 +336,7 @@ export default function SiftCaseStudyContent() {
           {/* The second paragraph and the workflow diagram side by side on desktop, in the same columns as the row above */}
           <div className="lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-8 lg:items-start mb-6">
             <p className="text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed mb-4 lg:mb-0" style={pDark}>
-              From there, I moved to Claude Code to bring Sift into the browser. This became an iterative process of designing, building, reviewing, and refining, with AI assisting throughout.
+              Using Figma MCP and Claude Code, I translated the designs into a working Chrome extension.
             </p>
             <ClickToExpand label="Expand the workflow diagram" bordered hint="(Click to expand)"><WorkflowDiagram /></ClickToExpand>
           </div>
@@ -351,7 +345,7 @@ export default function SiftCaseStudyContent() {
               Phones and tablets stack everything. */}
           <div className="lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-8 lg:items-start">
             <p className="text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed mb-6 lg:mb-0" style={pDark}>
-              Seeing the designs in motion helped me catch awkward transitions, adjust timings, and fine-tune the interactions.
+              The process became a continuous loop of designing, building, reviewing, and refining. Seeing interactions in the browser helped me catch awkward transitions, adjust timing, and refine details that were difficult to evaluate in static designs.
             </p>
             {/* One gray box: two columns. Left: the first tall video with the wide one under it (same width as the first). Right: the second tall video, in a column 0.954x as wide so it comes out exactly as tall as the first (their heights differ by that ratio). */}
             <div className="p-4 sm:p-5 lg:p-6" style={{ background: '#F0F0EE' }}>
@@ -392,7 +386,13 @@ export default function SiftCaseStudyContent() {
           <ImpactDiagram />
 
           <p className={`${pCls} lg:w-[58%]`} style={pDark}>
-            A pause can become a deliberate choice. Over time, those choices could become a habit, and that habit could mean a wardrobe you actually wear. Across enough people, small changes like these could help chip away at the cycle that fills landfills.
+            The analog experiment suggested that even a short pause could help people make more intentional decisions.
+          </p>
+          <p className={`${pCls} lg:w-[58%]`} style={pDark}>
+            Sift isn&rsquo;t about making every shopper abandon their cart. It&rsquo;s about giving them room to choose.
+          </p>
+          <p className={`${pCls} lg:w-[58%]`} style={pDark}>
+            Over time, those small moments of reflection could become a habit, helping people buy what they&rsquo;ll actually use and keep.
           </p>
         </section>
         </Reveal>
