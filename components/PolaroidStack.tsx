@@ -61,8 +61,8 @@ export default function PolaroidStack({ photos }: { photos: Photo[] }) {
         return (
           <div
             key={p.src}
-            // On a phone the prints are bigger and overlap more (36% wide, 13.3% overlap), so the stack still fits; from tablet up they are 32% of the column with an 8.2% overlap
-            className={`w-[36%] md:w-[32%] ${i === 0 ? 'ml-0' : 'ml-[-13.3%] md:ml-[-8.2%]'}`}
+            // On a phone the prints are bigger and overlap more (36% wide, 8% overlap), so the stack still fits; from tablet up they are 32% of the column with an 8.2% overlap
+            className={`w-[36%] md:w-[32%] ${i === 0 ? 'ml-0' : 'ml-[-8%] md:ml-[-8.2%]'}`}
             style={{ flex: 'none', position: 'relative', zIndex: isHovered ? 10 : i + 1 }}
             tabIndex={0}
             onPointerDown={e => { pointerType.current = e.pointerType; }}

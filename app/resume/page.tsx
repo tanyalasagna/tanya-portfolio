@@ -13,9 +13,9 @@ export const metadata: Metadata = { title: 'CV', alternates: { canonical: '/resu
 
 export default function ResumePage() {
   return (
-    // From 1280px up it starts at the same left edge as the About page (which sits left of centre); below that it is centred in the right panel, and wider than the case studies (up to 1120px) so the page fits without sideways scrolling even at 125% zoom. The top band beside the wordmark stays empty:
+    // Centred in the right panel, and wider than the case studies (up to 1120px) so the page fits without sideways scrolling even at 125% zoom. The top band beside the wordmark stays empty:
     // the content starts level with the first line of the bio (88px down), like the grid on the home page.
-    <div className="px-4 lg:px-8 lg:w-full lg:max-w-[1120px] lg:mx-auto xl:mr-0 xl:ml-[calc((100%_-_max(75%,min(100%,760px)))_/_2)] xl:w-auto xl:max-w-[880px] pb-32 lg:pb-20 pt-6 lg:pt-[88px]">
+    <div className="px-4 lg:px-8 lg:w-full lg:max-w-[1120px] lg:mx-auto pb-32 lg:pb-20 pt-6 lg:pt-[88px]">
       {/* Each part softly blurs in, one after the other, like the thumbnails on the landing page */}
       <BlurInStagger>
         <CvActions />
