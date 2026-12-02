@@ -67,7 +67,7 @@ export default function LeftPanel() {
 
   return (
     <aside
-      className="fixed left-0 top-0 h-full w-[354px] flex flex-col z-50"
+      className="fixed left-0 top-0 h-full w-[328px] flex flex-col z-50"
       style={{ padding: '32px', paddingTop: isCaseStudy ? '40px' : '32px', background: 'var(--bg)', containerType: 'inline-size' }}
       onClick={() => setColophonOpen(false)}
     >
@@ -103,8 +103,8 @@ export default function LeftPanel() {
         <>
           {/* Bio */}
           <div style={{ opacity: 0.8 }}>
-          <p className="leading-normal" style={{ color: 'var(--text-muted)', fontSize: '17px', marginBottom: '36px' }}>
-            I&rsquo;m a product designer with roots in content and experience spanning research, writing, and interaction design. I&rsquo;ve worked with agency clients at{' '}
+          <p className="leading-normal" style={{ color: 'var(--text-muted)', fontSize: '18px', marginBottom: '36px' }}>
+            I&rsquo;m a product designer with roots in writing. I&rsquo;ve worked across research, content, and interaction design, with agency clients at{' '}
             <a href="https://www.tossthe.co.in/marketing-studio/cx-branding/" data-cuelume-tap="" data-cuelume-emphasis="subtle" target="_blank" rel="noopener noreferrer" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline hover:underline px-[2px] -mx-[2px] rounded-[2px]">Toss the Coin{externalIcon}</a>,{' '}
             <span style={{ whiteSpace: 'nowrap' }}>in&#8209;house</span> teams at <a href="https://ankogcc.com/" data-cuelume-tap="" data-cuelume-emphasis="subtle" target="_blank" rel="noopener noreferrer" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline hover:underline px-[2px] -mx-[2px] rounded-[2px]">Anko{externalIcon}</a>, and <Link href="/resume" data-cuelume-navigate="" data-cuelume-emphasis="subtle" className="underline decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit hover:no-underline px-[2px] -mx-[2px] rounded-[2px]">more</Link>.
           </p>
@@ -126,7 +126,7 @@ export default function LeftPanel() {
             }}>
               Say hi:
             </span>
-            <ContactLinks sizeCls="text-[17px]" />
+            <ContactLinks sizeCls="text-[18px]" />
           </div>
         </>
       )}
