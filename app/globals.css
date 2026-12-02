@@ -127,6 +127,8 @@ body {
   width: 1.5px;
   background-image: repeating-linear-gradient(to bottom, var(--text) 0, var(--text) 1.5px, transparent 1.5px, transparent 4px);
 }
+/* A shorter line that stops at the text itself rather than the full line height, so lines stacked one under another read as separate blocks */
+.quote-line-trim::before { top: 0.42em; bottom: 0.38em; }
 
 /* The placeholder over a thumbnail that is still loading: a soft gray block with a light band passing across it */
 .thumb-skeleton {

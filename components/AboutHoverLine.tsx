@@ -23,7 +23,7 @@ const underline = 'underline decoration-dotted decoration-[1.5px] decoration-cur
 const captionCls = 'mt-3 text-[16px]';
 const captionStyle = { color: 'var(--text-muted)', fontStyle: 'italic', opacity: 0.8, lineHeight: 1.35 } as const;
 
-// The last line of the About text. "crocheting gifts for friends" and "capturing places I <3 on film" are underlined; hovering (or tapping, on a phone) one of them
+// The last line of the About text. "crocheting gifts for friends" and "capturing places I love on film" are underlined; hovering (or tapping, on a phone) one of them
 // shows its pictures in the space beside the text: the crochet pieces close together like a small pile of prints, or the film photos taking turns.
 export default function AboutHoverLine() {
   const [open, setOpen] = useState<Which>(null);
@@ -83,20 +83,20 @@ export default function AboutHoverLine() {
     ? { opacity: 1, filter: 'blur(0px)', visibility: 'visible', pointerEvents: 'auto' }
     : { opacity: 0, filter: 'blur(6px)', visibility: 'hidden', pointerEvents: 'none' };
 
-  // Beside the text on wide screens (1400px and up, where there is room next to the centred column). On anything narrower they open underneath it and push
+  // Beside the text on wide screens (1280px and up, where there is room next to the centred column). On anything narrower they open underneath it and push
   // the rest of the page down: the row grows from no height to the height of the pictures.
   // (Beside the text, the bottom of the pictures and their caption line up with the last line of the paragraph, so the caption is never pushed below the screen.)
   const place = (w: Exclude<Which, null>) =>
     `grid ${open === w ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'} [transition:grid-template-rows_300ms_ease,opacity_220ms_ease,filter_220ms_ease,visibility_220ms] motion-reduce:[transition:none] ` +
-    'min-[1400px]:absolute min-[1400px]:grid-rows-[1fr] min-[1400px]:bottom-0 min-[1400px]:left-[calc(100%+16px)]';
+    'min-[1280px]:absolute min-[1280px]:grid-rows-[1fr] min-[1280px]:bottom-0 min-[1280px]:left-[calc(100%+16px)]';
   // Clips the pictures while the row is closed or growing, with a little room at the sides and bottom for their tilt and shadow
-  const clip = 'min-h-0 overflow-hidden -mx-3 px-3 min-[1400px]:overflow-visible min-[1400px]:mx-0 min-[1400px]:px-0';
-  const inner = 'pt-3 pb-1 min-[1400px]:p-0';
+  const clip = 'min-h-0 overflow-hidden -mx-3 px-3 min-[1280px]:overflow-visible min-[1280px]:mx-0 min-[1280px]:px-0';
+  const inner = 'pt-3 pb-1 min-[1280px]:p-0';
 
   return (
     <div ref={wrapRef} className="relative mb-4">
       <p className="text-[17px] lg:text-[18px] leading-relaxed" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)', margin: 0 }}>
-        I still enjoy making things in different ways, from designing digital experiences to{' '}
+        Outside of design, you&rsquo;ll find me{' '}
         <a
           href={INSTAGRAM} target="_blank" rel="noopener noreferrer"
           // The underline goes away while the phrase is highlighted and its pictures are showing
@@ -109,7 +109,7 @@ export default function AboutHoverLine() {
           {/* With a mouse, a small diagonal arrow appears after "friends" while it is highlighted: this one is a link to another site */}
           {open === 'crochet' && !isTouch && <ArrowUpRight size={12} strokeWidth={1.75} aria-hidden style={{ display: 'inline', verticalAlign: 'middle', position: 'relative', top: '-1px', marginLeft: '3px' }} />}
         </a>{' '}
-        and{' '}
+        or{' '}
         <span
           tabIndex={0}
           // Not a link, so it keeps the ordinary arrow pointer on a mouse, so people can tell it can't be clicked
@@ -117,7 +117,7 @@ export default function AboutHoverLine() {
           style={marked('film')}
           onClick={() => { if (touched.current) { if (wasOpen.current) setOpen(null); else show('film'); } }}
           {...trigger('film')}
-        >capturing places I &lt;3 on film</span>.
+        >capturing places I love on film</span>.
       </p>
 
       {/* The crochet pieces, close together like a little pile of prints */}

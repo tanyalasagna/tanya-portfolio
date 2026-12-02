@@ -23,10 +23,10 @@ export const metadata: Metadata = { title: 'About', alternates: { canonical: '/a
 
 export default function AboutPage() {
   return (
-    // Centred in the right panel at the case-study width. The band beside the wordmark stays empty: the content starts level with the first line of the bio (88px down).
-    <div className="px-4 lg:px-5 xl:px-8 lg:w-[max(75%,min(100%,760px))] lg:mx-auto pb-32 lg:pb-20 pt-6 lg:pt-[88px]">
-      {/* From tablet up the whole page is one column (70% of the space) centred in the middle, the way the CV page sits */}
-      <div className="md:mx-auto md:w-[70%]">
+    // Centred in the right panel at the case-study width. The band beside the wordmark stays empty: the content starts level with the first line of the bio (100px down: the top of its capital letters).
+    <div className="px-4 lg:px-5 xl:px-8 lg:w-[max(75%,min(100%,760px))] lg:mx-auto pb-32 lg:pb-20 pt-6 lg:pt-[100px]">
+      {/* From tablet up the whole page is one column (70% of the space) centred in the middle. From 1280px it moves to the left of the space (72%, then 78% from 1400px), leaving room on the right for the crochet and film photos */}
+      <div className="md:mx-auto md:w-[70%] xl:ml-0 xl:w-[72%] min-[87.5rem]:w-[78%]">
       <BlurInStagger>
       {/* Three Polaroid-style photos in a loose stack that fans out on hover */}
       <PolaroidStack photos={PHOTOS} />
@@ -38,14 +38,18 @@ export default function AboutPage() {
 
       {/* Body text */}
       <p className={pCls} style={pStyle}>
-        Growing up, I was always tinkering with clay, fabric, and scraps. I filled dozens of journals and designed little web blogs along the way ~
+        Growing up, I was always tinkering with clay, fabric, and scraps, filling journals and designing little web blogs. These interests have taken different forms over the years. Here&rsquo;s the (ongoing) story:
       </p>
-      <p className={pCls} style={pStyle}>
-        I went on to study communication and psychology before starting my career in content writing. Working alongside designers at a marketing agency gave me a closer look at how small, considered decisions came together to shape an experience. Before long, I&rsquo;d unofficially made my way onto the design team.
-      </p>
-      <p className={pCls} style={pStyle}>
-        I still love writing, and my background in content continues to shape my approach to design. But I wanted to move beyond individual design tasks and play a greater role in shaping experiences from the start. So I pursued a master&rsquo;s in Human-Computer Interaction at Purdue to explore design research, methods, and practice more deeply.
-      </p>
+      {/* The story: each step set off by the dotted line used beside quoted passages in the case studies */}
+      <ul className="mb-4 flex flex-col gap-4" style={{ listStyle: 'none', padding: 0, margin: '0 0 16px' }}>
+        {[
+          <>My interests in writing, media, and storytelling led me to study Communication, English, and Psychology before becoming a content writer.</>,
+          <>Working alongside designers at a marketing agency, I loved seeing how ideas took shape through experimentation, iteration, and countless little decisions. Before long, I&rsquo;d unofficially made my way onto the design team.</>,
+          <>Writing still shapes my design process, but I wanted to explore design more deeply. So I decided to make things official, so to speak, with a master&rsquo;s in Human-Computer Interaction at Purdue.</>,
+        ].map((item, i) => (
+          <li key={i} className={`${pCls.replace('mb-4', '')} quote-line quote-line-trim pl-4`} style={pStyle}>{item}</li>
+        ))}
+      </ul>
       {/* The last line: two of its phrases are underlined and reveal pictures beside the text on hover */}
       <AboutHoverLine />
       <RolesSoFar />

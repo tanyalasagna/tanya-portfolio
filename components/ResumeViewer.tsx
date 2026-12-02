@@ -43,7 +43,7 @@ export default function ResumeViewer({ src, alt, pages = 1, links = [] }: { src:
     <div className="mt-6 relative">
       {/* The column the page fits to. The page is centred when it is narrower than the column, and scrolls sideways when it is wider. */}
       <div ref={colRef} className="overflow-x-auto" style={{ scrollbarWidth: 'thin' }}>
-        <div className="relative mx-auto" style={{ width: `${(zoom / 100) * PAGE_PX}px` }}>
+        <div className="relative mx-auto xl:ml-0" style={{ width: `${(zoom / 100) * PAGE_PX}px` }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={src} alt={alt} loading="lazy" decoding="async" draggable={false} style={{ display: 'block', width: '100%', height: 'auto' }} />
           {/* The border is dashed, like the lines after Experience, Projects, Education and Skills on the resume. It sits inside the page edge, because the scrolling column around it would cut off anything drawn outside */}

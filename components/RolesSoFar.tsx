@@ -1,6 +1,6 @@
 // Newest first. `from` and `to` are [year, month]; leave `to` out for a current role (with no `from`, no dates are shown).
 const ROLES: { company: string; role: string; short?: string; detail?: string; from?: [number, number]; to?: [number, number] }[] = [
-  { company: 'Purdue University', role: 'Teaching Assistant', short: 'TA', detail: '- UX Studios I, II & III', from: [2025, 1], to: [2026, 5] },
+  { company: 'Purdue University', role: 'Teaching Assistant', detail: '- UX Studios', from: [2025, 1], to: [2026, 5] },
   { company: 'Frogslayer', role: 'UX Designer', from: [2025, 8], to: [2025, 12] },
   { company: 'Toss the Coin', role: 'UX Content Designer', from: [2023, 3], to: [2024, 4] },
   { company: 'Anko GCC', role: 'Content Designer', from: [2022, 8], to: [2023, 3] },
@@ -17,8 +17,8 @@ function Period({ from, to }: { from: [number, number]; to?: [number, number] })
   const span = !to ? `${from[0]} - Present` : to[0] === from[0] ? `${from[0]}` : `${from[0]} - ${to[0]}`;
     return (
     <>
-      <span className="whitespace-nowrap">{span},</span>{' '}
-      <span className="whitespace-nowrap">({length})</span>
+      <span className="whitespace-nowrap lg:block min-[87.5rem]:inline">{span},</span>{' '}
+      <span className="whitespace-nowrap lg:block min-[87.5rem]:inline">({length})</span>
     </>
   );
 }
@@ -27,7 +27,7 @@ function Period({ from, to }: { from: [number, number]; to?: [number, number] })
 const headlineCls = 'text-[26px] sm:text-[30px] lg:text-[36px]';
 const headlineStyle = { fontFamily: "'Dreamer TM', serif", fontFeatureSettings: '"ss01"', letterSpacing: '0.07em', lineHeight: 1.15, color: 'var(--text)' };
 
-const textCls = 'text-[16px] leading-relaxed';
+const textCls = 'text-[16px] lg:text-[17px] leading-relaxed';
 const font = { fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' };
 const soft = { fontStyle: 'italic', opacity: 0.55 } as const;
 
@@ -53,16 +53,16 @@ export default function RolesSoFar() {
 
       {/* On phones: two columns, company and title, with the dates under the title. From 640px up the dates get a third column */}
       {/* From 640px to 1279px the spare width is shared equally between the two gaps. The type is a step smaller on phones so each title fits on one line */}
-      <ul className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 text-[16px] sm:grid-cols-[auto_auto_auto] sm:justify-between sm:gap-x-4 sm:gap-y-1.5 xl:grid-cols-[auto_auto_1fr] xl:justify-normal xl:gap-x-5 sm:text-[16px] lg:text-[16px]">
+      <ul className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 text-[16px] sm:grid-cols-[auto_auto_auto] sm:justify-between sm:gap-x-4 sm:gap-y-1.5 xl:grid-cols-[auto_auto_1fr] xl:justify-normal xl:gap-x-5 sm:text-[16px] lg:text-[17px]">
         {ROLES.map(({ company, role, short, detail, from, to }) => (
           <li key={company} className="col-span-2 grid grid-cols-subgrid items-start sm:col-span-3 sm:items-center">
             <span className="whitespace-nowrap">{company}</span>
             {/* `short` replaces the title below 1400px. On phones the title and its detail always stay on one line */}
-            <span className="whitespace-nowrap sm:whitespace-normal" style={soft}>
-              {short ? <><span className="min-[1400px]:hidden">{short}</span><span className="hidden min-[1400px]:inline">{role}</span></> : role}
+            <span className="min-[360px]:whitespace-nowrap" style={soft}>
+              {short ? <><span className="min-[1400px]:hidden">{short}</span><span className="hidden min-[87.5rem]:inline">{role}</span></> : role}
               {detail && <> <span className="sm:inline-block">{detail}</span></>}
             </span>
-            <span className="col-start-2 sm:col-start-auto sm:text-right sm:whitespace-nowrap" style={soft}>{from && <Period from={from} to={to} />}</span>
+            <span className="col-start-2 sm:col-start-auto sm:text-right min-[87.5rem]:whitespace-nowrap" style={soft}>{from && <Period from={from} to={to} />}</span>
           </li>
         ))}
         {/* A last row in the same columns, set further apart from the roles (32px). Below 1280px the sentence fills the titles column (on phones, 80% of it). From 1280px up it is broken into three set lines, a little wider than the titles column; its zero width stops it from stretching that column. */}
