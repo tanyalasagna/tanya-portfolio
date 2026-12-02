@@ -159,10 +159,10 @@ export default function MobileNav() {
                 {/* Row 1: clock */}
                 {/* The colophon pop-up covers this row; fade it so nothing peeks out around the pop-up */}
                 <div style={{ opacity: colophonOpen ? 0 : 1, transition: 'opacity 200ms ease' }}>
-                  <LiveClock sizeCls="text-[15px] sm:text-[16px]" color="var(--text)" />
+                  <LiveClock sizeCls="text-[16px] sm:text-[17px]" color="var(--text)" />
                 </div>
                 {/* Row 2: year + colophon */}
-                <div className="text-[15px] sm:text-[16px]" style={{ color: 'var(--text)', fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', fontWeight: 400, display: 'flex', alignItems: 'center', gap: '5px' }}>
+                <div className="text-[16px] sm:text-[17px]" style={{ color: 'var(--text)', fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', fontWeight: 400, display: 'flex', alignItems: 'center', gap: '5px' }}>
                   <span>2026</span>
                   <span
                     aria-hidden
@@ -186,7 +186,7 @@ export default function MobileNav() {
               </div>
               {/* Right column: Copy email (row 1) + LinkedIn (row 2), right-aligned */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'flex-end' }}>
-                <ContactLinks sizeCls="text-[15px] sm:text-[16px]" stacked dark />
+                <ContactLinks sizeCls="text-[16px] sm:text-[17px]" stacked dark />
               </div>
             </div>
 
@@ -197,13 +197,13 @@ export default function MobileNav() {
               style={{ position: 'absolute', left: '16px', bottom: '70px', width: 'fit-content', maxWidth: 'calc(100% - 32px)', background: '#F0F0EE', padding: '16px 20px', zIndex: 20, opacity: 0, pointerEvents: 'none' }}
             >
               <div style={{ position: 'relative', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                <span className="text-[15px] sm:text-[16px] lg:text-[18px]" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)', fontStyle: 'italic', fontWeight: 400 }}>Colophon</span>
+                <span className="text-[16px] sm:text-[17px] lg:text-[18px]" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)', fontStyle: 'italic', fontWeight: 400 }}>Colophon</span>
               </div>
               <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 {colophonLines.map((line, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
                   <span aria-hidden style={{ flex: 'none', marginTop: '0px' }}><PixelNumber n={i + 1} size={20} /></span>
-                  <p className="text-[15px] sm:text-[16px]" style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontStyle: 'normal', color: 'var(--text)', lineHeight: 1.4 }}>
+                  <p className="text-[16px] sm:text-[17px]" style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontStyle: 'normal', color: 'var(--text)', lineHeight: 1.4 }}>
                     {line.before}
                     {line.links.map((lk, j) => (
                       <span key={j}>

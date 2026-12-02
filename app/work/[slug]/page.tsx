@@ -63,8 +63,8 @@ export default async function CaseStudyPage({ params }: Props) {
               { label: project.toolsLabel ?? 'Tools', value: project.tools.join('\n') },
             ].map(({ label, value }) => (
               <div key={label} style={{ padding: '20px 18px', background: '#F0F0EE' }}>
-                <div className="mb-3 text-[15px] sm:text-[16px] lg:text-[18px]" style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>{label}</div>
-                <div className="text-[15px] sm:text-[16px] lg:text-[18px]" style={{ color: 'var(--text)', fontFamily: 'var(--font-dm-sans), sans-serif', lineHeight: 1.5, whiteSpace: 'pre-line' }}>{value}</div>
+                <div className="mb-3 text-[17px] lg:text-[18px]" style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>{label}</div>
+                <div className="text-[17px] lg:text-[18px]" style={{ color: 'var(--text)', fontFamily: 'var(--font-dm-sans), sans-serif', lineHeight: 1.5, whiteSpace: 'pre-line' }}>{value}</div>
               </div>
             ))}
           </div>
@@ -72,11 +72,11 @@ export default async function CaseStudyPage({ params }: Props) {
           {/* LoopyLoop only: what this write-up covers. A full-width block under the four above, the same 12px gap away and styled the same */}
           {project.slug === 'project-three' && (
             <div className="mt-3" style={{ padding: '20px 18px', background: '#F0F0EE' }}>
-              <div className="mb-3 flex items-center gap-2 text-[15px] sm:text-[16px] lg:text-[18px]" style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>
+              <div className="mb-3 flex items-center gap-2 text-[17px] lg:text-[18px]" style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>
                 <PixelNumber n="!" size={18} />
                 Note
               </div>
-              <div className="text-[15px] sm:text-[16px] lg:text-[18px]" style={{ color: 'var(--text)', fontFamily: 'var(--font-dm-sans), sans-serif', lineHeight: 1.5 }}>
+              <div className="text-[17px] lg:text-[18px]" style={{ color: 'var(--text)', fontFamily: 'var(--font-dm-sans), sans-serif', lineHeight: 1.5 }}>
                 <p style={{ margin: '0 0 12px' }}>
                   LoopyLoop was designed as a complete marketplace where fiber artists could buy, sell, and manage their creative projects. <span style={{ fontWeight: 500 }}>This case study highlights two flagship features: the <em>Material Identifier</em> and <em>Pattern Writing Tool</em>.</span>
                 </p>
@@ -91,11 +91,11 @@ export default async function CaseStudyPage({ params }: Props) {
           {/* eBook only: confidentiality note, same block style as the LoopyLoop note */}
           {project.slug === 'project-four' && (
             <div className="mt-3" style={{ padding: '20px 18px', background: '#F0F0EE' }}>
-              <div className="mb-3 flex items-center gap-2 text-[15px] sm:text-[16px] lg:text-[18px]" style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>
+              <div className="mb-3 flex items-center gap-2 text-[17px] lg:text-[18px]" style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>
                 <PixelNumber n="!" size={18} />
                 Note
               </div>
-              <div className="text-[15px] sm:text-[16px] lg:text-[18px]" style={{ color: 'var(--text)', fontFamily: 'var(--font-dm-sans), sans-serif', lineHeight: 1.5 }}>
+              <div className="text-[17px] lg:text-[18px]" style={{ color: 'var(--text)', fontFamily: 'var(--font-dm-sans), sans-serif', lineHeight: 1.5 }}>
                 <p style={{ margin: '0 0 12px' }}>
                   This project was completed for a client during my time at{' '}
                   <a href="https://www.tossthe.co.in/marketing-studio/cx-branding/" target="_blank" rel="noopener noreferrer" data-cuelume-tap="" data-cuelume-emphasis="subtle" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline hover:underline px-[2px] -mx-[2px] rounded-[2px]">

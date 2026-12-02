@@ -19,7 +19,7 @@ const edgeStyle = { fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', colo
 function Pill({ children, style, dark = false, scaled = false }: { children: React.ReactNode; style?: React.CSSProperties; dark?: boolean; scaled?: boolean }) {
   return (
     <span
-      className={`relative inline-flex items-center justify-center whitespace-nowrap ${scaled ? '' : 'text-[15px] sm:text-[16px]'}`}
+      className={`relative inline-flex items-center justify-center whitespace-nowrap ${scaled ? '' : 'text-[16px]'}`}
       style={{ ...(scaled ? { fontSize: 'clamp(10px, 2.7cqw, 16px)', padding: 'clamp(5px, 1.3cqw, 9px) clamp(7px, 1.6cqw, 12px)' } : { padding: '9px 12px' }), fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', color: dark ? '#FFFFFF' : 'var(--text)', lineHeight: 1.2, ...style }}
     >
       <PixelPill fill={dark ? '#383636' : '#FFFFFF'} stroke="none" strokeWidth={0} />
@@ -78,14 +78,14 @@ export default function WorkflowDiagram() {
             <Pill dark={step === 'Claude Code'}>{step}</Pill>
             <span className="flex items-center gap-2 py-1">
               <ArrowDown aria-hidden size={18} strokeWidth={1.5} style={arrow} />
-              <span className={`${edgeLabel} text-[13px]`} style={edgeStyle}>{edge}</span>
+              <span className={`${edgeLabel} text-[16px]`} style={edgeStyle}>{edge}</span>
             </span>
           </span>
         ))}
         <Pill>Browser</Pill>
         <span className="flex items-center gap-2 py-1">
           <Repeat aria-hidden size={16} strokeWidth={1.5} style={arrow} />
-          <span className={`${edgeLabel} text-[13px]`} style={edgeStyle}>View changes, refine and repeat (back to Figma)</span>
+          <span className={`${edgeLabel} text-[16px]`} style={edgeStyle}>View changes, refine and repeat (back to Figma)</span>
         </span>
       </div>
     </div>

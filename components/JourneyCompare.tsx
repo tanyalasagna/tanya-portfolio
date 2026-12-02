@@ -19,10 +19,10 @@ function Note({ pos, reduced, noun }: { pos: number; reduced: boolean | null; no
   const fade = reduced ? 'none' : 'color 180ms ease';
   return (
     <div style={{ fontFamily: 'var(--font-dm-sans)' }}>
-      <p className="text-[14px] sm:text-[15px] lg:text-[16px]" style={{ margin: 0, fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.8 }}>
+      <p className="text-[16px] lg:text-[16px]" style={{ margin: 0, fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.8 }}>
         Drag the handle left to see the <span style={{ fontWeight: 600 }}>Before</span> {noun}, or right to explore the <span style={{ fontWeight: 600 }}>After</span> {noun}.
       </p>
-      <div className="mt-2 flex items-center justify-between text-[14px] sm:text-[15px] lg:text-[16px]" style={{ fontWeight: 600 }}>
+      <div className="mt-2 flex items-center justify-between text-[16px] lg:text-[16px]" style={{ fontWeight: 600 }}>
         <span className="inline-flex items-center gap-1.5" style={{ color: pos <= 2 ? 'var(--text)' : LIGHT_GREY, transition: fade }}>{pos > 2 && <ArrowLeft size={16} strokeWidth={1.75} aria-hidden />}Before</span>
         <span className="inline-flex items-center gap-1.5" style={{ color: pos >= 98 ? 'var(--text)' : LIGHT_GREY, transition: fade }}>After{pos < 98 && <ArrowRight size={16} strokeWidth={1.75} aria-hidden />}</span>
       </div>
@@ -212,7 +212,7 @@ export default function JourneyCompare({ initial = 50, before, after, width, hei
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="mt-2 block ml-auto border-0 bg-transparent p-0 text-[14px]"
+          className="mt-2 block ml-auto border-0 bg-transparent p-0 text-[16px]"
           style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.7, cursor: 'pointer' }}
         >
           (Tap to expand)
@@ -241,7 +241,7 @@ export default function JourneyCompare({ initial = 50, before, after, width, hei
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close"
-              className="relative flex-none inline-flex items-center gap-1.5 border-0 bg-transparent text-[15px]"
+              className="relative flex-none inline-flex items-center gap-1.5 border-0 bg-transparent text-[16px]"
               style={{ padding: '8px 12px', color: '#FFFFFF', fontFamily: 'var(--font-dm-sans)', cursor: 'pointer' }}
             >
               <PixelPill fill="#383636" stroke="#FFFFFF" strokeWidth={0.3} />
@@ -254,7 +254,7 @@ export default function JourneyCompare({ initial = 50, before, after, width, hei
               <CompareBox pos={pos} setPos={setPos} scale={EXPANDED_SCALE} touched={touched} layers={layers} radius={radius} />
             </div>
           </div>
-          <p className="px-4 pb-4 text-center text-[14px]" style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.7 }} onClick={e => e.stopPropagation()}>
+          <p className="px-4 pb-4 text-center text-[16px]" style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.7 }} onClick={e => e.stopPropagation()}>
             Scroll sideways to see the whole {layers.noun}.
           </p>
         </div>,

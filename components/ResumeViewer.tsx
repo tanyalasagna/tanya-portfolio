@@ -68,7 +68,7 @@ export default function ResumeViewer({ src, alt, pages = 1, links = [] }: { src:
         <div
           role="group"
           aria-label="Resume viewer controls"
-          className="pointer-events-auto relative inline-flex items-center gap-1 text-[15px] sm:text-[16px] lg:-translate-y-full"
+          className="pointer-events-auto relative inline-flex items-center gap-1 text-[16px] lg:-translate-y-full"
           style={{ padding: '6px 14px', color: '#FFFFFF', fontFamily: 'var(--font-dm-sans)' }}
         >
           <PixelPill fill="#383636" stroke="#FFFFFF" strokeWidth={0.3} />

@@ -7,7 +7,7 @@ import RolesSoFar from '@/components/RolesSoFar';
 
 const headlineCls = 'text-[26px] sm:text-[30px] lg:text-[36px]';
 const headlineStyle = { fontFamily: "'Dreamer TM', serif", fontFeatureSettings: '"ss01"', letterSpacing: '0.045em', lineHeight: 1.15, color: 'var(--text)' };
-const pCls = 'text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed mb-4';
+const pCls = 'text-[17px] lg:text-[18px] leading-relaxed mb-4';
 const pStyle = { fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' };
 
 // Small line icons in the site's style, in place of emojis, set in the line of text

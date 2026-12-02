@@ -75,7 +75,7 @@ export default function VideoPlayer({ src, aspectRatio, fill = false, radius = 0
           style={{ accentColor: '#383636', cursor: 'pointer', height: '16px' }}
         />
         <span
-          className="flex-none text-[13px] sm:text-[14px]"
+          className="flex-none text-[16px]"
           style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.8, fontVariantNumeric: 'tabular-nums', textAlign: 'right' }}
         >
           {fmt(time)} / {fmt(duration)}

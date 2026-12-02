@@ -158,7 +158,7 @@ export default function FeatureTabs({ items }: { items: Feature[] }) {
                   {f.lead}
                 </p>
               )}
-              <p className="text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}>
+              <p className="text-[17px] lg:text-[18px] leading-relaxed" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}>
                 {f.body}
               </p>
             </div>
@@ -209,7 +209,7 @@ export default function FeatureTabs({ items }: { items: Feature[] }) {
             style={{ accentColor: '#383636', cursor: 'pointer', height: '16px' }}
           />
           <span
-            className="flex-none text-[14px] sm:text-[15px] lg:text-[16px]"
+            className="flex-none text-[16px] lg:text-[16px]"
             style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.8, fontVariantNumeric: 'tabular-nums', minWidth: '5.2em', textAlign: 'right' }}
           >
             {fmt(time)} / {fmt(duration)}

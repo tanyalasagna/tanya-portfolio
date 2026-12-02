@@ -9,11 +9,11 @@ import FlipBook from './FlipBook';
 import JourneyCompare from './JourneyCompare';
 import KioskIssuesDiagram from './KioskIssuesDiagram';
 
-const labelCls = 'text-[15px] sm:text-[16px] lg:text-[18px] mb-[2px]';
+const labelCls = 'text-[17px] lg:text-[18px] mb-[2px]';
 const labelStyle = { fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic' as const, fontWeight: 400, color: 'var(--text-muted)', opacity: 0.8 };
 const headlineCls = 'text-[26px] sm:text-[30px] lg:text-[36px] mb-4';
 const headlineStyle = { fontFamily: "'Dreamer TM', serif", fontFeatureSettings: '"ss01"', letterSpacing: '0.045em', lineHeight: 1.15, color: 'var(--text)' };
-const pColCls = 'text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed mb-4'; // body text inside a column, which sets its own width
+const pColCls = 'text-[17px] lg:text-[18px] leading-relaxed mb-4'; // body text inside a column, which sets its own width
 const pStyle = { fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' };
 
 export const frogslayerNavSections = [
@@ -41,7 +41,7 @@ function ArrowBullet({ children, last = false }: { children: React.ReactNode; la
 function ImagePlaceholder({ label }: { label: string }) {
   return (
     <div className="my-8 flex items-center justify-center" style={{ background: '#F0F0EE', aspectRatio: '16 / 9' }}>
-      <span className="text-[14px] sm:text-[15px] lg:text-[16px]" style={{ fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
+      <span className="text-[16px] lg:text-[16px]" style={{ fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
         {label}
       </span>
     </div>
@@ -56,7 +56,7 @@ function SectionGap() {
 // Credit under a photo: just a link reading "Source", with the arrow-then-underline behaviour
 function ImageSource() {
   return (
-    <p className="mt-2 text-[14px] sm:text-[15px] lg:text-[16px] lg:text-right" style={{ fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
+    <p className="mt-2 text-[16px] lg:text-[16px] lg:text-right" style={{ fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
       <a
         href="https://frogslayer.com/case-studies/ma-untangle-24m/"
         target="_blank"
@@ -140,7 +140,7 @@ export default function FrogslayerCaseStudyContent() {
             </div>
             <div className="mt-8">
               <KioskIssuesDiagram />
-              <p className="mt-2 text-[14px] sm:text-[15px] lg:text-[16px]" style={{ fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
+              <p className="mt-2 text-[16px] lg:text-[16px]" style={{ fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
                 A visual summary I created of kiosk issues discussed during discovery calls.
               </p>
             </div>
@@ -219,7 +219,7 @@ export default function FrogslayerCaseStudyContent() {
               <div className="p-4 sm:p-6 lg:p-8" style={{ background: '#F0F0EE' }}>
                 <LazyImg src="/images/frogslayer/ideation.webp" alt="Team ideation sketches and early interface explorations" style={{ display: 'block', width: '100%', height: 'auto' }} />
               </div>
-              <p className="mt-2 text-[14px] sm:text-[15px] lg:text-[16px]" style={{ fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
+              <p className="mt-2 text-[16px] lg:text-[16px]" style={{ fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
                 Early ideation sketches exploring kiosk layouts, navigation, and interaction patterns.
               </p>
             </div>
@@ -239,7 +239,7 @@ export default function FrogslayerCaseStudyContent() {
                 <div className="p-3" style={{ background: '#F0F0EE' }}>
                   <VideoPlayer src="/images/frogslayer/card-purchase-flow.mp4" aspectRatio="1354 / 1530" fill />
                 </div>
-                <p className="mt-2 text-[14px]" style={{ margin: '8px 0 0', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
+                <p className="mt-2 text-[16px]" style={{ margin: '8px 0 0', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
                   Interactive prototype of the card purchase flow.
                 </p>
               </div>
@@ -247,7 +247,7 @@ export default function FrogslayerCaseStudyContent() {
                 <div className="p-3" style={{ background: '#F0F0EE' }}>
                   <LazyImg src="/images/frogslayer/early-exploration.webp" alt="Early explorations" style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '1230 / 1528' }} />
                 </div>
-                <p className="mt-2 text-[14px]" style={{ margin: '8px 0 0', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
+                <p className="mt-2 text-[16px]" style={{ margin: '8px 0 0', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
                   Exploring purchase flows and UI variations.
                 </p>
               </div>
@@ -256,13 +256,13 @@ export default function FrogslayerCaseStudyContent() {
             <div className="mt-8 mb-6 hidden sm:block">
               <div className="flex gap-1.5 sm:gap-2 lg:gap-3" style={{ aspectRatio: '16 / 9' }}>
                 <div className="flex-none relative p-3 sm:p-4 lg:p-6" style={{ background: '#F0F0EE' }}>
-                  <p className="absolute left-0 top-full w-full mt-2 text-[14px] sm:text-[15px] lg:text-[16px]" style={{ fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
+                  <p className="absolute left-0 top-full w-full mt-2 text-[16px] lg:text-[16px]" style={{ fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
                     Interactive prototype of the card purchase flow.
                   </p>
                   <VideoPlayer src="/images/frogslayer/card-purchase-flow.mp4" aspectRatio="1354 / 1530" />
                 </div>
                 <div className="flex-none relative p-3 sm:p-4 lg:p-6" style={{ background: '#F0F0EE' }}>
-                  <p className="absolute left-0 top-full w-full mt-2 text-[14px] sm:text-[15px] lg:text-[16px]" style={{ fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
+                  <p className="absolute left-0 top-full w-full mt-2 text-[16px] lg:text-[16px]" style={{ fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
                     Exploring purchase flows and UI variations.
                   </p>
                   <LazyImg src="/images/frogslayer/early-exploration.webp" alt="Early explorations" className="" style={{ display: 'block', height: '100%', width: 'auto', aspectRatio: '1230 / 1528' }} />
@@ -326,7 +326,7 @@ export default function FrogslayerCaseStudyContent() {
                   <PixelNumber n={k} />
                   <div className="min-w-0">
                     <p style={{ margin: 0, fontWeight: 600 }}>{label}</p>
-                    <p className="text-[14px] sm:text-[15px] lg:text-[16px]" style={{ margin: 0, fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6, lineHeight: 1.5 }}>{text}</p>
+                    <p className="text-[16px] lg:text-[16px]" style={{ margin: 0, fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6, lineHeight: 1.5 }}>{text}</p>
                   </div>
                 </div>
               ))}
@@ -469,7 +469,7 @@ export default function FrogslayerCaseStudyContent() {
               <figure className="m-0 w-full sm:w-[85%] lg:w-[calc(54%-1.5rem)] lg:flex-none lg:self-end lg:relative">
                 <LazyImg src="/images/frogslayer/team-film-strip.webp" alt="A strip of four photo-booth pictures of the team grinning, huddled together and holding up desserts" style={{ display: 'block', width: '100%', height: 'auto' }} />
                 {/* On desktop the caption hangs below the strip, so the strip's own bottom edge stays level with the last block */}
-                <figcaption className="mt-2 lg:absolute lg:left-0 lg:top-full lg:w-full text-[14px] sm:text-[15px] lg:text-[16px]" style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
+                <figcaption className="mt-2 lg:absolute lg:left-0 lg:top-full lg:w-full text-[16px] lg:text-[16px]" style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
                   the team @ one of the many arcades we visited :)
                 </figcaption>
               </figure>

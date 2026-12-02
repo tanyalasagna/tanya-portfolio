@@ -17,7 +17,7 @@ function Tag({ children, tone }: { children: React.ReactNode; tone: Tone }) {
   const t = TONES[tone];
   return (
     <span
-      className="relative inline-flex items-center text-[15px] lg:text-[16px] whitespace-nowrap"
+      className="relative inline-flex items-center text-[16px] lg:text-[16px] whitespace-nowrap"
       style={{ padding: '8px 14px', color: t.color, fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', fontWeight: 400, lineHeight: 1.2 }}
     >
       <PixelPill fill={t.fill} stroke={t.stroke} strokeWidth={t.strokeWidth} />
@@ -72,7 +72,7 @@ function AgeLabel() {
       >
         18 &ndash; 29
       </span>
-      <span className="text-[15px] lg:text-[16px]" style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', marginLeft: '8px' }}>
+      <span className="text-[16px] lg:text-[16px]" style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', marginLeft: '8px' }}>
         years old
       </span>
     </span>

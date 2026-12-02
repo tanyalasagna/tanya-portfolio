@@ -241,11 +241,11 @@ function Thumbnail({ project }: { project: Project }) {
             ) : <WordmarkText text={project.title} />}
           </p>
           </Link>
-          <p className="text-[15px] lg:text-[18px]" style={{ lineHeight: 1.2, display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '5px' }}>
+          <p className="text-[17px] lg:text-[18px]" style={{ lineHeight: 1.2, display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '5px' }}>
             {/* Under the thumbnails only the year shows: whatever comes before the last comma ("Graduate capstone," and so on) is left off. The case study pages keep the full text. */}
             {[project.tags.join(', ').split(',').pop()!.trim(), ...(project.description ? project.description.split(' \\ ') : [])].map((part, i, arr) => (
               <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                <span style={{ color: i === 0 ? 'var(--text)' : 'var(--text-muted)', fontStyle: 'normal', fontFamily: i === 0 ? 'var(--font-dm-sans)' : undefined, opacity: 0.8 }}>{part}</span>
+                <span style={{ color: 'var(--text)', fontStyle: 'normal', fontFamily: i === 0 ? 'var(--font-dm-sans)' : undefined }}>{part}</span>
                 {i < arr.length - 1 && (
                   // The site's pixel sparkle between the tags: 20px like the one between "Copy email" and "LinkedIn", in the same dark colour as that one
                   <span

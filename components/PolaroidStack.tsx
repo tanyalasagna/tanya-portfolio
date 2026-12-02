@@ -107,7 +107,7 @@ export default function PolaroidStack({ photos }: { photos: Photo[] }) {
             className="pointer-events-none absolute left-0 right-0 top-full mt-3 flex justify-end md:left-[calc(83.6%+16px)] md:right-auto md:top-[calc(100%-24px)] md:mt-0 md:w-max md:justify-start xl:left-[calc(83.6%+44px)]"
           >
             <div
-              className="flex items-start gap-2 text-[14px] sm:text-[15px] lg:text-[16px]"
+              className="flex items-start gap-2 text-[16px] lg:text-[16px]"
               style={{
                 fontFamily: 'var(--font-dm-sans)',
                 // It simply appears: a quick fade with just a hint of blur, and goes just as quickly (the old one is gone as the new one arrives)

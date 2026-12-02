@@ -83,7 +83,7 @@ export default function ReachOutLink({ topic, children }: { topic: string; child
     }
   };
 
-  const label = 'mb-1.5 block text-[15px] sm:text-[16px]';
+  const label = 'mb-1.5 block text-[16px]';
   const labelStyle = { color: 'color-mix(in srgb, var(--bg) 62%, transparent)', fontStyle: 'italic' as const, fontFamily: 'var(--font-dm-sans)' };
   const field: React.CSSProperties = {
     width: '100%', boxSizing: 'border-box', padding: '10px 12px', borderRadius: 0,
@@ -153,7 +153,7 @@ export default function ReachOutLink({ topic, children }: { topic: string; child
             {status === 'sent' ? (
               <div style={{ padding: '8px 0 12px', fontFamily: 'var(--font-dm-sans), sans-serif', color: 'var(--bg)' }}>
                 <p className="text-[20px] sm:text-[22px]" style={{ margin: '0 0 8px', fontWeight: 700 }}>Thanks, your message is on its way.</p>
-                <p className="text-[15px] sm:text-[16px] lg:text-[18px]" style={{ margin: 0, lineHeight: 1.5 }}>I&rsquo;ll reply as soon as I can.</p>
+                <p className="text-[16px] lg:text-[18px]" style={{ margin: 0, lineHeight: 1.5 }}>I&rsquo;ll reply as soon as I can.</p>
               </div>
             ) : (
               <form onSubmit={submit} noValidate>
@@ -168,7 +168,7 @@ export default function ReachOutLink({ topic, children }: { topic: string; child
                   onChange={() => fieldErrors.email && setFieldErrors(f => ({ ...f, email: undefined }))}
                   style={fieldErrors.email ? { ...field, borderColor: 'var(--bg)' } : field}
                 />
-                {fieldErrors.email && <p id="contact-email-error" role="alert" className="text-[14px] sm:text-[15px]" style={fieldErrorStyle}>{fieldErrors.email}</p>}
+                {fieldErrors.email && <p id="contact-email-error" role="alert" className="text-[16px]" style={fieldErrorStyle}>{fieldErrors.email}</p>}
 
                 <label className={`${label} mt-4`} style={labelStyle} htmlFor="contact-message">Message</label>
                 <textarea
@@ -177,7 +177,7 @@ export default function ReachOutLink({ topic, children }: { topic: string; child
                   onChange={() => fieldErrors.message && setFieldErrors(f => ({ ...f, message: undefined }))}
                   style={{ ...field, resize: 'vertical', minHeight: 130, ...(fieldErrors.message ? { borderColor: 'var(--bg)' } : null) }}
                 />
-                {fieldErrors.message && <p id="contact-message-error" role="alert" className="text-[14px] sm:text-[15px]" style={fieldErrorStyle}>{fieldErrors.message}</p>}
+                {fieldErrors.message && <p id="contact-message-error" role="alert" className="text-[16px]" style={fieldErrorStyle}>{fieldErrors.message}</p>}
 
                 {/* Hidden from people; bots tend to fill it in */}
                 <div aria-hidden style={{ position: 'absolute', left: '-9999px', height: 0, overflow: 'hidden' }}>
@@ -188,7 +188,7 @@ export default function ReachOutLink({ topic, children }: { topic: string; child
                   <button
                     type="submit"
                     disabled={status === 'sending'}
-                    className="relative inline-flex items-center border-0 bg-transparent text-[15px] sm:text-[16px]"
+                    className="relative inline-flex items-center border-0 bg-transparent text-[16px]"
                     style={{ padding: '9px 18px', color: 'var(--ink)', fontFamily: 'var(--font-dm-sans)', cursor: status === 'sending' ? 'default' : 'pointer', opacity: status === 'sending' ? 0.6 : 1 }}
                   >
                     <PixelPill fill="var(--bg)" stroke="var(--ink)" strokeWidth={0.3} />
@@ -196,7 +196,7 @@ export default function ReachOutLink({ topic, children }: { topic: string; child
                     <Send size={16} strokeWidth={1.5} aria-hidden style={{ position: 'relative', marginLeft: 8 }} />
                   </button>
                   {status === 'error' && (
-                    <p role="alert" className="text-[14px] sm:text-[15px]" style={{ margin: 0, color: 'var(--bg)', fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic' }}>{error}</p>
+                    <p role="alert" className="text-[16px]" style={{ margin: 0, color: 'var(--bg)', fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic' }}>{error}</p>
                   )}
                 </div>
               </form>

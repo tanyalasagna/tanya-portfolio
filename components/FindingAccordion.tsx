@@ -41,7 +41,7 @@ export default function FindingAccordion({ items, className = '', columns = 1, n
               data-cuelume-emphasis="subtle"
             >
               {!numberedPoints && <PixelNumber n={i + 1} />}
-              <span className="flex-1 min-w-0 text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed" style={{ fontWeight: 700 }}>{f.title}</span>
+              <span className="flex-1 min-w-0 text-[17px] lg:text-[18px] leading-relaxed" style={{ fontWeight: 700 }}>{f.title}</span>
               <Plus
                 size={20}
                 strokeWidth={1.75}
@@ -68,14 +68,14 @@ export default function FindingAccordion({ items, className = '', columns = 1, n
                 {/* Indented by the pill (27px) plus its gap (12px), so the sentence starts under the first word of the heading */}
                 {typeof f.body === 'string' ? (
                   <p
-                    className={`pr-5 sm:pr-6 pb-5 sm:pb-6 ${pad} text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed`}
+                    className={`pr-5 sm:pr-6 pb-5 sm:pb-6 ${pad} text-[17px] lg:text-[18px] leading-relaxed`}
                     style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}
                   >
                     {f.body}
                   </p>
                 ) : (
                   <div
-                    className={`pr-5 sm:pr-6 pb-5 sm:pb-6 ${pad} text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed flex flex-col gap-3`}
+                    className={`pr-5 sm:pr-6 pb-5 sm:pb-6 ${pad} text-[17px] lg:text-[18px] leading-relaxed flex flex-col gap-3`}
                     style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}
                   >
                     {f.body.map((point, j) => (

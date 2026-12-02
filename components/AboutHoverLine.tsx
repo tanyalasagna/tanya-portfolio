@@ -20,7 +20,7 @@ const FILM = [
 type Which = 'crochet' | 'film' | null;
 
 const underline = 'underline decoration-dotted decoration-[1.5px] decoration-current underline-offset-[4px] cursor-pointer';
-const captionCls = 'mt-3 text-[14px] sm:text-[15px]';
+const captionCls = 'mt-3 text-[16px]';
 const captionStyle = { color: 'var(--text-muted)', fontStyle: 'italic', opacity: 0.8, lineHeight: 1.35 } as const;
 
 // The last line of the About text. "crocheting gifts for friends" and "capturing places I <3 on film" are underlined; hovering (or tapping, on a phone) one of them
@@ -95,7 +95,7 @@ export default function AboutHoverLine() {
 
   return (
     <div ref={wrapRef} className="relative mb-4">
-      <p className="text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)', margin: 0 }}>
+      <p className="text-[17px] lg:text-[18px] leading-relaxed" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)', margin: 0 }}>
         I still enjoy making things in different ways, from designing digital experiences to{' '}
         <a
           href={INSTAGRAM} target="_blank" rel="noopener noreferrer"

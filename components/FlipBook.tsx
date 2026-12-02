@@ -214,7 +214,7 @@ export default function FlipBook({ pages, ratio = '1000 / 1353' }: { pages: Page
         <div className="flex flex-col items-center gap-3 min-w-[9.5rem]">
           <span
             aria-live="polite"
-            className="text-[14px] sm:text-[15px] lg:text-[16px]"
+            className="text-[16px] lg:text-[16px]"
             style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.8, fontVariantNumeric: 'tabular-nums' }}
           >
             {label}{turned !== 0 && turned !== leafCount ? ` of ${pages.length}` : ''}

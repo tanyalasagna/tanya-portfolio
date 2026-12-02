@@ -49,7 +49,7 @@ function firstThumbnailBottom(): number | null {
   const [w, h] = (projects[0]?.thumbnailAspect ?? '4/3').split('/').map(Number);
   if (!w || !h) return null;
   const vw = document.documentElement.clientWidth;
-  const available = vw - 316; // the main column sits right of the 316px panel
+  const available = vw - 328; // the main column sits right of the 328px panel (wide enough for the bio to fit in four even lines)
   const width = vw >= 1280
     ? (available - Math.max(76, 0.055 * vw) - 32 - 30) / 2 // two columns: left padding, right padding, 30px between
     : Math.min(640, available - 76 - 24); // single column
@@ -103,7 +103,7 @@ export default function LeftPanel() {
 
   return (
     <aside
-      className="fixed left-0 top-0 h-full w-[316px] flex flex-col z-50"
+      className="fixed left-0 top-0 h-full w-[328px] flex flex-col z-50"
       style={{ padding: '32px', paddingTop: isCaseStudy ? '40px' : '32px', background: 'var(--bg)', containerType: 'inline-size' }}
       onClick={() => setColophonOpen(false)}
     >
@@ -139,7 +139,7 @@ export default function LeftPanel() {
         <>
           {/* Bio */}
           <div style={{ opacity: 0.8 }}>
-          <p className="leading-normal" style={{ color: 'var(--text-muted)', fontSize: '17px', marginBottom: `${blockGap}px` }}>
+          <p className="leading-normal" style={{ color: 'var(--text-muted)', fontSize: '18px', marginBottom: `${blockGap}px` }}>
             Hi, I&rsquo;m a product designer who&rsquo;s worked across content and design, with agency clients at{' '}
             <a href="https://www.tossthe.co.in/marketing-studio/cx-branding/" data-cuelume-tap="" data-cuelume-emphasis="subtle" target="_blank" rel="noopener noreferrer" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline hover:underline px-[2px] -mx-[2px] rounded-[2px]">Toss the Coin{externalIcon}</a>,{' '}
             <span style={{ whiteSpace: 'nowrap' }}>in&#8209;house</span> teams at <a href="https://ankogcc.com/" data-cuelume-tap="" data-cuelume-emphasis="subtle" target="_blank" rel="noopener noreferrer" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline hover:underline px-[2px] -mx-[2px] rounded-[2px]">Anko{externalIcon}</a>, and <Link href="/resume" data-cuelume-navigate="" data-cuelume-emphasis="subtle" className="underline decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit hover:no-underline px-[2px] -mx-[2px] rounded-[2px]">more</Link>.
@@ -153,7 +153,7 @@ export default function LeftPanel() {
 
           {/* Contact */}
           <div ref={sayHiRef} className="flex items-center flex-wrap gap-2" style={{ marginBottom: '32px' }}>
-            <span className="text-[15px] sm:text-[16px] lg:text-[17px]" style={{
+            <span className="text-[16px] sm:text-[17px] lg:text-[18px]" style={{
               color: 'var(--text)',
               fontFamily: 'var(--font-dm-sans)',
               fontStyle: 'italic',
@@ -162,7 +162,7 @@ export default function LeftPanel() {
             }}>
               Say hi:
             </span>
-            <ContactLinks sizeCls="text-[17px]" />
+            <ContactLinks sizeCls="text-[18px]" />
           </div>
         </>
       )}
@@ -181,7 +181,7 @@ export default function LeftPanel() {
             style={{ position: 'absolute', left: '20px', bottom: '95px', width: 'fit-content', background: '#F0F0EE', padding: '20px 22px', zIndex: 20, opacity: 0, pointerEvents: 'none' }}
           >
             <div style={{ position: 'relative', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-              <span className="text-[15px] sm:text-[16px] lg:text-[17px]" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)', fontStyle: 'italic', fontWeight: 400 }}>Colophon</span>
+              <span className="text-[16px] sm:text-[17px] lg:text-[18px]" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)', fontStyle: 'italic', fontWeight: 400 }}>Colophon</span>
             </div>
             <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: '10px' }}>
               {colophonLines.map((line, i) => (

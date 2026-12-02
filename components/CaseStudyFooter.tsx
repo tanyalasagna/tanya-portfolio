@@ -57,7 +57,7 @@ export default function CaseStudyFooter() {
         onClick={() => { setOpen((v) => !v); play(open ? 'close' : 'open', { theme: 'bubble', emphasis: 'subtle' }); }}
         aria-expanded={open}
         aria-controls="more-case-studies"
-        className="text-[15px] sm:text-[16px] underline decoration-[1.5px] decoration-current underline-offset-[4px] hover:no-underline"
+        className="text-[16px] underline decoration-[1.5px] decoration-current underline-offset-[4px] hover:no-underline"
         style={{
           fontFamily: 'var(--font-dm-sans)',
           fontWeight: 400,

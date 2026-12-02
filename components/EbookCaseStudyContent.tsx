@@ -3,12 +3,12 @@ import PixelNumber from './PixelNumber';
 import LazyImg from './LazyImg';
 import FlipBook from './FlipBook';
 
-const labelCls = 'text-[15px] sm:text-[16px] lg:text-[18px] mb-[2px]';
+const labelCls = 'text-[17px] lg:text-[18px] mb-[2px]';
 const labelStyle = { fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic' as const, fontWeight: 400, color: 'var(--text-muted)', opacity: 0.8 };
 const headlineCls = 'text-[26px] sm:text-[30px] lg:text-[36px] mb-4';
 const headlineStyle = { fontFamily: "'Dreamer TM', serif", fontFeatureSettings: '"ss01"', letterSpacing: '0.045em', lineHeight: 1.15, color: 'var(--text)' };
-const pCls = 'text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed mb-4 md:max-w-[85%]'; // body text runs at 85% width from tablet up
-const pColCls = 'text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed mb-4'; // paragraphs inside a half-width column
+const pCls = 'text-[17px] lg:text-[18px] leading-relaxed mb-4 md:max-w-[85%]'; // body text runs at 85% width from tablet up
+const pColCls = 'text-[17px] lg:text-[18px] leading-relaxed mb-4'; // paragraphs inside a half-width column
 const pStyle = { fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' };
 
 export const ebookNavSections = [
@@ -36,7 +36,7 @@ function ImageSlot({ caption, aspect = '16 / 9', src, alt = '' }: { caption?: st
           <div style={{ aspectRatio: aspect, background: 'var(--bg)', borderRadius: 8 }} />
         )}
       </div>
-      {caption && <p className="mt-2 text-[14px] sm:text-[15px] lg:text-[16px]" style={{ margin: '8px 0 0', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>{caption}</p>}
+      {caption && <p className="mt-2 text-[16px] lg:text-[16px]" style={{ margin: '8px 0 0', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>{caption}</p>}
     </div>
   );
 }
@@ -132,9 +132,9 @@ export default function EbookCaseStudyContent() {
             <h2 className={labelCls} style={labelStyle}>Reflections</h2>
             <div className="mt-4 md:max-w-[85%]">
               <div className="mb-1 flex items-center gap-3"><PixelNumber n={1} /><h3 className="text-[17px] sm:text-[18px] lg:text-[20px] font-bold" style={{ ...pStyle, margin: 0, lineHeight: 1.25 }}>Knowing when to step back.</h3></div>
-              <p className="text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed pl-[39px] mb-8" style={pStyle}>As a writer, it&rsquo;s tempting to put your own spin on everything. But telling the stories behind the students&rsquo; innovations reminded me that good storytelling sometimes means stepping back. My role was to bring their ideas together without losing what made each one unique.</p>
+              <p className="text-[17px] lg:text-[18px] leading-relaxed pl-[39px] mb-8" style={pStyle}>As a writer, it&rsquo;s tempting to put your own spin on everything. But telling the stories behind the students&rsquo; innovations reminded me that good storytelling sometimes means stepping back. My role was to bring their ideas together without losing what made each one unique.</p>
               <div className="mb-1 flex items-center gap-3"><PixelNumber n={2} /><h3 className="text-[17px] sm:text-[18px] lg:text-[20px] font-bold" style={{ ...pStyle, margin: 0, lineHeight: 1.25 }}>Making room for experimentation.</h3></div>
-              <p className="text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed pl-[39px]" style={{ ...pStyle, margin: 0 }}>I enjoyed finding room to play within the client&rsquo;s brand guidelines. Of the creative directions presented, the client chose the most experimental one! It reminded me not to hold back an idea just because it feels a little unexpected.</p>
+              <p className="text-[17px] lg:text-[18px] leading-relaxed pl-[39px]" style={{ ...pStyle, margin: 0 }}>I enjoyed finding room to play within the client&rsquo;s brand guidelines. Of the creative directions presented, the client chose the most experimental one! It reminded me not to hold back an idea just because it feels a little unexpected.</p>
             </div>
           </section>
         </Reveal>

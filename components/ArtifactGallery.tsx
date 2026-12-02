@@ -37,7 +37,7 @@ export default function ArtifactGallery({ images, columns = 3, prompt = 'Click a
     return (
       <figure key={src} className="m-0">
         {caption && (
-          <figcaption className="mb-2 text-[14px] sm:text-[15px] lg:text-[16px]" style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
+          <figcaption className="mb-2 text-[16px] lg:text-[16px]" style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
             {caption}
           </figcaption>
         )}
@@ -53,7 +53,7 @@ export default function ArtifactGallery({ images, columns = 3, prompt = 'Click a
           <LazyImg src={src} alt={alt} className="w-full" style={{ border }} />
         </button>
         {captionHint && (
-          <div className="mt-2 text-right text-[14px] sm:text-[15px] lg:text-[16px]" style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
+          <div className="mt-2 text-right text-[16px] lg:text-[16px]" style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
             {captionHint}
           </div>
         )}
@@ -88,7 +88,7 @@ export default function ArtifactGallery({ images, columns = 3, prompt = 'Click a
             type="button"
             onClick={() => setOpen(null)}
             aria-label="Close"
-            className="absolute top-4 right-4 sm:top-6 sm:right-6 inline-flex items-center gap-1.5 border-0 bg-transparent text-[15px] sm:text-[16px]"
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 inline-flex items-center gap-1.5 border-0 bg-transparent text-[16px]"
             style={{ position: 'absolute', padding: '8px 12px', color: '#FFFFFF', fontFamily: 'var(--font-dm-sans)', cursor: 'pointer' }}
             data-cuelume-close=""
             data-cuelume-emphasis="subtle"

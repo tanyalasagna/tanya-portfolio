@@ -5,11 +5,11 @@ import LazyImg from './LazyImg';
 import ClickToExpand from './ClickToExpand';
 import JourneyCompare from './JourneyCompare';
 
-const labelCls = 'text-[15px] sm:text-[16px] lg:text-[18px] mb-[2px]';
+const labelCls = 'text-[17px] lg:text-[18px] mb-[2px]';
 const labelStyle = { fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic' as const, fontWeight: 400, color: 'var(--text-muted)', opacity: 0.8 };
 const headlineCls = 'text-[26px] sm:text-[30px] lg:text-[36px] mb-4';
 const headlineStyle = { fontFamily: "'Dreamer TM', serif", fontFeatureSettings: '"ss01"', letterSpacing: '0.045em', lineHeight: 1.15, color: 'var(--text)' };
-const pColCls = 'text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed mb-4';
+const pColCls = 'text-[17px] lg:text-[18px] leading-relaxed mb-4';
 const pStyle = { fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' };
 const SCREEN_RADIUS = 8; // the slight rounding on every screen recording and screenshot
 
@@ -49,12 +49,12 @@ function PlatformLandscape({ caption }: { caption: string }) {
                   );
                 })}
               </div>
-              <p className="text-[15px] sm:text-[16px]" style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', color: 'var(--text)', lineHeight: 1.25 }}>{row.label}</p>
+              <p className="text-[16px]" style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', color: 'var(--text)', lineHeight: 1.25 }}>{row.label}</p>
             </div>
           ))}
         </div>
       </div>
-      <p className="lg:absolute lg:left-0 lg:top-full lg:w-full text-[14px] sm:text-[15px] lg:text-[16px]" style={{ margin: '8px 0 0', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>{caption}</p>
+      <p className="lg:absolute lg:left-0 lg:top-full lg:w-full text-[16px] lg:text-[16px]" style={{ margin: '8px 0 0', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>{caption}</p>
     </div>
   );
 }
@@ -66,7 +66,7 @@ function DemoVideo({ src, label }: { src: string; label: string }) {
       <div className="p-4 sm:p-6 lg:p-8" style={{ background: '#F0F0EE' }}>
         <VideoPlayer src={src} aspectRatio="16 / 9" fill radius={SCREEN_RADIUS} />
       </div>
-      <p className="mt-2 text-[14px] sm:text-[15px] lg:text-[16px]" style={{ margin: '8px 0 0', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>{label}</p>
+      <p className="mt-2 text-[16px] lg:text-[16px]" style={{ margin: '8px 0 0', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>{label}</p>
     </div>
   );
 }
@@ -193,7 +193,7 @@ export default function LoopyloopCaseStudyContent() {
               </div>
               <div className="w-full max-w-[200px] sm:max-w-[320px] lg:w-[30%] lg:max-w-none lg:flex-none min-w-0 lg:relative">
                 <LazyImg src="/images/loopyloop/joann.webp" alt="The team smiling for a group selfie in the aisles of a JOANN craft store" style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 10, boxShadow: '0 8px 24px rgba(0, 0, 0, 0.16)' }} />
-                <p className="lg:absolute lg:left-0 lg:top-full lg:w-full text-[14px] sm:text-[15px] lg:text-[16px]" style={{ margin: '8px 0 0', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>A visit to Joann Fabrics</p>
+                <p className="lg:absolute lg:left-0 lg:top-full lg:w-full text-[16px] lg:text-[16px]" style={{ margin: '8px 0 0', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>A visit to Joann Fabrics</p>
               </div>
             </div>
           </section>
@@ -223,7 +223,7 @@ export default function LoopyloopCaseStudyContent() {
                   <LazyImg src="/images/loopyloop/participatory.webp" alt="A participant's flowchart answering How would I make this sweater?, from identifying stitches and choosing yarn through to making the sweater and adjusting it" style={{ display: 'block', width: '100%', height: 'auto' }} />
                 </ClickToExpand>
               </div>
-              <p className="text-[14px] sm:text-[15px] lg:text-[16px]" style={{ margin: '8px 0 0', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>A participant&rsquo;s process for recreating the sweater, mapped during the workshop.</p>
+              <p className="text-[16px] lg:text-[16px]" style={{ margin: '8px 0 0', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>A participant&rsquo;s process for recreating the sweater, mapped during the workshop.</p>
             </div>
 
             <div className="lg:w-[58%]">
@@ -245,8 +245,8 @@ export default function LoopyloopCaseStudyContent() {
                 },
               ].map(r => (
                 <div key={r.title} className="p-5 sm:p-6" style={{ background: '#F0F0EE' }}>
-                  <p className="text-[15px] sm:text-[16px] lg:text-[18px]" style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontWeight: 700, color: 'var(--text)' }}>{r.title}</p>
-                  <p className="text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed" style={{ margin: '12px 0 0', fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}>
+                  <p className="text-[17px] lg:text-[18px]" style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontWeight: 700, color: 'var(--text)' }}>{r.title}</p>
+                  <p className="text-[17px] lg:text-[18px] leading-relaxed" style={{ margin: '12px 0 0', fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}>
                     {r.text} <span style={{ fontWeight: 600 }}>{r.bold}</span>
                   </p>
                 </div>
@@ -336,11 +336,11 @@ export default function LoopyloopCaseStudyContent() {
             <h2 className={labelCls} style={labelStyle}>Reflections</h2>
             <div className="mt-4 md:max-w-[85%]">
               <div className="mb-1 flex items-center gap-3"><PixelNumber n={1} /><h3 className="text-[17px] sm:text-[18px] lg:text-[20px] font-bold" style={{ ...pStyle, margin: 0, lineHeight: 1.25 }}>On designing from personal experience</h3></div>
-              <p className="text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed pl-[39px] mb-8" style={pStyle}>Being a crocheter helped me articulate the problem, but it also came with assumptions. Research and participatory workshops helped validate the frustrations I&rsquo;d observed and learn about experiences beyond my own.</p>
+              <p className="text-[17px] lg:text-[18px] leading-relaxed pl-[39px] mb-8" style={pStyle}>Being a crocheter helped me articulate the problem, but it also came with assumptions. Research and participatory workshops helped validate the frustrations I&rsquo;d observed and learn about experiences beyond my own.</p>
               <div className="mb-1 flex items-center gap-3"><PixelNumber n={2} /><h3 className="text-[17px] sm:text-[18px] lg:text-[20px] font-bold" style={{ ...pStyle, margin: 0, lineHeight: 1.25 }}>On balancing utility and delight</h3></div>
-              <p className="text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed pl-[39px] mb-8" style={pStyle}>It&rsquo;s tempting to keep adding tools and automating every step. But the messy parts of making are often part of the joy; it&rsquo;s the logistics that get in the way. LoopyLoop taught me to focus on easing those frustrations without taking away from the craft itself. I&rsquo;d love to keep working on projects that explore this balance.</p>
+              <p className="text-[17px] lg:text-[18px] leading-relaxed pl-[39px] mb-8" style={pStyle}>It&rsquo;s tempting to keep adding tools and automating every step. But the messy parts of making are often part of the joy; it&rsquo;s the logistics that get in the way. LoopyLoop taught me to focus on easing those frustrations without taking away from the craft itself. I&rsquo;d love to keep working on projects that explore this balance.</p>
               <div className="mb-1 flex items-center gap-3"><PixelNumber n={3} /><h3 className="text-[17px] sm:text-[18px] lg:text-[20px] font-bold" style={{ ...pStyle, margin: 0, lineHeight: 1.25 }}>If I revisited LoopyLoop today...</h3></div>
-              <p className="text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed pl-[39px]" style={{ ...pStyle, margin: 0 }}>I&rsquo;d consider modernizing an existing platform like Ravelry instead of building from scratch. Its patterns, data, and established community offer a valuable foundation worth preserving.</p>
+              <p className="text-[17px] lg:text-[18px] leading-relaxed pl-[39px]" style={{ ...pStyle, margin: 0 }}>I&rsquo;d consider modernizing an existing platform like Ravelry instead of building from scratch. Its patterns, data, and established community offer a valuable foundation worth preserving.</p>
             </div>
           </section>
         </Reveal>

@@ -101,7 +101,7 @@ export default function HookSidebar({ plain = false }: { plain?: boolean }) {
 
   return (
     <nav aria-label="Navigation" className="flex flex-col">
-      <span className="text-[15px] sm:text-[16px] lg:text-[17px]" style={{
+      <span className="text-[16px] sm:text-[17px] lg:text-[18px]" style={{
         color: 'var(--text)',
         fontFamily: 'var(--font-dm-sans)',
         fontStyle: 'italic',
@@ -142,7 +142,7 @@ export default function HookSidebar({ plain = false }: { plain?: boolean }) {
               data-cuelume-emphasis="subtle"
               onFocus={() => { setHoverIndex(index); setFocusInside(true); }}
               onBlur={() => setFocusInside(false)}
-              className="text-[15px] sm:text-[16px] lg:text-[17px]"
+              className="text-[16px] sm:text-[17px] lg:text-[18px]"
               style={{
                 color: isActive || plain ? 'var(--text)' : 'var(--text-muted)',
                 fontFamily: 'var(--font-dm-sans)',
