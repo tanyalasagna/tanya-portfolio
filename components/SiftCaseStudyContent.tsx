@@ -163,7 +163,7 @@ export default function SiftCaseStudyContent() {
             { label: 'Pick your pillars', lead: 'There\u2019s more than one reason to pause. (Money, Space, Need, etc.)', body: 'Choose which prompts are active, change them mid-session, or skip at any time. Sift puts shoppers in control of their own reflection.', src: '/images/sift/feature-pick-pillars.mp4' },
             { label: 'Reflect your way', lead: 'And more than one way to think it through.', body: 'Flip through the deck one card at a time, or spread it flat to see every reflection at once.', src: '/images/sift/feature-reflect.mp4' },
             { label: 'Look back', lead: 'Some thoughts are worth returning to.', body: 'Saved reflections land in a history page, showing which pillars you considered and what you told yourself.', src: '/images/sift/feature-look-back.mp4' },
-            { label: 'Buy or walk away', lead: 'But the decision is always yours.', body: 'Whether you buy or walk away, Sift leaves that decision to you, without judgment.', src: '/images/sift/feature-buy-or-walk.mp4' },
+            { label: 'Buy or walk away', lead: 'But the decision is always yours.', body: 'Whether you buy or walk away, Sift leaves that decision to you.', src: '/images/sift/feature-buy-or-walk.mp4' },
           ]} />
           </Reveal>
         </section>
