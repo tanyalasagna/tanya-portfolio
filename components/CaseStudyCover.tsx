@@ -45,17 +45,24 @@ export default function CaseStudyCover({ project }: { project: Project }) {
     >
       {project.thumbnail ? (
         isVideo ? (
+          <>
+          {/* The still sits behind the video: it shows while the video loads, if it can't load, and in print (where the video is hidden) */}
+          {project.poster && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={project.poster} alt={project.title} className="absolute inset-0 w-full h-full object-cover" style={{ display: 'block' }} />
+          )}
           <video
             ref={videoRef}
             src={project.thumbnail}
+            poster={project.poster}
             autoPlay
             muted
             loop={!project.videoPlayOnce}
             playsInline
-            className="w-full h-full object-cover"
-            style={{ display: 'block' }}
+            className="relative block w-full h-full object-cover print:hidden"
             onEnded={project.videoEndOnFirstFrame ? () => { if (videoRef.current) videoRef.current.currentTime = 0; } : undefined}
           />
+          </>
         ) : (
           /* eslint-disable-next-line @next/next/no-img-element */
           <img src={project.thumbnail} alt={project.title} className="w-full h-full object-cover" style={{ display: 'block' }} />

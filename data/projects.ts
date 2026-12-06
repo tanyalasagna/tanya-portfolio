@@ -8,6 +8,7 @@ export type Project = {
   description: string;
   thumbnail: string;
   thumbnailAspect?: string;
+  poster?: string; // a still of a video thumbnail: shown while the video loads, if it can't load, and when the page is printed
   videoPlayOnce?: boolean;
   videoEndOnFirstFrame?: boolean;
   role: string[];
@@ -28,6 +29,7 @@ export const projects: Project[] = [
     tags: ['Graduate capstone, 2026'],
     description: 'Web extension \\ AI prototyping',
     thumbnail: '/images/Sift TN (1).mp4',
+    poster: '/images/posters/sift.webp',
     thumbnailAspect: '3/2',
     videoPlayOnce: true,
     role: ['Product designer'],
@@ -62,6 +64,7 @@ export const projects: Project[] = [
     tags: ['Personal project, 2024'],
     description: 'Web platform \\ Participatory design',
     thumbnail: '/images/ll rounded.mp4',
+    poster: '/images/posters/project-three.webp',
     thumbnailAspect: '3/2',
     videoPlayOnce: true,
     videoEndOnFirstFrame: true,

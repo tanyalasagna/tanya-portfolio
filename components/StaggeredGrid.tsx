@@ -59,11 +59,13 @@ function WordmarkText({ text }: { text: string }) {
 function Thumbnail({ project }: { project: Project }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
+  const posterRef = useRef<HTMLImageElement>(null);
   const isVideo = /\.(mp4|webm|mov)$/i.test(project.thumbnail ?? '');
   const [ready, setReady] = useState(false); // the picture, or the video's first frame, has arrived
   // It may already be there before the page starts listening (a cached file), in which case no load event follows
   useEffect(() => {
     if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) setReady(true);
+    if (posterRef.current?.complete && posterRef.current.naturalWidth > 0) setReady(true);
     if (videoRef.current && videoRef.current.readyState >= 2) setReady(true);
   }, []);
   const [hovered, setHovered] = useState(false); // pointer is over the thumbnail image itself
@@ -83,7 +85,7 @@ function Thumbnail({ project }: { project: Project }) {
 
   // How far along the hover frost is right now (it builds up over a second or so), read from the live thumbnail
   const readFrost = (): FrostState | undefined => {
-    const tint = frostRef.current, media = thumbRef.current?.querySelector<HTMLElement>('video, img');
+    const tint = frostRef.current, media = thumbRef.current?.querySelector<HTMLElement>('video') ?? thumbRef.current?.querySelector<HTMLElement>('img');
     if (!tint || !shadowRef.current || !bottomRef.current || !media) return undefined;
     const ts = getComputedStyle(tint), ms = getComputedStyle(media);
     return {
@@ -168,14 +170,23 @@ function Thumbnail({ project }: { project: Project }) {
           onMouseLeave={() => setHovered(false)}
         >
           {isVideo ? (
+            <>
+            {/* The still sits behind the video: it shows while the video loads, if it can't load, and in print (where the video is hidden) */}
+            {project.poster && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img ref={posterRef} src={project.poster} alt={project.title} onLoad={() => setReady(true)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+            )}
             <video
               ref={videoRef}
               src={project.thumbnail}
+              poster={project.poster}
+              className="block print:hidden"
               onLoadedData={() => setReady(true)}
               muted loop={!project.videoPlayOnce} playsInline preload="none"
-              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transform: hovered ? 'scale(1.008)' : 'scale(1)', opacity: hovered ? 0.9 : 1, transition: 'transform 3000ms cubic-bezier(0.19, 1, 0.22, 1), opacity 600ms ease' }}
+              style={{ position: 'relative', width: '100%', height: '100%', objectFit: 'cover', transform: hovered ? 'scale(1.008)' : 'scale(1)', opacity: hovered ? 0.9 : 1, transition: 'transform 3000ms cubic-bezier(0.19, 1, 0.22, 1), opacity 600ms ease' }}
               onEnded={project.videoEndOnFirstFrame ? () => { if (videoRef.current) videoRef.current.currentTime = 0; } : undefined}
             />
+            </>
           ) : (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img ref={imgRef} onLoad={() => setReady(true)} src={project.thumbnail} alt={project.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transform: hovered ? 'scale(1.008)' : 'scale(1)', opacity: hovered ? 0.9 : 1, transition: 'transform 3000ms cubic-bezier(0.19, 1, 0.22, 1), opacity 600ms ease' }} />
@@ -354,8 +365,9 @@ export default function StaggeredGrid() {
       </div>
 
       {/* xl+: staggered two columns */}
-      <div className="hidden xl:block pb-20" style={{ paddingLeft: 'max(76px, 5.5vw)', paddingRight: '32px', paddingTop: '100px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px', alignItems: 'start' }}>
+      {/* Starts 80px from the left panel, like the About and CV pages, and stops growing at 1040px so the thumbnails aren't blown up on very large screens */}
+      <div className="hidden xl:block pb-20" style={{ paddingLeft: '80px', paddingRight: '32px', paddingTop: '100px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px', alignItems: 'start', maxWidth: '1040px' }}>
           <div ref={desktopL} style={{ display: 'flex', flexDirection: 'column', gap: '64px' }}>
             {leftCol.map((p) => (
               <div key={p.slug} style={{ opacity: 0 }}>
