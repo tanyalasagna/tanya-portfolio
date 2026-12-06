@@ -10,7 +10,7 @@ export default function CvActions() {
   const updated = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' });
   return (
     <div className="mx-auto min-[100rem]:ml-0 flex max-w-[816px] flex-wrap items-center justify-between gap-x-6 gap-y-2">
-      <span className="text-[16px] lg:text-[18px]" style={linkStyle}>Last updated: {updated}</span>
+      <span className="text-[16px] lg:text-[18px]" style={{ ...linkStyle, color: 'var(--text-muted)', opacity: 0.6 }}>Last updated: {updated}</span>
       <div className="ml-auto flex flex-wrap items-center gap-x-6 gap-y-2">
       <a href={RESUME_PDF} target="_blank" rel="noopener noreferrer" className={linkCls} style={linkStyle} data-cuelume-tap="" data-cuelume-emphasis="subtle">
         Open PDF
