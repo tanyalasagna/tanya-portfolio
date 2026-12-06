@@ -6,8 +6,11 @@ const linkStyle = { color: 'var(--text)', fontFamily: 'var(--font-dm-sans)' };
 
 // The two options at the top of the CV: open the resume PDF in a new tab, or download it. The row is as wide as the page is at 100%, so they line up with its right edge.
 export default function CvActions() {
+  // The date this page was last built (that is, deployed), in Chicago time
+  const updated = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' });
   return (
     <div className="mx-auto min-[100rem]:ml-0 flex max-w-[816px] flex-wrap items-center justify-end gap-x-6 gap-y-2">
+      <span className="text-[16px] lg:text-[18px]" style={{ ...linkStyle, fontStyle: 'italic', opacity: 0.6 }}>Last updated: {updated}</span>
       <a href={RESUME_PDF} target="_blank" rel="noopener noreferrer" className={linkCls} style={linkStyle} data-cuelume-tap="" data-cuelume-emphasis="subtle">
         Open PDF
         <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden />

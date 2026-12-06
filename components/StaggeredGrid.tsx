@@ -365,17 +365,17 @@ export default function StaggeredGrid() {
       </div>
 
       {/* xl+: staggered two columns */}
-      {/* Starts 80px from the left panel, like the About and CV pages, and stops growing at 1040px so the thumbnails aren't blown up on very large screens */}
+      {/* Starts 80px from the left panel, like the About and CV pages, and stops growing at 1040px so the thumbnails aren't blown up on very large screens. Past that width the grid moves right instead, so the right column always ends 32px from the page edge (as the left panel's content is 32px from the left edge) */}
       <div className="hidden xl:block pb-20" style={{ paddingLeft: '80px', paddingRight: '32px', paddingTop: '94px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px', alignItems: 'start', maxWidth: '1040px' }}>
-          <div ref={desktopL} style={{ display: 'flex', flexDirection: 'column', gap: '64px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px', alignItems: 'start', maxWidth: '1040px', marginLeft: 'auto' }}>
+          <div ref={desktopL} style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
             {leftCol.map((p) => (
               <div key={p.slug} style={{ opacity: 0 }}>
                 <Thumbnail project={p} />
               </div>
             ))}
           </div>
-          <div ref={desktopR} style={{ display: 'flex', flexDirection: 'column', gap: '64px', marginTop: '120px' }}>
+          <div ref={desktopR} style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
             {rightCol.map((p) => (
               <div key={p.slug} style={{ opacity: 0 }}>
                 <Thumbnail project={p} />
