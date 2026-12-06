@@ -354,7 +354,7 @@ export default function StaggeredGrid() {
       </div>
 
       {/* lg only: single column (thumbnails too small for two columns at this width) */}
-      <div className="hidden lg:block xl:hidden pb-20" style={{ paddingLeft: '76px', paddingRight: '24px', paddingTop: '100px' }}>
+      <div className="hidden lg:block xl:hidden pb-20" style={{ paddingLeft: '76px', paddingRight: '24px', paddingTop: '94px' }}>
         <div ref={desktopSingle} style={{ display: 'flex', flexDirection: 'column', gap: '64px', maxWidth: '640px' }}>
           {projects.map((p) => (
             <div key={p.slug} style={{ opacity: 0 }}>
@@ -366,7 +366,7 @@ export default function StaggeredGrid() {
 
       {/* xl+: staggered two columns */}
       {/* Starts 80px from the left panel, like the About and CV pages, and stops growing at 1040px so the thumbnails aren't blown up on very large screens */}
-      <div className="hidden xl:block pb-20" style={{ paddingLeft: '80px', paddingRight: '32px', paddingTop: '100px' }}>
+      <div className="hidden xl:block pb-20" style={{ paddingLeft: '80px', paddingRight: '32px', paddingTop: '94px' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px', alignItems: 'start', maxWidth: '1040px' }}>
           <div ref={desktopL} style={{ display: 'flex', flexDirection: 'column', gap: '64px' }}>
             {leftCol.map((p) => (

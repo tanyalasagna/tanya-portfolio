@@ -15,7 +15,7 @@ export default function ResumePage() {
   return (
     // On very large screens (1600px and up) it starts 80px from the left panel, like the Work and About pages. Below that it is centred in the right panel, and wider than the case studies (up to 1120px) so the page fits without sideways scrolling even at 125% zoom. The top band beside the wordmark stays empty:
     // the content starts level with the first line of the bio (88px down), like the grid on the home page.
-    <div className="px-4 lg:px-8 min-[100rem]:pl-20 lg:w-full lg:max-w-[1120px] lg:mx-auto min-[100rem]:mx-0 pb-32 lg:pb-20 pt-6 lg:pt-[100px]">
+    <div className="px-4 lg:px-8 min-[100rem]:pl-20 lg:w-full lg:max-w-[1120px] lg:mx-auto min-[100rem]:mx-0 pb-32 lg:pb-20 pt-6 lg:pt-[94px]">
       {/* Each part softly blurs in, one after the other, like the thumbnails on the landing page */}
       <BlurInStagger>
         <CvActions />

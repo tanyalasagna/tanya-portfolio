@@ -50,7 +50,7 @@ export default function LeftPanel() {
   const [colophonOpen, setColophonOpen] = useState(false);
   const [speakerHovered, setSpeakerHovered] = useState(false);
   const colophonRef = useRef<HTMLDivElement>(null);
-  // Even spacing down the panel: 20px from the name to the bio, then 40px between the bio, the navigation and "Say hi" (measured between the text itself)
+  // Spacing down the panel: 14px from the name to the bio (the two read as one block), then 40px between the bio, the navigation and "Say hi" (measured between the text itself)
   useEffect(() => {
     if (!colophonRef.current) return;
     if (colophonOpen) {
@@ -76,7 +76,7 @@ export default function LeftPanel() {
         <Link href="/" className="inline-block w-fit">
           <h1
             className="leading-none"
-            style={{ color: 'var(--text)', fontFamily: "'Dreamer TM', serif", fontFeatureSettings: '"ss01"', fontSize: '44px', marginBottom: '16px', letterSpacing: nameHovered ? '0.0385em' : '0.045em' }}
+            style={{ color: 'var(--text)', fontFamily: "'Dreamer TM', serif", fontFeatureSettings: '"ss01"', fontSize: '44px', marginBottom: '10px', letterSpacing: nameHovered ? '0.0385em' : '0.045em' }}
             onMouseEnter={() => { setNameHovered(true); play('select', { theme: 'bubble', emphasis: 'subtle' }); }}
             onMouseLeave={() => setNameHovered(false)}
           >

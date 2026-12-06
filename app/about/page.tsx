@@ -23,8 +23,8 @@ export const metadata: Metadata = { title: 'About', alternates: { canonical: '/a
 
 export default function AboutPage() {
   return (
-    // Centred in the right panel at the case-study width. The band beside the wordmark stays empty: the content starts level with the first line of the bio (100px down: the top of its capital letters).
-    <div className="px-4 lg:px-5 xl:px-8 min-[100rem]:pl-20 lg:w-[max(75%,min(100%,760px))] lg:mx-auto min-[100rem]:mx-0 min-[100rem]:w-auto pb-32 lg:pb-20 pt-6 lg:pt-[100px]">
+    // Centred in the right panel at the case-study width. The band beside the wordmark stays empty: the content starts level with the first line of the bio (94px down: the top of its capital letters).
+    <div className="px-4 lg:px-5 xl:px-8 min-[100rem]:pl-20 lg:w-[max(75%,min(100%,760px))] lg:mx-auto min-[100rem]:mx-0 min-[100rem]:w-auto pb-32 lg:pb-20 pt-6 lg:pt-[94px]">
       {/* From tablet up the whole page is one column centred in the middle (70% of the space). On very large screens (1600px and up) it starts 80px from the left panel, like the Work and CV pages, at a fixed 600px */}
       <div className="md:mx-auto md:w-[70%] xl:w-[78%] min-[100rem]:mx-0 min-[100rem]:w-[600px]">
       <BlurInStagger>
