@@ -52,6 +52,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <LeftPanel />
           </div>
 
+          {/* A soft blur over the bottom 32px of the page (desktop), so content that runs past the edge reads as continuing; fades out upward */}
+          <div
+            aria-hidden
+            className="hidden lg:block fixed bottom-0 right-0 left-[328px] h-8 z-40 pointer-events-none"
+            style={{
+              backdropFilter: 'blur(16px)',
+              WebkitBackdropFilter: 'blur(16px)',
+              maskImage: 'linear-gradient(to top, black, transparent)',
+              WebkitMaskImage: 'linear-gradient(to top, black, transparent)',
+            }}
+          />
+
           {/* Right / main content — document scrolls, left panel is fixed */}
           <main
             className="lg:ml-[328px] pt-14 lg:pt-0"
