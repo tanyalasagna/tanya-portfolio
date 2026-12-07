@@ -185,8 +185,8 @@ export default function LeftPanel() {
                 <button
                   onClick={e => { e.stopPropagation(); play(colophonOpen ? 'close' : 'open', { theme: 'bubble', emphasis: 'subtle' }); setColophonOpen(v => !v); }}
                   aria-expanded={colophonOpen}
-                  // The bio's grey by default; on hover it turns the site's dark text colour
-                  className="no-underline text-[color-mix(in_srgb,var(--text-muted)_80%,transparent)] hover:text-[var(--text)] transition-colors duration-150 px-[2px] -mx-[2px] rounded-[2px]"
+                  // The same grey as the clock line by default; on hover it turns the site's dark text colour
+                  className="no-underline text-[var(--text-muted)] opacity-60 hover:text-[var(--text)] hover:opacity-100 transition-[color,opacity] duration-150 px-[2px] -mx-[2px] rounded-[2px]"
                   style={{ border: 'none', padding: 0, cursor: 'pointer', fontFamily: 'inherit', fontSize: 'inherit', fontStyle: 'italic', fontWeight: 'inherit' }}
                 >
                   View colophon
