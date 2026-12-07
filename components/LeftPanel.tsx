@@ -6,7 +6,6 @@ import HookSidebar from './HookSidebar';
 import CaseStudyNav from './CaseStudyNav';
 import { useState, useRef, useEffect } from 'react';
 import { play } from 'cuelume';
-import SoundToggle from './SoundToggle';
 import { gsap } from 'gsap';
 import PixelNumber from './PixelNumber';
 import { usePathname } from 'next/navigation';
@@ -48,7 +47,6 @@ export default function LeftPanel() {
   const slug = isCaseStudy ? pathname.split('/')[2] : null;
   const [nameHovered, setNameHovered] = useState(false);
   const [colophonOpen, setColophonOpen] = useState(false);
-  const [speakerHovered, setSpeakerHovered] = useState(false);
   const colophonRef = useRef<HTMLDivElement>(null);
   // Spacing down the panel: 14px from the name to the bio (the two read as one block), then 40px between the bio, the navigation and "Say hi" (measured between the text itself)
   useEffect(() => {
@@ -165,11 +163,11 @@ export default function LeftPanel() {
             </div>
           </div>
 
-          {/* Sound toggle + clock */}
+          {/* Clock */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25px' }}>
-              <div style={{ opacity: 0.6 }}><LiveClock fontSize="18px" /></div>
-              <div style={{ color: 'var(--text-muted)', fontSize: '18px', fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', fontWeight: 400, display: 'flex', alignItems: 'center', gap: '5px' }}>
+              <div style={{ opacity: 0.6 }}><LiveClock fontSize="18px" italic /></div>
+              <div style={{ color: 'var(--text-muted)', fontSize: '18px', fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', fontWeight: 400, display: 'flex', alignItems: 'center', gap: '5px' }}>
                 <span style={{ opacity: 0.6 }}>2026</span>
                 <span
                   aria-hidden
@@ -187,17 +185,14 @@ export default function LeftPanel() {
                 <button
                   onClick={e => { e.stopPropagation(); play(colophonOpen ? 'close' : 'open', { theme: 'bubble', emphasis: 'subtle' }); setColophonOpen(v => !v); }}
                   aria-expanded={colophonOpen}
-                  className="underline decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit hover:no-underline px-[2px] -mx-[2px] rounded-[2px]"
-                  style={{ border: 'none', padding: 0, cursor: 'pointer', fontFamily: 'inherit', fontSize: 'inherit', fontStyle: 'italic', fontWeight: 'inherit', opacity: 0.6 }}
+                  // The bio's grey by default; on hover it turns the site's dark text colour
+                  className="no-underline text-[color-mix(in_srgb,var(--text-muted)_80%,transparent)] hover:text-[var(--text)] transition-colors duration-150 px-[2px] -mx-[2px] rounded-[2px]"
+                  style={{ border: 'none', padding: 0, cursor: 'pointer', fontFamily: 'inherit', fontSize: 'inherit', fontStyle: 'italic', fontWeight: 'inherit' }}
                 >
                   View colophon
                   <ChevronUp size={15} strokeWidth={1.5} aria-hidden style={{ display: 'inline', verticalAlign: 'middle', position: 'relative', top: '-1px', marginLeft: '3px', transform: colophonOpen ? 'rotate(180deg)' : 'none', transition: 'transform 200ms ease' }} />
                 </button>
               </div>
-            </div>
-            <div onMouseEnter={() => setSpeakerHovered(true)} onMouseLeave={() => setSpeakerHovered(false)}
-              style={{ background: 'var(--bg)', borderRadius: '50%', width: '34px', height: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, border: `1px solid ${speakerHovered ? 'var(--ink)' : 'var(--text-muted)'}`, opacity: 0.6, transition: 'border-color 150ms ease' }}>
-              <SoundToggle hovered={speakerHovered} />
             </div>
           </div>
         </>
