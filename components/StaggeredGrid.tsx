@@ -258,15 +258,8 @@ function Thumbnail({ project }: { project: Project }) {
               <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                 <span style={{ color: 'var(--text)', fontStyle: 'normal', fontFamily: i === 0 ? 'var(--font-dm-sans)' : undefined }}>{part}</span>
                 {i < arr.length - 1 && (
-                  // The site's pixel sparkle between the tags: 20px like the one between "Copy email" and "LinkedIn", in the same dark colour as that one
-                  <span
-                    aria-hidden
-                    style={{
-                      display: 'inline-block', width: 20, height: 20, flexShrink: 0, backgroundColor: 'var(--text)',
-                      WebkitMaskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")', maskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")',
-                      WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center',
-                    }}
-                  />
+                  // A backslash between the tags (as between the name, role and dates on the CV), in a softer grey than the tags
+                  <span aria-hidden style={{ color: 'var(--text-muted)', opacity: 0.6 }}>\</span>
                 )}
               </span>
             ))}

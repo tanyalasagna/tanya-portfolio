@@ -5,8 +5,7 @@ import { ArrowUpRight } from 'lucide-react';
 const linkStyle = {
   fontFamily: 'var(--font-dm-sans)',
   fontWeight: 400,
-  color: 'var(--text-muted)',
-  opacity: 0.8,
+  color: 'var(--text)',
 };
 
 const externalIcon = <ArrowUpRight size={12} strokeWidth={1.75} style={{ display: 'inline', verticalAlign: 'middle', position: 'relative', top: '-1px', marginLeft: '2px' }} aria-hidden />;
@@ -15,8 +14,8 @@ const sparkleIcon = (
   <span
     aria-hidden
     style={{
-      display: 'inline-block', width: 16, height: 16, flexShrink: 0,
-      backgroundColor: 'var(--text-muted)', opacity: 0.6, // the same size and grey as the sparkle between "2026" and "View colophon"
+      display: 'inline-block', width: 20, height: 20, flexShrink: 0,
+      backgroundColor: 'var(--text)', // the same sparkle, size (20px) and dark colour as the ones between the tags under the thumbnails
       WebkitMaskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")',
       maskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")',
       WebkitMaskSize: 'contain', maskSize: 'contain',
@@ -28,12 +27,12 @@ const sparkleIcon = (
 
 const baseCls = 'text-[var(--accent)] transition-colors duration-150';
 
-// Both links have the same emphasis as the "more" link in the bio: normal weight and the bio's grey, underlined. `dark` (the phone menu) uses the full dark text colour instead.
-export default function ContactLinks({ sizeCls = 'text-[18px]', stacked = false, dark = false, alignStart = false }: { sizeCls?: string; stacked?: boolean; dark?: boolean; alignStart?: boolean }) {
+// Both links are normal weight, underlined, in the site's default dark text colour.
+export default function ContactLinks({ sizeCls = 'text-[18px]', stacked = false, alignStart = false }: { sizeCls?: string; stacked?: boolean; alignStart?: boolean }) {
   const [copied, setCopied] = useState(false);
 
   const underlineCls = 'underline decoration-[1.5px] decoration-current hover:no-underline';
-  const style = dark ? { ...linkStyle, color: 'var(--text)', opacity: 1 } : linkStyle;
+  const style = linkStyle;
   const handleCopy = () => {
     navigator.clipboard.writeText('tanyabsingh25@gmail.com').then(() => {
       setCopied(true);

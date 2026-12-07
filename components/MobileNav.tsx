@@ -186,7 +186,7 @@ export default function MobileNav() {
               </div>
               {/* Right column: Copy email (row 1) + LinkedIn (row 2), right-aligned */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'flex-end' }}>
-                <ContactLinks sizeCls="text-[16px] sm:text-[17px]" stacked dark />
+                <ContactLinks sizeCls="text-[16px] sm:text-[17px]" stacked />
               </div>
             </div>
 

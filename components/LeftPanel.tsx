@@ -168,15 +168,15 @@ export default function LeftPanel() {
           {/* Sound toggle + clock */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25px' }}>
-              <div style={{ opacity: 0.6 }}><LiveClock fontSize="17px" /></div>
-              <div style={{ color: 'var(--text-muted)', fontSize: '17px', fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', fontWeight: 400, display: 'flex', alignItems: 'center', gap: '5px' }}>
+              <div style={{ opacity: 0.6 }}><LiveClock fontSize="18px" /></div>
+              <div style={{ color: 'var(--text-muted)', fontSize: '18px', fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', fontWeight: 400, display: 'flex', alignItems: 'center', gap: '5px' }}>
                 <span style={{ opacity: 0.6 }}>2026</span>
                 <span
                   aria-hidden
                   style={{
-                    display: 'inline-block', width: 16, height: 16, flexShrink: 0,
-                    // the same grey as the text on either side of it, and a little smaller than the sparkle between "Copy email" and "LinkedIn"
-                    backgroundColor: 'var(--text-muted)', opacity: 0.6,
+                    display: 'inline-block', width: 20, height: 20, flexShrink: 0,
+                    // the site's default dark text colour, like the sparkle between "Copy email" and "LinkedIn" (the same 20px size as that one)
+                    backgroundColor: 'var(--text)',
                     WebkitMaskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")',
                     maskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")',
                     WebkitMaskSize: 'contain', maskSize: 'contain',
