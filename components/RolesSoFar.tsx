@@ -29,7 +29,8 @@ const headlineStyle = { fontFamily: "'Dreamer TM', serif", fontFeatureSettings: 
 
 const textCls = 'text-[16px] lg:text-[17px] leading-relaxed';
 const font = { fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' };
-const soft = { fontStyle: 'italic', opacity: 0.55 } as const;
+// The roles and dates: italic, in the same grey as the bio in the left panel (the muted colour at 80%)
+const soft = { fontStyle: 'italic', fontWeight: 350, color: 'var(--text-muted)', opacity: 0.8 } as const;
 
 // A four-leaf clover for luck: the same shape and thin line as the Lucide icons in the photo captions above, with its leaves filled pastel green.
 const LEAVES = 'M4.02 12a2.827 2.827 0 1 1 3.81-4.17A2.827 2.827 0 1 1 12 4.02a2.827 2.827 0 1 1 4.17 3.81A2.827 2.827 0 1 1 19.98 12a2.827 2.827 0 1 1-3.81 4.17A2.827 2.827 0 1 1 12 19.98a2.827 2.827 0 1 1-4.17-3.81A1 1 0 1 1 4 12';

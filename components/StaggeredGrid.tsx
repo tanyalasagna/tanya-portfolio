@@ -308,9 +308,9 @@ export default function StaggeredGrid() {
         </div>
       </div>
 
-      {/* lg only: single column (thumbnails too small for two columns at this width) */}
-      <div className="hidden lg:block xl:hidden pb-20" style={{ paddingLeft: '76px', paddingRight: '24px', paddingTop: '100px' }}>
-        <div ref={desktopSingle} style={{ display: 'flex', flexDirection: 'column', gap: '64px', maxWidth: '640px' }}>
+      {/* lg only: single column (thumbnails too small for two columns at this width), filling the space 32px from the left panel and 32px from the page edge */}
+      <div className="hidden lg:block xl:hidden pb-20" style={{ paddingLeft: '32px', paddingRight: '32px', paddingTop: '100px' }}>
+        <div ref={desktopSingle} style={{ display: 'flex', flexDirection: 'column', gap: '64px' }}>
           {projects.map((p) => (
             <div key={p.slug} style={{ opacity: 0 }}>
               <Thumbnail project={p} />
