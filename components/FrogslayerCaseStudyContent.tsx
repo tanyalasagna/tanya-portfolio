@@ -61,7 +61,7 @@ function ImageSource() {
         href="https://frogslayer.com/case-studies/ma-untangle-24m/"
         target="_blank"
         rel="noopener noreferrer"
-        className="hover:underline underline-offset-[3px]"
+        className="underline-offset-[3px]"
       >
         Source<ArrowUpRight size={13} strokeWidth={1.75} aria-hidden style={{ display: 'inline', verticalAlign: 'middle', position: 'relative', top: '-1px', marginLeft: '1px' }} />
       </a>
@@ -88,7 +88,7 @@ export default function FrogslayerCaseStudyContent() {
                     href="https://frogslayer.com/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:underline underline-offset-[3px]"
+                    className="underline-offset-[3px]"
                   >
                     Frogslayer<ArrowUpRight size={15} strokeWidth={1.75} aria-hidden style={{ display: 'inline', verticalAlign: 'middle', position: 'relative', top: '-1px', marginLeft: '1px' }} />
                   </a>{' '}

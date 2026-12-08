@@ -1,7 +1,8 @@
 'use client';
 import Link from 'next/link';
 import LiveClock from './LiveClock';
-import ContactLinks from './ContactLinks';
+import SayHiHooks from './SayHiHooks';
+import SoundToggle from './SoundToggle';
 import HookSidebar from './HookSidebar';
 import CaseStudyNav from './CaseStudyNav';
 import { useState, useRef, useEffect } from 'react';
@@ -9,7 +10,7 @@ import { play } from 'cuelume';
 import { gsap } from 'gsap';
 import PixelNumber from './PixelNumber';
 import { usePathname } from 'next/navigation';
-import { ArrowUpRight, ChevronUp } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { siftNavSections } from './SiftCaseStudyContent';
 import { frogslayerNavSections } from './FrogslayerCaseStudyContent';
 import { loopyloopNavSections } from './LoopyloopCaseStudyContent';
@@ -103,8 +104,8 @@ export default function LeftPanel() {
           <div style={{ opacity: 0.8 }}>
           <p className="leading-normal" style={{ color: 'var(--text-muted)', fontSize: '18px', marginBottom: '36px' }}>
             I&rsquo;m a product designer with roots in writing. I&rsquo;ve worked across research, content, and interaction design, with agency clients at{' '}
-            <a href="https://www.tossthe.co.in/marketing-studio/cx-branding/" data-cuelume-tap="" data-cuelume-emphasis="subtle" target="_blank" rel="noopener noreferrer" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline hover:underline px-[2px] -mx-[2px] rounded-[2px]">Toss the Coin{externalIcon}</a>,{' '}
-            <span style={{ whiteSpace: 'nowrap' }}>in&#8209;house</span> teams at <a href="https://ankogcc.com/" data-cuelume-tap="" data-cuelume-emphasis="subtle" target="_blank" rel="noopener noreferrer" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline hover:underline px-[2px] -mx-[2px] rounded-[2px]">Anko{externalIcon}</a>, and <Link href="/resume" data-cuelume-navigate="" data-cuelume-emphasis="subtle" className="underline decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit hover:no-underline px-[2px] -mx-[2px] rounded-[2px]">more</Link>.
+            <a href="https://www.tossthe.co.in/marketing-studio/cx-branding/" data-cuelume-tap="" data-cuelume-emphasis="subtle" target="_blank" rel="noopener noreferrer" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline px-[2px] -mx-[2px] rounded-[2px]">Toss the Coin{externalIcon}</a>,{' '}
+            <span style={{ whiteSpace: 'nowrap' }}>in&#8209;house</span> teams at <a href="https://ankogcc.com/" data-cuelume-tap="" data-cuelume-emphasis="subtle" target="_blank" rel="noopener noreferrer" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline px-[2px] -mx-[2px] rounded-[2px]">Anko{externalIcon}</a>, and <Link href="/resume" data-cuelume-navigate="" data-cuelume-emphasis="subtle" className="underline decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit hover:no-underline px-[2px] -mx-[2px] rounded-[2px]">more</Link>.
           </p>
           </div>
 
@@ -113,18 +114,9 @@ export default function LeftPanel() {
             <HookSidebar />
           </div>
 
-          {/* Contact */}
-          <div className="flex items-center flex-wrap gap-2" style={{ marginBottom: '32px' }}>
-            <span className="text-[16px] sm:text-[17px] lg:text-[18px]" style={{
-              color: 'var(--text)',
-              fontFamily: 'var(--font-dm-sans)',
-              fontStyle: 'italic',
-              fontWeight: 400,
-              paddingLeft: '2px',
-            }}>
-              Say hi:
-            </span>
-            <ContactLinks sizeCls="text-[18px]" />
+          {/* Contact: a hook out to each link, like the Navigation list */}
+          <div style={{ marginBottom: '32px' }}>
+            <SayHiHooks />
           </div>
         </>
       )}
@@ -154,7 +146,7 @@ export default function LeftPanel() {
                   {line.links.map((lk, j) => (
                     <span key={j}>
                       {j > 0 && <><br />{(line.join ?? ' and ').trimStart()}</>}
-                      <a href={lk.href} target="_blank" rel="noopener noreferrer" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline hover:underline px-[2px] -mx-[2px] rounded-[2px]">{lk.label}{externalIcon}</a>
+                      <a href={lk.href} target="_blank" rel="noopener noreferrer" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline px-[2px] -mx-[2px] rounded-[2px]">{lk.label}{externalIcon}</a>
                     </span>
                   ))}
                 </p>
@@ -166,15 +158,15 @@ export default function LeftPanel() {
           {/* Clock */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25px' }}>
-              <div style={{ opacity: 0.6 }}><LiveClock fontSize="18px" italic /></div>
-              <div style={{ color: 'var(--text-muted)', fontSize: '18px', fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', fontWeight: 400, display: 'flex', alignItems: 'center', gap: '5px' }}>
+              <div style={{ opacity: 0.6 }}><LiveClock fontSize="18px" /></div>
+              <div style={{ color: 'var(--text-muted)', fontSize: '18px', fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', fontWeight: 400, display: 'flex', alignItems: 'center', gap: '5px' }}>
                 <span style={{ opacity: 0.6 }}>2026</span>
                 <span
                   aria-hidden
                   style={{
-                    display: 'inline-block', width: 20, height: 20, flexShrink: 0,
-                    // the site's default dark text colour, like the sparkle between "Copy email" and "LinkedIn" (the same 20px size as that one)
-                    backgroundColor: 'var(--text)',
+                    display: 'inline-block', width: 17, height: 17, flexShrink: 0,
+                    // a touch smaller than the sparkle between the tags (17px), in a grey just a little darker than the footer text beside it
+                    backgroundColor: 'var(--text-muted)', opacity: 0.75,
                     WebkitMaskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")',
                     maskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")',
                     WebkitMaskSize: 'contain', maskSize: 'contain',
@@ -186,12 +178,25 @@ export default function LeftPanel() {
                   onClick={e => { e.stopPropagation(); play(colophonOpen ? 'close' : 'open', { theme: 'bubble', emphasis: 'subtle' }); setColophonOpen(v => !v); }}
                   aria-expanded={colophonOpen}
                   // The same grey as the clock line by default; on hover it turns the site's dark text colour
-                  className="no-underline text-[var(--text-muted)] opacity-60 hover:text-[var(--text)] hover:opacity-100 transition-[color,opacity] duration-150 px-[2px] -mx-[2px] rounded-[2px]"
+                  className="underline decoration-[1.5px] decoration-current underline-offset-[4px] text-[var(--text-muted)] opacity-60 hover:text-[var(--text)] hover:opacity-100 transition-[color,opacity] duration-150 px-[2px] -mx-[2px] rounded-[2px]"
                   style={{ border: 'none', padding: 0, cursor: 'pointer', fontFamily: 'inherit', fontSize: 'inherit', fontStyle: 'italic', fontWeight: 'inherit' }}
                 >
-                  View colophon
-                  <ChevronUp size={15} strokeWidth={1.5} aria-hidden style={{ display: 'inline', verticalAlign: 'middle', position: 'relative', top: '-1px', marginLeft: '3px', transform: colophonOpen ? 'rotate(180deg)' : 'none', transition: 'transform 200ms ease' }} />
+                  Colophon
                 </button>
+                <span
+                  aria-hidden
+                  style={{
+                    display: 'inline-block', width: 17, height: 17, flexShrink: 0,
+                    // a touch smaller than the sparkle between the tags (17px), in a grey just a little darker than the footer text beside it
+                    backgroundColor: 'var(--text-muted)', opacity: 0.75,
+                    WebkitMaskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")',
+                    maskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")',
+                    WebkitMaskSize: 'contain', maskSize: 'contain',
+                    WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat',
+                    WebkitMaskPosition: 'center', maskPosition: 'center',
+                  }}
+                />
+                <SoundToggle />
               </div>
             </div>
           </div>

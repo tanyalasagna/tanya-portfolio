@@ -104,7 +104,7 @@ export default function SiftCaseStudyContent() {
                   href="https://www.unep.org/en/news-and-stories/press-release/unsustainable-fashion-and-textiles-focus-international-day-zero"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[16px] lg:text-[16px] hover:underline underline-offset-[3px]"
+                  className="text-[16px] lg:text-[16px] underline-offset-[3px]"
                   style={{ fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}
                 >
                   (UNEP, 2024<ArrowUpRight size={13} strokeWidth={1.75} aria-hidden style={{ display: 'inline', verticalAlign: 'middle', position: 'relative', top: '-1px', marginLeft: '1px' }} />)
