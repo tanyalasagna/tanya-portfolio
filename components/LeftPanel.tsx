@@ -1,6 +1,5 @@
 'use client';
 import Link from 'next/link';
-import LiveClock from './LiveClock';
 import SayHiHooks from './SayHiHooks';
 import SoundToggle from './SoundToggle';
 import HookSidebar from './HookSidebar';
@@ -132,7 +131,7 @@ export default function LeftPanel() {
           <div
             ref={colophonRef}
             onClick={e => e.stopPropagation()}
-            style={{ position: 'absolute', left: '20px', bottom: '95px', width: 'fit-content', background: '#F0F0EE', padding: '20px 22px', zIndex: 20, opacity: 0, pointerEvents: 'none' }}
+            style={{ position: 'absolute', left: '20px', bottom: '68px', width: 'fit-content', background: '#F0F0EE', padding: '20px 22px', zIndex: 20, opacity: 0, pointerEvents: 'none' }}
           >
             <div style={{ position: 'relative', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
               <span className="text-[17px]" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)', fontStyle: 'italic', fontWeight: 400 }}>Colophon</span>
@@ -158,7 +157,6 @@ export default function LeftPanel() {
           {/* Clock */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25px' }}>
-              <div style={{ opacity: 0.6 }}><LiveClock fontSize="18px" /></div>
               <div style={{ color: 'var(--text-muted)', fontSize: '18px', fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', fontWeight: 400, display: 'flex', alignItems: 'center', gap: '5px' }}>
                 <span style={{ opacity: 0.6 }}>2026</span>
                 <span

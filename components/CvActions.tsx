@@ -2,7 +2,7 @@ import { ArrowUpRight, Download } from 'lucide-react';
 
 export const RESUME_PDF = '/Tanya_Singh_Resume.pdf';
 // When the resume was last updated. Change this by hand whenever the resume (public/Tanya_Singh_Resume.pdf and the page image) is replaced.
-const RESUME_UPDATED = 'Dec 5, 2026';
+const RESUME_UPDATED = 'Dec 13, 2026';
 const linkCls = 'inline-flex items-center gap-1.5 text-[16px] lg:text-[18px] underline decoration-dotted decoration-[1.5px] decoration-current underline-offset-[4px] hover:no-underline px-[2px] -mx-[2px] rounded-[2px]';
 const linkStyle = { color: 'var(--text)', fontFamily: 'var(--font-dm-sans)' };
 

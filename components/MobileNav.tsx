@@ -9,7 +9,6 @@ import PixelNumber from './PixelNumber';
 import { ArrowUpRight, ChevronUp, Menu, X } from 'lucide-react';
 
 const externalIcon = <ArrowUpRight size={12} strokeWidth={1.75} style={{ display: 'inline', verticalAlign: 'middle', position: 'relative', top: '-1px', marginLeft: '2px' }} aria-hidden />;
-import LiveClock from './LiveClock';
 import ContactLinks from './ContactLinks';
 import HookSidebar from './HookSidebar';
 import { pixelNotchClip, PixelEdgeLine } from './PixelEdge';
@@ -154,13 +153,8 @@ export default function MobileNav() {
 
             {/* Bottom row: two aligned columns */}
             <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
-              {/* Left column: row1=clock+speaker, row2=colophon */}
+              {/* Left column: year + colophon (the location and clock are off for now: components/LiveClock.tsx is kept to bring back) */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                {/* Row 1: clock */}
-                {/* The colophon pop-up covers this row; fade it so nothing peeks out around the pop-up */}
-                <div style={{ opacity: colophonOpen ? 0 : 1, transition: 'opacity 200ms ease' }}>
-                  <LiveClock sizeCls="text-[16px] sm:text-[17px]" color="var(--text)" />
-                </div>
                 {/* Row 2: year + colophon */}
                 <div className="text-[16px] sm:text-[17px]" style={{ color: 'var(--text)', fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', fontWeight: 400, display: 'flex', alignItems: 'center', gap: '5px' }}>
                   <span>2026</span>
