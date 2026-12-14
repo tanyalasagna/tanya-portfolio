@@ -40,10 +40,10 @@ export const projects: Project[] = [
   },
   {
     slug: 'capstone',
-    title: 'Rethinking touchscreen UX for self-service kiosks',
+    title: 'Creating reusable design guidelines for arcade kiosks',
     displayTitle: 'Frogslayer',
-    subtitle: 'Rethinking touchscreen UX for self-service kiosks',
-    mobileTitle: 'Rethinking touchscreen UX for self-service kiosks',
+    subtitle: 'Creating reusable design guidelines for arcade kiosks',
+    mobileTitle: 'Creating reusable design guidelines for arcade kiosks',
     tags: ['Apprenticeship, 2025'],
     description: 'Design research \\ Usability testing',
     thumbnail: '/images/fs new pixel.png',

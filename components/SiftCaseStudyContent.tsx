@@ -88,7 +88,7 @@ export default function SiftCaseStudyContent() {
             Problem
           </h2>
           <h3
-            className="text-[26px] sm:text-[30px] lg:text-[36px] mb-4"
+            className="text-[26px] sm:text-[29px] lg:text-[34px] mb-4"
             style={{ fontFamily: "'Dreamer TM', serif", fontFeatureSettings: '"ss01"', letterSpacing: '0.045em', lineHeight: 1.15, color: 'var(--text)' }}
           >
             We know we buy too much.<br />Yet we keep buying.
@@ -143,7 +143,7 @@ export default function SiftCaseStudyContent() {
             Solution
           </h2>
           <h3
-            className="text-[26px] sm:text-[30px] lg:text-[36px] mb-4"
+            className="text-[26px] sm:text-[29px] lg:text-[34px] mb-4"
             style={{ fontFamily: "'Dreamer TM', serif", fontFeatureSettings: '"ss01"', letterSpacing: '0.045em', lineHeight: 1.15, color: 'var(--text)' }}
           >
             A deck of reflection cards<span style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 700, letterSpacing: 0 }}>,</span> right at checkout.
@@ -181,7 +181,7 @@ export default function SiftCaseStudyContent() {
             Process
           </h2>
           <h3
-            className="text-[26px] sm:text-[30px] lg:text-[36px] mb-6"
+            className="text-[26px] sm:text-[29px] lg:text-[34px] mb-6"
             style={{ fontFamily: "'Dreamer TM', serif", fontFeatureSettings: '"ss01"', letterSpacing: '0.045em', lineHeight: 1.15, color: 'var(--text)' }}
           >
             What happens between wanting something and buying it?
@@ -254,7 +254,7 @@ export default function SiftCaseStudyContent() {
           {/* The paragraphs are exactly as wide as the subline above them: they add no width of their own (w-0), so the wrapper is sized by the subline */}
           <div className="w-fit max-w-full">
           <h3
-            className="text-[26px] sm:text-[30px] lg:text-[36px] mb-6"
+            className="text-[26px] sm:text-[29px] lg:text-[34px] mb-6"
             style={{ fontFamily: "'Dreamer TM', serif", fontFeatureSettings: '"ss01"', letterSpacing: '0.045em', lineHeight: 1.15, color: 'var(--text)' }}
           >
             What would it take to make a pause meaningful?
@@ -325,7 +325,7 @@ export default function SiftCaseStudyContent() {
             Building with AI
           </h2>
           <h3
-            className="text-[26px] sm:text-[30px] lg:text-[36px] mb-6"
+            className="text-[26px] sm:text-[29px] lg:text-[34px] mb-6"
             style={{ fontFamily: "'Dreamer TM', serif", fontFeatureSettings: '"ss01"', letterSpacing: '0.045em', lineHeight: 1.15, color: 'var(--text)' }}
           >
             From Figma to a working Chrome extension.
@@ -386,7 +386,7 @@ export default function SiftCaseStudyContent() {
             Potential Impact
           </h2>
           <h3
-            className="text-[26px] sm:text-[30px] lg:text-[36px] mb-6"
+            className="text-[26px] sm:text-[29px] lg:text-[34px] mb-6"
             style={{ fontFamily: "'Dreamer TM', serif", fontFeatureSettings: '"ss01"', letterSpacing: '0.045em', lineHeight: 1.15, color: 'var(--text)' }}
           >
             What if sifting became part of shopping?
@@ -419,7 +419,7 @@ export default function SiftCaseStudyContent() {
             Reflection
           </h2>
           <h3
-            className="text-[26px] sm:text-[30px] lg:text-[36px] mb-6"
+            className="text-[26px] sm:text-[29px] lg:text-[34px] mb-6"
             style={{ fontFamily: "'Dreamer TM', serif", fontFeatureSettings: '"ss01"', letterSpacing: '0.045em', lineHeight: 1.15, color: 'var(--text)' }}
           >
             What speed made possible<span style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 700, letterSpacing: 0 }}>,</span> and what still needed time.

@@ -5,7 +5,7 @@ import FlipBook from './FlipBook';
 
 const labelCls = 'text-[17px] lg:text-[18px] mb-[2px]';
 const labelStyle = { fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic' as const, fontWeight: 400, color: 'var(--text-muted)', opacity: 0.8 };
-const headlineCls = 'text-[26px] sm:text-[30px] lg:text-[36px] mb-4';
+const headlineCls = 'text-[26px] sm:text-[29px] lg:text-[34px] mb-4';
 const headlineStyle = { fontFamily: "'Dreamer TM', serif", fontFeatureSettings: '"ss01"', letterSpacing: '0.045em', lineHeight: 1.15, color: 'var(--text)' };
 const pCls = 'text-[17px] lg:text-[18px] leading-relaxed mb-4 md:max-w-[85%]'; // body text runs at 85% width from tablet up
 const pColCls = 'text-[17px] lg:text-[18px] leading-relaxed mb-4'; // paragraphs inside a half-width column
