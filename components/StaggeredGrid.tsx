@@ -208,8 +208,8 @@ function Thumbnail({ project }: { project: Project }) {
           </p>
           </Link>
           <p className="text-[17px] lg:text-[18px]" style={{ lineHeight: 1.2, display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '5px' }}>
-            {/* Under the thumbnails only the year shows: whatever comes before the last comma ("Graduate capstone," and so on) is left off. The case study pages keep the full text. */}
-            {[project.tags.join(', ').split(',').pop()!.trim(), ...(project.description ? project.description.split(' \\ ') : [])].map((part, i, arr) => (
+            {/* Under the thumbnails: first the kind of project and year, as on the case study page ("Graduate capstone, 2026"), then the other tags */}
+            {[project.tags.join(', '), ...(project.description ? project.description.split(' \\ ') : [])].map((part, i, arr) => (
               <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                 <span style={{ color: 'var(--text)', fontStyle: 'normal', fontFamily: i === 0 ? 'var(--font-dm-sans)' : undefined }}>{part}</span>
                 {i < arr.length - 1 && (
