@@ -39,7 +39,7 @@ export const projects: Project[] = [
     impact: [],
   },
   {
-    slug: 'capstone',
+    slug: 'frogslayer',
     title: 'Creating reusable design guidelines for arcade kiosks',
     displayTitle: 'Frogslayer',
     subtitle: 'Creating reusable design guidelines for arcade kiosks',
@@ -57,7 +57,7 @@ export const projects: Project[] = [
     toolsLabel: 'Skills',
   },
   {
-    slug: 'project-three',
+    slug: 'loopyloop',
     title: 'Building a digital toolkit for fiber artists',
     displayTitle: 'Loopyloop',
     subtitle: 'Building a digital toolkit for fiber artists',
@@ -77,7 +77,7 @@ export const projects: Project[] = [
     toolsLabel: 'Skills',
   },
   {
-    slug: 'project-four',
+    slug: 'return-on-imagination',
     title: 'Crafting an eBook around the future of hospitality',
     displayTitle: 'Return on Imagination',
     subtitle: 'Crafting an eBook around the future of hospitality',

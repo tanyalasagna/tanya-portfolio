@@ -70,7 +70,7 @@ export default async function CaseStudyPage({ params }: Props) {
           </div>
 
           {/* LoopyLoop only: what this write-up covers. A full-width block under the four above, the same 12px gap away and styled the same */}
-          {project.slug === 'project-three' && (
+          {project.slug === 'loopyloop' && (
             <div className="mt-3" style={{ padding: '20px 18px', background: '#F0F0EE' }}>
               <div className="mb-3 flex items-center gap-2 text-[17px] lg:text-[18px]" style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>
                 <PixelNumber n="!" size={18} />
@@ -89,7 +89,7 @@ export default async function CaseStudyPage({ params }: Props) {
           )}
 
           {/* eBook only: confidentiality note, same block style as the LoopyLoop note */}
-          {project.slug === 'project-four' && (
+          {project.slug === 'return-on-imagination' && (
             <div className="mt-3" style={{ padding: '20px 18px', background: '#F0F0EE' }}>
               <div className="mb-3 flex items-center gap-2 text-[17px] lg:text-[18px]" style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>
                 <PixelNumber n="!" size={18} />
@@ -113,11 +113,11 @@ export default async function CaseStudyPage({ params }: Props) {
 
         {project.slug === 'sift' ? (
           <SiftCaseStudyContent />
-        ) : project.slug === 'capstone' ? (
+        ) : project.slug === 'frogslayer' ? (
           <FrogslayerCaseStudyContent />
-        ) : project.slug === 'project-three' ? (
+        ) : project.slug === 'loopyloop' ? (
           <LoopyloopCaseStudyContent />
-        ) : project.slug === 'project-four' ? (
+        ) : project.slug === 'return-on-imagination' ? (
           <EbookCaseStudyContent />
         ) : (
           <>
