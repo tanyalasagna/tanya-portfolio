@@ -27,7 +27,7 @@ const sparkleIcon = (
 
 const baseCls = 'text-[var(--accent)] transition-colors duration-150';
 
-// Both links are normal weight, underlined, in the site's default dark text colour.
+// All three links are normal weight, underlined, in the site's default dark text colour.
 export default function ContactLinks({ sizeCls = 'text-[18px]', stacked = false, alignStart = false }: { sizeCls?: string; stacked?: boolean; alignStart?: boolean }) {
   const [copied, setCopied] = useState(false);
 
@@ -65,6 +65,18 @@ export default function ContactLinks({ sizeCls = 'text-[18px]', stacked = false,
         data-cuelume-emphasis="subtle"
       >
         LinkedIn{externalIcon}
+      </a>
+      {!stacked && sparkleIcon}
+      <a
+        href="/Tanya_Singh_Resume.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${sizeCls} underline-offset-[4px] ${underlineCls} px-[2px] -mx-[2px] rounded-[2px] ${baseCls}`}
+        style={style}
+        data-cuelume-tap=""
+        data-cuelume-emphasis="subtle"
+      >
+        View CV{externalIcon}
       </a>
     </span>
   );

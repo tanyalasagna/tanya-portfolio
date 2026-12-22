@@ -27,7 +27,7 @@ export default function MobileBio() {
           fontWeight: 400,
           paddingLeft: '2px',
         }}>
-          Connect
+          Connect:
         </span>
         <ContactLinks sizeCls="text-[17px]" stacked alignStart />
       </div>

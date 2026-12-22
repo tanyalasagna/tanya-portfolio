@@ -4,12 +4,13 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
 // "Connect" on desktop, laid out like the Navigation list: a dotted line runs down the left with a dotted hook
-// out to each link (Copy email and LinkedIn). Hovering a link turns its hook, and the line down to it, solid.
+// out to each link (Copy email, LinkedIn and View CV). Hovering a link turns its hook, and the line down to it, solid.
 
 const CORNER = 6;
 const DASH = 'repeating-linear-gradient(to top, transparent 0 2px, currentColor 2px 4px)';
 const SOLID = 'linear-gradient(currentColor, currentColor)';
 const EMAIL = 'tanyabsingh25@gmail.com';
+const CV = '/Tanya_Singh_Resume.pdf'; // public/Tanya_Singh_Resume.pdf, the same file the CV page shows
 
 function Hook({ y, solid }: { y: number; solid: boolean }) {
   return (
@@ -122,6 +123,20 @@ export default function SayHiHooks() {
             {...hoverHandlers(1)}
           >
             LinkedIn
+            <ArrowUpRight size={12} strokeWidth={1.75} aria-hidden style={{ display: 'inline', verticalAlign: 'middle', position: 'relative', top: '-1px', marginLeft: '2px' }} />
+          </a>
+        </div>
+        <div ref={el => { itemRefs.current[2] = el; }} style={rowStyle}>
+          <a
+            href={CV}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cuelume-tap=""
+            data-cuelume-emphasis="subtle"
+            style={itemStyle(2)}
+            {...hoverHandlers(2)}
+          >
+            View CV
             <ArrowUpRight size={12} strokeWidth={1.75} aria-hidden style={{ display: 'inline', verticalAlign: 'middle', position: 'relative', top: '-1px', marginLeft: '2px' }} />
           </a>
         </div>

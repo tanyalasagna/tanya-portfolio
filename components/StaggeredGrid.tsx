@@ -8,7 +8,7 @@ import type { Project } from '@/data/projects';
 import { clearCoverTransition, getCoverTransition, landCoverTransition, startCoverTransition } from './CoverTransition';
 import type { FrostState } from './CoverTransition';
 
-// The site's pixel sparkle between the tags: 20px like the one between "Copy email" and "LinkedIn", in the same dark colour as that one
+// The site's pixel sparkle between the tags: 20px, in the dark text colour
 function Sparkle() {
   return (
     <span
@@ -190,29 +190,36 @@ function Thumbnail({ project }: { project: Project }) {
           <div style={{ position: 'absolute', inset: 0, boxShadow: 'inset 0 0 0 0.5px #F0F0EE', pointerEvents: 'none' }} />
         </div>
       </Link>
-        {/* Only the thumbnail and the title are links; the kind of project and year beside it is plain text with the default pointer */}
+        {/* Only the thumbnail and the title are links; the kind of project and year under it is plain text with the default pointer */}
         <div style={{ paddingTop: '10px', display: 'flex', flexDirection: 'column', gap: '2px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', columnGap: '5px' }}>
-            <Link
-              href={`/work/${project.slug}`}
-              style={{ display: 'inline-block', textDecoration: 'none' }}
-              onClick={e => { beginTransition(e); play('open', { theme: 'bubble', emphasis: 'subtle' }); }}
-              onMouseEnter={() => setTitleHovered(true)}
-              onMouseLeave={() => setTitleHovered(false)}
-            >
-              <p className="text-[17px]" style={{ color: hovered || titleHovered ? 'var(--text-muted)' : 'var(--text)', fontFamily: 'var(--font-dm-sans), sans-serif', fontWeight: 700, lineHeight: 1.25, opacity: hovered || titleHovered ? 0.85 : 1, transition: 'color 400ms ease, opacity 400ms ease' }}>
-                {project.mobileTitle ? (
-                  <>
-                    <span className="lg:hidden">{project.mobileTitle}</span>
-                    <span className="hidden lg:inline">{project.title}</span>
-                  </>
-                ) : project.title}
-              </p>
-            </Link>
-            {/* After the title: the sparkle, then the kind of project and year as on the case study page ("Graduate capstone, 2026"), in the lighter grey */}
-            <Sparkle />
-            <span className="text-[17px]" style={{ color: 'var(--text-muted)', fontFamily: 'var(--font-dm-sans), sans-serif', lineHeight: 1.25 }}>{project.tags.join(', ')}</span>
-          </div>
+          <Link
+            href={`/work/${project.slug}`}
+            style={{ display: 'inline-block', alignSelf: 'flex-start', textDecoration: 'none' }}
+            onClick={e => { beginTransition(e); play('open', { theme: 'bubble', emphasis: 'subtle' }); }}
+            onMouseEnter={() => setTitleHovered(true)}
+            onMouseLeave={() => setTitleHovered(false)}
+          >
+            <p className="text-[18px]" style={{ color: hovered || titleHovered ? 'var(--text-muted)' : 'var(--text)', fontFamily: 'var(--font-dm-sans), sans-serif', fontWeight: 700, lineHeight: 1.25, opacity: hovered || titleHovered ? 0.85 : 1, transition: 'color 400ms ease, opacity 400ms ease' }}>
+              {project.mobileTitle ? (
+                <>
+                  <span className="lg:hidden">{project.mobileTitle}</span>
+                  <span className="hidden lg:inline">{project.title}</span>
+                </>
+              ) : project.title}
+            </p>
+          </Link>
+          {/* Under the title, with the original 2px gap, the tags in one line with a sparkle between each: the kind of project and year in the lighter grey, the others in dark text */}
+          <p className="text-[18px]" style={{ lineHeight: 1.3, display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '5px', fontFamily: 'var(--font-dm-sans), sans-serif', fontStyle: 'normal' }}>
+            {[
+              { text: project.tags.join(', '), color: 'var(--text-muted)' },
+              ...(project.description ? project.description.split(' \\ ').map(text => ({ text, color: 'var(--text)' })) : []),
+            ].map((part, i, arr) => (
+              <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                <span style={{ color: part.color }}>{part.text}</span>
+                {i < arr.length - 1 && <Sparkle />}
+              </span>
+            ))}
+          </p>
         </div>
       </div>
     </>

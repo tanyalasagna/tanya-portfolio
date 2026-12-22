@@ -6,7 +6,7 @@ import { useState } from 'react';
 
 const navItems = [
   { label: 'Work', href: '/' },
-  { label: 'About', href: '/about' },
+  { label: 'Info', href: '/about' },
   { label: 'Resume', href: '/resume' },
 ] as const;
 

@@ -10,10 +10,11 @@ const DASH = 'repeating-linear-gradient(to top, transparent 0 2px, currentColor 
 const SOLID = 'linear-gradient(currentColor, currentColor)';
 
 
-const navItems = [
+// "Extras" has no page yet: it is not a link, and a "Coming soon" tooltip shows on hover (or tap, or keyboard focus)
+const navItems: { label: string; href: string; matches: (p: string) => boolean; soon?: boolean }[] = [
   { label: 'Work',   href: '/',        matches: (p: string) => p === '/' || p.startsWith('/work') },
-  { label: 'About',  href: '/about',   matches: (p: string) => p.startsWith('/about') },
-  { label: 'CV', href: '/resume',  matches: (p: string) => p.startsWith('/resume') },
+  { label: 'Extras', href: '#extras',  matches: () => false, soon: true },
+  { label: 'Info',  href: '/about',   matches: (p: string) => p.startsWith('/about') },
 ];
 
 function Rail({
@@ -76,6 +77,14 @@ export default function HookSidebar({ plain = false }: { plain?: boolean }) {
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
   const [pointerInside, setPointerInside] = useState(false);
   const [focusInside, setFocusInside] = useState(false);
+  const [tipOpen, setTipOpen] = useState(false);
+  const tipTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // On a phone there is no hover, so a tap shows the tooltip for a moment
+  const tapTip = () => {
+    setTipOpen(true);
+    if (tipTimer.current) clearTimeout(tipTimer.current);
+    tipTimer.current = setTimeout(() => setTipOpen(false), 1600);
+  };
 
   const activeIndex = navItems.findIndex((item) => item.matches(pathname));
 
@@ -133,6 +142,51 @@ export default function HookSidebar({ plain = false }: { plain?: boolean }) {
 
         {navItems.map((item, index) => {
           const isActive = index === activeIndex;
+          if (item.soon) {
+            return (
+              <div
+                key={item.href}
+                ref={(el) => { itemRefs.current[index] = el; }}
+                tabIndex={0}
+                role="link"
+                aria-disabled="true"
+                onFocus={() => { setHoverIndex(index); setFocusInside(true); setTipOpen(true); }}
+                onBlur={() => { setFocusInside(false); setTipOpen(false); }}
+                onClick={tapTip}
+                className="text-[17px]"
+                style={{
+                  color: plain ? 'var(--text)' : 'var(--text-muted)',
+                  fontFamily: 'var(--font-dm-sans)',
+                  fontWeight: 400,
+                  display: 'block',
+                  paddingLeft: '30px',
+                  paddingTop: '5px',
+                  paddingBottom: '5px',
+                  pointerEvents: 'none',
+                  outline: 'none',
+                }}
+              >
+                <span
+                  onMouseEnter={() => { setHoverIndex(index); setPointerInside(true); setTipOpen(true); }}
+                  onMouseLeave={() => { setPointerInside(false); setTipOpen(false); }}
+                  style={{ display: 'inline-flex', alignItems: 'center', pointerEvents: 'auto', cursor: 'default', padding: '2px 0', margin: '-2px 0', position: 'relative' }}
+                >
+                  <span style={{ position: 'relative' }}>{item.label}</span>
+                  <span
+                    role="tooltip"
+                    style={{
+                      position: 'absolute', left: '100%', top: '50%', marginLeft: '12px', whiteSpace: 'nowrap',
+                      background: '#F0F0EE', color: 'var(--text)', fontSize: '15px', lineHeight: 1, padding: '7px 10px',
+                      opacity: tipOpen ? 1 : 0, transform: `translateY(-50%) translateX(${tipOpen ? 0 : -4}px)`,
+                      transition: 'opacity 180ms ease, transform 180ms ease', pointerEvents: 'none', zIndex: 30,
+                    }}
+                  >
+                    Coming soon
+                  </span>
+                </span>
+              </div>
+            );
+          }
           return (
             <Link
               key={item.href}

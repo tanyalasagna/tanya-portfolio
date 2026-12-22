@@ -152,7 +152,7 @@ export default function MobileNav() {
             <div className="mb-8" style={{ borderTop: '1px dashed color-mix(in srgb, var(--ink) 22%, transparent)' }} />
 
             {/* Bottom row: two aligned columns */}
-            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
+            <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
               {/* Left column: year + colophon (the location and clock are off for now: components/LiveClock.tsx is kept to bring back) */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 {/* Row 2: year + colophon */}
@@ -188,7 +188,7 @@ export default function MobileNav() {
             <div
               ref={colophonRef}
               onClick={e => e.stopPropagation()}
-              style={{ position: 'absolute', left: '16px', bottom: '70px', width: 'fit-content', maxWidth: 'calc(100% - 32px)', background: '#F0F0EE', padding: '16px 20px', zIndex: 20, opacity: 0, pointerEvents: 'none' }}
+              style={{ position: 'absolute', left: '16px', bottom: '78px', width: 'fit-content', maxWidth: 'calc(100% - 32px)', background: '#F0F0EE', padding: '16px 20px', zIndex: 20, opacity: 0, pointerEvents: 'none' }}
             >
               <div style={{ position: 'relative', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                 <span className="text-[16px] sm:text-[17px] lg:text-[17px]" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)', fontStyle: 'italic', fontWeight: 400 }}>Colophon</span>
