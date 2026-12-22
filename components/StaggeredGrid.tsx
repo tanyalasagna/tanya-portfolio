@@ -8,15 +8,17 @@ import type { Project } from '@/data/projects';
 import { clearCoverTransition, getCoverTransition, landCoverTransition, startCoverTransition } from './CoverTransition';
 import type { FrostState } from './CoverTransition';
 
-// Letters set in Dreamer TM's first stylistic set, as in the name wordmark (the letter shapes stay the same on hover)
-function WordmarkText({ text }: { text: string }) {
+// The site's pixel sparkle between the tags: 20px like the one between "Copy email" and "LinkedIn", in the same dark colour as that one
+function Sparkle() {
   return (
-    <>
-      {[...text].map((ch, i) => (
-        // Dreamer's hyphen and comma look off, so they borrow Alegreya's, as in the headlines
-        <span key={i} style={ch === '-' || ch === ',' ? { fontFamily: 'var(--font-dm-sans)', fontWeight: 700, letterSpacing: 0 } : { fontFeatureSettings: '"ss01"' }}>{ch}</span>
-      ))}
-    </>
+    <span
+      aria-hidden
+      style={{
+        display: 'inline-block', width: 20, height: 20, flexShrink: 0, backgroundColor: 'var(--text)',
+        WebkitMaskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")', maskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")',
+        WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center',
+      }}
+    />
   );
 }
 
@@ -188,44 +190,29 @@ function Thumbnail({ project }: { project: Project }) {
           <div style={{ position: 'absolute', inset: 0, boxShadow: 'inset 0 0 0 0.5px #F0F0EE', pointerEvents: 'none' }} />
         </div>
       </Link>
-        {/* Only the thumbnail and the title are links; the tags below are plain text with the default pointer */}
+        {/* Only the thumbnail and the title are links; the kind of project and year beside it is plain text with the default pointer */}
         <div style={{ paddingTop: '10px', display: 'flex', flexDirection: 'column', gap: '2px' }}>
-          <Link
-            href={`/work/${project.slug}`}
-            style={{ display: 'inline-block', alignSelf: 'flex-start', textDecoration: 'none' }}
-            onClick={e => { beginTransition(e); play('open', { theme: 'bubble', emphasis: 'subtle' }); }}
-            onMouseEnter={() => setTitleHovered(true)}
-            onMouseLeave={() => setTitleHovered(false)}
-          >
-          {/* Set like the name wordmark: Dreamer TM with every letter in ss01 */}
-          <p className="text-[23px] lg:text-[28px] leading-tight" style={{ color: hovered || titleHovered ? 'var(--text-muted)' : 'var(--text)', fontFamily: "'Dreamer TM', serif", fontWeight: 400, letterSpacing: '0.06em', lineHeight: 1.15, opacity: hovered || titleHovered ? 0.85 : 1, transition: 'color 400ms ease, opacity 400ms ease' }}>
-            {project.mobileTitle ? (
-              <>
-                <span className="lg:hidden"><WordmarkText text={project.mobileTitle} /></span>
-                <span className="hidden lg:inline"><WordmarkText text={project.title} /></span>
-              </>
-            ) : <WordmarkText text={project.title} />}
-          </p>
-          </Link>
-          <p className="text-[17px] lg:text-[18px]" style={{ lineHeight: 1.2, display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '5px' }}>
-            {/* Under the thumbnails: first the kind of project and year, as on the case study page ("Graduate capstone, 2026"), then the other tags */}
-            {[project.tags.join(', '), ...(project.description ? project.description.split(' \\ ') : [])].map((part, i, arr) => (
-              <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                <span style={{ color: 'var(--text)', fontStyle: 'normal', fontFamily: i === 0 ? 'var(--font-dm-sans)' : undefined }}>{part}</span>
-                {i < arr.length - 1 && (
-                  // The site's pixel sparkle between the tags: 20px like the one between "Copy email" and "LinkedIn", in the same dark colour as that one
-                  <span
-                    aria-hidden
-                    style={{
-                      display: 'inline-block', width: 20, height: 20, flexShrink: 0, backgroundColor: 'var(--text)',
-                      WebkitMaskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")', maskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")',
-                      WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center',
-                    }}
-                  />
-                )}
-              </span>
-            ))}
-          </p>
+          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', columnGap: '5px' }}>
+            <Link
+              href={`/work/${project.slug}`}
+              style={{ display: 'inline-block', textDecoration: 'none' }}
+              onClick={e => { beginTransition(e); play('open', { theme: 'bubble', emphasis: 'subtle' }); }}
+              onMouseEnter={() => setTitleHovered(true)}
+              onMouseLeave={() => setTitleHovered(false)}
+            >
+              <p className="text-[17px]" style={{ color: hovered || titleHovered ? 'var(--text-muted)' : 'var(--text)', fontFamily: 'var(--font-dm-sans), sans-serif', fontWeight: 700, lineHeight: 1.25, opacity: hovered || titleHovered ? 0.85 : 1, transition: 'color 400ms ease, opacity 400ms ease' }}>
+                {project.mobileTitle ? (
+                  <>
+                    <span className="lg:hidden">{project.mobileTitle}</span>
+                    <span className="hidden lg:inline">{project.title}</span>
+                  </>
+                ) : project.title}
+              </p>
+            </Link>
+            {/* After the title: the sparkle, then the kind of project and year as on the case study page ("Graduate capstone, 2026"), in the lighter grey */}
+            <Sparkle />
+            <span className="text-[17px]" style={{ color: 'var(--text-muted)', fontFamily: 'var(--font-dm-sans), sans-serif', lineHeight: 1.25 }}>{project.tags.join(', ')}</span>
+          </div>
         </div>
       </div>
     </>
@@ -323,14 +310,14 @@ export default function StaggeredGrid() {
       {/* Fills the space: 32px from the left panel, 32px between the two columns, 32px from the right edge of the page */}
       <div className="hidden xl:block pb-20" style={{ paddingLeft: '32px', paddingRight: '32px', paddingTop: '100px' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px', alignItems: 'start' }}>
-          <div ref={desktopL} style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
+          <div ref={desktopL} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             {leftCol.map((p) => (
               <div key={p.slug} style={{ opacity: 0 }}>
                 <Thumbnail project={p} />
               </div>
             ))}
           </div>
-          <div ref={desktopR} style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
+          <div ref={desktopR} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             {rightCol.map((p) => (
               <div key={p.slug} style={{ opacity: 0 }}>
                 <Thumbnail project={p} />

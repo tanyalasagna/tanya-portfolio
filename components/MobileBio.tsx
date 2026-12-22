@@ -18,7 +18,7 @@ export default function MobileBio() {
         <a href="https://www.tossthe.co.in/marketing-studio/cx-branding/" data-cuelume-tap="" data-cuelume-emphasis="subtle" target="_blank" rel="noopener noreferrer" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline px-[2px] -mx-[2px] rounded-[2px]">Toss the Coin{externalIcon}</a>,{' '}
         <span style={{ whiteSpace: 'nowrap' }}>in&#8209;house</span> teams at <a href="https://ankogcc.com/" data-cuelume-tap="" data-cuelume-emphasis="subtle" target="_blank" rel="noopener noreferrer" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline px-[2px] -mx-[2px] rounded-[2px]">Anko{externalIcon}</a>, and <Link href="/resume" data-cuelume-navigate="" data-cuelume-emphasis="subtle" className="underline decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit hover:no-underline px-[2px] -mx-[2px] rounded-[2px]">more</Link>.
       </p>
-      {/* "Say hello", then the two links one under the other */}
+      {/* "Connect", then the two links one under the other */}
       <div className="flex items-start gap-2">
         <span className="text-[17px]" style={{
           color: 'var(--text)',
@@ -27,7 +27,7 @@ export default function MobileBio() {
           fontWeight: 400,
           paddingLeft: '2px',
         }}>
-          Say hello
+          Connect
         </span>
         <ContactLinks sizeCls="text-[17px]" stacked alignStart />
       </div>

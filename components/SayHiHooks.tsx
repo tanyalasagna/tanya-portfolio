@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
-// "Say hi" on desktop, laid out like the Navigation list: a dotted line runs down the left with a dotted hook
+// "Connect" on desktop, laid out like the Navigation list: a dotted line runs down the left with a dotted hook
 // out to each link (Copy email and LinkedIn). Hovering a link turns its hook, and the line down to it, solid.
 
 const CORNER = 6;
@@ -53,9 +53,9 @@ export default function SayHiHooks() {
   const itemStyle = (i: number): React.CSSProperties => ({
     color: hover === i ? 'var(--text)' : 'var(--text-muted)',
     fontFamily: 'var(--font-dm-sans)',
-    fontWeight: 400,
-    fontSize: '18px',
-    transition: 'color 180ms ease',
+    fontWeight: hover === i ? 700 : 400,
+    fontSize: '17px',
+    transition: 'color 180ms ease, font-weight 180ms ease',
     background: 'none',
     border: 'none',
     padding: 0,
@@ -78,8 +78,8 @@ export default function SayHiHooks() {
 
   return (
     <div className="flex flex-col">
-      <span style={{ color: 'var(--text)', fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', fontWeight: 400, fontSize: '18px', paddingBottom: '8px', paddingLeft: '2px' }}>
-        Say hello
+      <span style={{ color: 'var(--text)', fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', fontWeight: 400, fontSize: '17px', letterSpacing: '0.03em', paddingBottom: '8px', paddingLeft: '2px' }}>
+        Connect
       </span>
 
       <div ref={listRef} className="relative flex flex-col">
