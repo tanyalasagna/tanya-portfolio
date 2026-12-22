@@ -147,6 +147,7 @@ export default function CaseStudyNav({ sections = defaultSections }: { sections?
         fontFamily: 'var(--font-dm-sans)',
         fontStyle: 'italic',
         fontWeight: 400,
+        letterSpacing: '0.03em',
         paddingBottom: '8px',
         paddingLeft: '2px',
       }}>

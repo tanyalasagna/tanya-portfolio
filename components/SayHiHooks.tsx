@@ -54,9 +54,9 @@ export default function SayHiHooks() {
   const itemStyle = (i: number): React.CSSProperties => ({
     color: hover === i ? 'var(--text)' : 'var(--text-muted)',
     fontFamily: 'var(--font-dm-sans)',
-    fontWeight: hover === i ? 700 : 400,
+    fontWeight: 400,
     fontSize: '17px',
-    transition: 'color 180ms ease, font-weight 180ms ease',
+    transition: 'color 180ms ease',
     background: 'none',
     border: 'none',
     padding: 0,
