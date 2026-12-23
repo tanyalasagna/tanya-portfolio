@@ -21,7 +21,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
-  return project ? { title: project.title, alternates: { canonical: `/work/${slug}` } } : {};
+  return project ? { title: project.displayTitle ?? project.title, alternates: { canonical: `/work/${slug}` } } : {};
 }
 
 export default async function CaseStudyPage({ params }: Props) {

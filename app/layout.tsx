@@ -16,11 +16,11 @@ import CaseStudyFooter from '@/components/CaseStudyFooter';
 import CoverTransitionOverlay from '@/components/CoverTransition';
 
 // The title and description for search results, the browser tab and the preview card when a link is shared. Other pages set their own title,
-// shown as "About | Tanya Singh". The preview image is a screenshot of the landing page (app/opengraph-image.jpg and app/twitter-image.jpg,
+// shown as "Info - Tanya Singh". The preview image is a screenshot of the landing page (app/opengraph-image.jpg and app/twitter-image.jpg,
 // 1200x630); replace both files to update it.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: TITLE, template: `%s | ${SITE_NAME}` },
+  title: { default: SITE_NAME, template: `%s - ${SITE_NAME}` },
   description: DESCRIPTION,
   openGraph: { type: 'website', siteName: SITE_NAME, title: TITLE, description: DESCRIPTION },
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
@@ -74,6 +74,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
               <PageTransition>{children}</PageTransition>
             </main>
+
+          {/* The black footer at the very end of every page, the whole width of the window: on desktop it slides up over the fixed left panel */}
 
         </ThemeProvider>
         {/* Vercel Web Analytics: counts visits on the deployed site (switch it on under Analytics in the Vercel project) */}

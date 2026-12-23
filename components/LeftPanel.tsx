@@ -1,13 +1,10 @@
 'use client';
 import Link from 'next/link';
 import SayHiHooks from './SayHiHooks';
-import SoundToggle from './SoundToggle';
 import HookSidebar from './HookSidebar';
 import CaseStudyNav from './CaseStudyNav';
-import { useState, useRef, useEffect } from 'react';
+import { useState } from 'react';
 import { play } from 'cuelume';
-import { gsap } from 'gsap';
-import PixelNumber from './PixelNumber';
 import { usePathname } from 'next/navigation';
 import { ArrowUpRight } from 'lucide-react';
 import { siftNavSections } from './SiftCaseStudyContent';
@@ -32,41 +29,17 @@ const wordmarkLetters: { ch: string; set: 'ss01' | 'ss02' }[] = [
   { ch: 'h', set: 'ss02' },
 ];
 
-const colophonLines = [
-  { before: 'Type set in ', links: [{ label: 'Dreamer TM', href: 'https://typemania.eu/products/dreamer-tm' }, { label: 'IBM Plex Sans', href: 'https://fonts.google.com/specimen/IBM+Plex+Sans?categoryFilters=Sans+Serif:%2FSans%2FNeo+Grotesque&preview.script=Latn&query=ibm+plex+sans' }], join: ' and ' },
-  { before: 'Sounds via ', links: [{ label: 'Cuelume', href: 'https://cuelume.dev/' }] },
-  { before: 'Hosted on ', links: [{ label: 'Vercel', href: 'https://vercel.com/' }] },
-  { before: 'Source on ', links: [{ label: 'Github', href: 'https://github.com/tanyalasagna/tanya-portfolio' }] },
-  { before: 'Coded with ', links: [{ label: 'Claude', href: 'https://claude.ai/code' }] },
-];
+
 
 export default function LeftPanel() {
   const pathname = usePathname();
   const isCaseStudy = pathname.startsWith('/work/');
   const slug = isCaseStudy ? pathname.split('/')[2] : null;
   const [nameHovered, setNameHovered] = useState(false);
-  const [colophonOpen, setColophonOpen] = useState(false);
-  const colophonRef = useRef<HTMLDivElement>(null);
-  // Spacing down the panel: 16px from the name to the bio, then 40px between the bio, the navigation and "Say hi" (measured between the text itself)
-  useEffect(() => {
-    if (!colophonRef.current) return;
-    if (colophonOpen) {
-      gsap.fromTo(colophonRef.current,
-        { opacity: 0, filter: 'blur(8px)', y: 8, pointerEvents: 'none' },
-        { opacity: 1, filter: 'blur(0px)', y: 0, duration: 0.4, ease: 'power2.out', pointerEvents: 'auto' }
-      );
-    } else {
-      gsap.to(colophonRef.current,
-        { opacity: 0, filter: 'blur(8px)', y: 8, duration: 0.2, ease: 'power2.in', pointerEvents: 'none' }
-      );
-    }
-  }, [colophonOpen]);
-
   return (
     <aside
       className="fixed left-0 top-0 h-full w-[328px] flex flex-col z-50"
       style={{ padding: '32px', paddingTop: isCaseStudy ? '40px' : '32px', background: 'var(--bg)', containerType: 'inline-size' }}
-      onClick={() => setColophonOpen(false)}
     >
       {/* Name — hidden on case study pages */}
       {!isCaseStudy && (
@@ -123,82 +96,6 @@ export default function LeftPanel() {
       <div className="flex-1" />
 
       {isCaseStudy && <CaseStudyCarousel currentSlug={slug!} />}
-
-      {!isCaseStudy && (
-        <>
-          {/* Colophon dialog — floats above bottom section, animated via GSAP */}
-          <div
-            ref={colophonRef}
-            onClick={e => e.stopPropagation()}
-            style={{ position: 'absolute', left: '20px', bottom: '68px', width: 'fit-content', background: '#F0F0EE', padding: '20px 22px', zIndex: 20, opacity: 0, pointerEvents: 'none' }}
-          >
-            <div style={{ position: 'relative', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-              <span className="text-[15px]" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)', fontStyle: 'italic', fontWeight: 400 }}>Colophon</span>
-            </div>
-            <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              {colophonLines.map((line, i) => (
-                <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-                  <span aria-hidden style={{ flex: 'none', marginTop: '-1px' }}><PixelNumber n={i + 1} size={20} /></span>
-                  <p style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontSize: '15px', fontWeight: 400, fontStyle: 'normal', color: 'var(--text-muted)', opacity: 0.8, lineHeight: 1.4 }}>
-                  {line.before}
-                  {line.links.map((lk, j) => (
-                    <span key={j}>
-                      {j > 0 && <><br />{(line.join ?? ' and ').trimStart()}</>}
-                      <a href={lk.href} target="_blank" rel="noopener noreferrer" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline px-[2px] -mx-[2px] rounded-[2px]">{lk.label}{externalIcon}</a>
-                    </span>
-                  ))}
-                </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Clock */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25px' }}>
-              <div style={{ color: 'var(--text-muted)', fontSize: '15px', fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', fontWeight: 400, display: 'flex', alignItems: 'center', gap: '5px' }}>
-                <span style={{ opacity: 0.75 }}>2026</span>
-                <span
-                  aria-hidden
-                  style={{
-                    display: 'inline-block', width: 17, height: 17, flexShrink: 0,
-                    // a touch smaller than the sparkle between the tags (17px), in a grey just a little darker than the footer text beside it
-                    backgroundColor: 'var(--text-muted)', opacity: 0.75,
-                    WebkitMaskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")',
-                    maskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")',
-                    WebkitMaskSize: 'contain', maskSize: 'contain',
-                    WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat',
-                    WebkitMaskPosition: 'center', maskPosition: 'center',
-                  }}
-                />
-                <button
-                  onClick={e => { e.stopPropagation(); play(colophonOpen ? 'close' : 'open', { theme: 'bubble', emphasis: 'subtle' }); setColophonOpen(v => !v); }}
-                  aria-expanded={colophonOpen}
-                  // The same grey as the clock line by default; on hover it turns the site's dark text colour
-                  className="underline decoration-[1.5px] decoration-current underline-offset-[4px] text-[var(--text-muted)] opacity-75 hover:text-[var(--text)] hover:opacity-100 transition-[color,opacity] duration-150 px-[2px] -mx-[2px] rounded-[2px]"
-                  style={{ border: 'none', padding: 0, cursor: 'pointer', fontFamily: 'inherit', fontSize: 'inherit', fontStyle: 'italic', fontWeight: 'inherit' }}
-                >
-                  Colophon
-                </button>
-                <span
-                  aria-hidden
-                  style={{
-                    display: 'inline-block', width: 17, height: 17, flexShrink: 0,
-                    // a touch smaller than the sparkle between the tags (17px), in a grey just a little darker than the footer text beside it
-                    backgroundColor: 'var(--text-muted)', opacity: 0.75,
-                    WebkitMaskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")',
-                    maskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")',
-                    WebkitMaskSize: 'contain', maskSize: 'contain',
-                    WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat',
-                    WebkitMaskPosition: 'center', maskPosition: 'center',
-                  }}
-                />
-                <SoundToggle />
-              </div>
-            </div>
-          </div>
-        </>
-      )}
     </aside>
   );
 }

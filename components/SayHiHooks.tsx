@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
-// "Connect" on desktop, laid out like the Navigation list: a dotted line runs down the left with a dotted hook
+// "Contact" on desktop, laid out like the Navigation list: a dotted line runs down the left with a dotted hook
 // out to each link (Copy email, LinkedIn and View CV). Hovering a link turns its hook, and the line down to it, solid.
 
 const CORNER = 6;
@@ -80,7 +80,7 @@ export default function SayHiHooks() {
   return (
     <div className="flex flex-col">
       <span style={{ color: 'var(--text)', fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', fontWeight: 400, fontSize: '15px', letterSpacing: '0.03em', paddingBottom: '8px', paddingLeft: '2px' }}>
-        Connect
+        Contact
       </span>
 
       <div ref={listRef} className="relative flex flex-col">
