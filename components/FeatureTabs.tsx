@@ -117,7 +117,7 @@ export default function FeatureTabs({ items }: { items: Feature[] }) {
               }}
             >
               <span
-                className="block text-[16px] lg:text-[18px] leading-snug"
+                className="block text-[16px] leading-snug"
                 style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', fontWeight: 400 }}
               >
                 {f.label}
@@ -154,11 +154,11 @@ export default function FeatureTabs({ items }: { items: Feature[] }) {
               style={{ transition: tr('opacity, transform') }}
             >
                   {f.lead && (
-                <p className="mb-2 text-[20px] sm:text-[22px] lg:text-[24px] leading-snug font-bold" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}>
+                <p className="mb-2 text-[20px] leading-snug font-bold" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}>
                   {f.lead}
                 </p>
               )}
-              <p className="text-[17px] lg:text-[18px] leading-relaxed" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}>
+              <p className="text-[16px] leading-relaxed" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}>
                 {f.body}
               </p>
             </div>

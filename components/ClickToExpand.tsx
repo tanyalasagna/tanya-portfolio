@@ -39,7 +39,7 @@ export default function ClickToExpand({ children, expanded, label = 'Expand', hi
       >
         {bordered ? <div style={{ border: '0.5px solid var(--text)' }}>{children}</div> : children}
         {hint && (
-          <div className="mt-2 text-right text-[16px] lg:text-[16px]" style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
+          <div className="mt-2 text-right text-[16px] lg:text-[16px]" style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', color: 'var(--text-muted)', opacity: 0.75 }}>
             {hint}
           </div>
         )}

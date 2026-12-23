@@ -13,11 +13,10 @@ import { ArrowUpRight } from 'lucide-react';
 import { siftNavSections } from './SiftCaseStudyContent';
 import { frogslayerNavSections } from './FrogslayerCaseStudyContent';
 import { loopyloopNavSections } from './LoopyloopCaseStudyContent';
-import { ebookNavSections } from './EbookCaseStudyContent';
 import CaseStudyCarousel from './CaseStudyCarousel';
 import BackToWork from './BackToWork';
 
-const externalIcon = <ArrowUpRight size={12} strokeWidth={1.75} style={{ display: 'inline', verticalAlign: 'middle', position: 'relative', top: '-1px', marginLeft: '2px' }} aria-hidden />;
+const externalIcon = <ArrowUpRight size={12} strokeWidth={1.75} style={{ display: 'inline', verticalAlign: 'middle', position: 'relative', top: '-1px', marginLeft: '2px', marginRight: '-2px' }} aria-hidden />;
 
 const wordmarkLetters: { ch: string; set: 'ss01' | 'ss02' }[] = [
   { ch: 'T', set: 'ss02' },
@@ -94,17 +93,17 @@ export default function LeftPanel() {
 
           {/* Case study section nav */}
           <div style={{ marginBottom: '32px' }}>
-            <CaseStudyNav key={slug} sections={slug === 'sift' ? siftNavSections : slug === 'frogslayer' ? frogslayerNavSections : slug === 'loopyloop' ? loopyloopNavSections : slug === 'return-on-imagination' ? ebookNavSections : undefined} />
+            <CaseStudyNav key={slug} sections={slug === 'sift' ? siftNavSections : slug === 'frogslayer' ? frogslayerNavSections : slug === 'loopyloop' ? loopyloopNavSections : undefined} />
           </div>
         </>
       ) : (
         <>
           {/* Bio */}
           <div style={{ opacity: 0.8 }}>
-          <p className="leading-normal" style={{ color: 'var(--text-muted)', fontSize: '17px', marginBottom: '36px' }}>
-            I&rsquo;m a product designer with roots in writing. I&rsquo;ve worked across research, content, and interaction design, with agency clients at{' '}
-            <a href="https://www.tossthe.co.in/marketing-studio/cx-branding/" data-cuelume-tap="" data-cuelume-emphasis="subtle" target="_blank" rel="noopener noreferrer" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline px-[2px] -mx-[2px] rounded-[2px]">Toss the Coin{externalIcon}</a>,{' '}
-            <span style={{ whiteSpace: 'nowrap' }}>in&#8209;house</span> teams at <a href="https://ankogcc.com/" data-cuelume-tap="" data-cuelume-emphasis="subtle" target="_blank" rel="noopener noreferrer" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline px-[2px] -mx-[2px] rounded-[2px]">Anko{externalIcon}</a>, and <Link href="/resume" data-cuelume-navigate="" data-cuelume-emphasis="subtle" className="underline decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit hover:no-underline px-[2px] -mx-[2px] rounded-[2px]">more</Link>.
+          <p className="leading-normal" style={{ color: 'var(--text-muted)', fontSize: '15px', marginBottom: '36px' }}>
+            I&rsquo;m a product designer with experience across research, content, and digital product design, having worked with agency clients at{' '}
+            <a href="https://www.tossthe.co.in/marketing-studio/cx-branding/" data-cuelume-tap="" data-cuelume-emphasis="subtle" target="_blank" rel="noopener noreferrer" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline px-[2px] -mx-[2px] rounded-[2px]">Toss the <span style={{ whiteSpace: 'nowrap' }}>Coin{externalIcon}</span></a>,{' '}
+            <span style={{ whiteSpace: 'nowrap' }}>in&#8209;house</span> teams at <a href="https://ankogcc.com/" data-cuelume-tap="" data-cuelume-emphasis="subtle" target="_blank" rel="noopener noreferrer" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline px-[2px] -mx-[2px] rounded-[2px]"><span style={{ whiteSpace: 'nowrap' }}>Anko{externalIcon}</span></a>, and <Link href="/resume" data-cuelume-navigate="" data-cuelume-emphasis="subtle" className="underline decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit hover:no-underline px-[2px] -mx-[2px] rounded-[2px]">more</Link>.
           </p>
           </div>
 
@@ -134,13 +133,13 @@ export default function LeftPanel() {
             style={{ position: 'absolute', left: '20px', bottom: '68px', width: 'fit-content', background: '#F0F0EE', padding: '20px 22px', zIndex: 20, opacity: 0, pointerEvents: 'none' }}
           >
             <div style={{ position: 'relative', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-              <span className="text-[17px]" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)', fontStyle: 'italic', fontWeight: 400 }}>Colophon</span>
+              <span className="text-[15px]" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)', fontStyle: 'italic', fontWeight: 400 }}>Colophon</span>
             </div>
             <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: '10px' }}>
               {colophonLines.map((line, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
                   <span aria-hidden style={{ flex: 'none', marginTop: '-1px' }}><PixelNumber n={i + 1} size={20} /></span>
-                  <p style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontSize: '17px', fontWeight: 400, fontStyle: 'normal', color: 'var(--text-muted)', opacity: 0.8, lineHeight: 1.4 }}>
+                  <p style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontSize: '15px', fontWeight: 400, fontStyle: 'normal', color: 'var(--text-muted)', opacity: 0.8, lineHeight: 1.4 }}>
                   {line.before}
                   {line.links.map((lk, j) => (
                     <span key={j}>
@@ -157,8 +156,8 @@ export default function LeftPanel() {
           {/* Clock */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25px' }}>
-              <div style={{ color: 'var(--text-muted)', fontSize: '17px', fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', fontWeight: 400, display: 'flex', alignItems: 'center', gap: '5px' }}>
-                <span style={{ opacity: 0.6 }}>2026</span>
+              <div style={{ color: 'var(--text-muted)', fontSize: '15px', fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', fontWeight: 400, display: 'flex', alignItems: 'center', gap: '5px' }}>
+                <span style={{ opacity: 0.75 }}>2026</span>
                 <span
                   aria-hidden
                   style={{
@@ -176,7 +175,7 @@ export default function LeftPanel() {
                   onClick={e => { e.stopPropagation(); play(colophonOpen ? 'close' : 'open', { theme: 'bubble', emphasis: 'subtle' }); setColophonOpen(v => !v); }}
                   aria-expanded={colophonOpen}
                   // The same grey as the clock line by default; on hover it turns the site's dark text colour
-                  className="underline decoration-[1.5px] decoration-current underline-offset-[4px] text-[var(--text-muted)] opacity-60 hover:text-[var(--text)] hover:opacity-100 transition-[color,opacity] duration-150 px-[2px] -mx-[2px] rounded-[2px]"
+                  className="underline decoration-[1.5px] decoration-current underline-offset-[4px] text-[var(--text-muted)] opacity-75 hover:text-[var(--text)] hover:opacity-100 transition-[color,opacity] duration-150 px-[2px] -mx-[2px] rounded-[2px]"
                   style={{ border: 'none', padding: 0, cursor: 'pointer', fontFamily: 'inherit', fontSize: 'inherit', fontStyle: 'italic', fontWeight: 'inherit' }}
                 >
                   Colophon

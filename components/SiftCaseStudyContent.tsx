@@ -15,7 +15,7 @@ import LazyImg from './LazyImg';
 
 const h2Cls ='text-[22px] lg:text-[28px] font-bold mb-4';
 const h3Cls = 'text-[18px] lg:text-[22px] font-semibold mb-4 leading-snug';
-const pCls = 'text-[17px] lg:text-[18px] leading-relaxed mb-4';
+const pCls = 'text-[16px] leading-relaxed mb-4';
 const h2Style = { color: 'var(--text)' };
 const h3Style = { color: 'var(--text)' };
 const pStyle = { color: 'var(--text-muted)' };
@@ -61,8 +61,8 @@ function ArrowBullet({ children, last = false }: { children: React.ReactNode; la
 // A gray box with a bold heading and its text underneath
 function GrayBlock({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="p-5 sm:p-6 text-[17px] lg:text-[18px] leading-relaxed" style={{ background: '#F0F0EE', fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}>
-      <p className="text-[16px] sm:text-[17px] lg:text-[18px] font-bold leading-snug" style={{ margin: '0 0 16px' }}>{title}</p>
+    <div className="p-5 sm:p-6 text-[16px] leading-relaxed" style={{ background: '#F0F0EE', fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}>
+      <p className="text-[16px] sm:text-[16px] font-bold leading-snug" style={{ margin: '0 0 16px' }}>{title}</p>
       {children}
     </div>
   );
@@ -82,7 +82,7 @@ export default function SiftCaseStudyContent() {
         <Reveal>
         <section id="problem" className="scroll-mt-8 mb-16">
           <h2
-            className="text-[17px] lg:text-[18px] mb-[2px]"
+            className="text-[16px] mb-[2px]"
             style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', fontWeight: 400, color: 'var(--text-muted)', opacity: 0.8 }}
           >
             Problem
@@ -91,12 +91,12 @@ export default function SiftCaseStudyContent() {
             className="text-[26px] sm:text-[29px] lg:text-[34px] mb-4"
             style={{ fontFamily: "'Dreamer TM', serif", fontFeatureSettings: '"ss01"', letterSpacing: '0.045em', lineHeight: 1.15, color: 'var(--text)' }}
           >
-            We know we buy too much.<br />Yet we keep buying.
+            We know we buy too much<span style={{ marginLeft: '0.07em' }}>.</span><br />Yet we keep buying<span style={{ marginLeft: '0.07em' }}>.</span>
           </h3>
           <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 lg:gap-6">
             <div className="lg:w-[52%] lg:flex-initial min-w-0">
               <p
-                className="text-[17px] lg:text-[18px] leading-relaxed"
+                className="text-[16px] leading-relaxed"
                 style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}
               >
                 Every year, the world produces 92 million tonnes of textile waste, and 85% of it ends up in landfills.{' '}
@@ -105,7 +105,7 @@ export default function SiftCaseStudyContent() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[16px] lg:text-[16px] underline-offset-[3px]"
-                  style={{ fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}
+                  style={{ fontStyle: 'normal', color: 'var(--text-muted)', opacity: 0.75 }}
                 >
                   (UNEP, 2024<ArrowUpRight size={13} strokeWidth={1.75} aria-hidden style={{ display: 'inline', verticalAlign: 'middle', position: 'relative', top: '-1px', marginLeft: '1px' }} />)
                 </a>
@@ -121,7 +121,7 @@ export default function SiftCaseStudyContent() {
               </div>
               <p
                 className="flex-1 min-w-0 lg:whitespace-nowrap lg:mt-2 text-[16px] lg:text-[16px]"
-                style={{ fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}
+                style={{ fontStyle: 'normal', color: 'var(--text-muted)', opacity: 0.75 }}
               >
                 The all-too-familiar loop of buying, trying &amp; discarding.
               </p>
@@ -137,7 +137,7 @@ export default function SiftCaseStudyContent() {
         <section id="solution" className="scroll-mt-8 mb-16">
           <Reveal>
           <h2
-            className="text-[17px] lg:text-[18px] mb-[2px]"
+            className="text-[16px] mb-[2px]"
             style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', fontWeight: 400, color: 'var(--text-muted)', opacity: 0.8 }}
           >
             Solution
@@ -148,7 +148,7 @@ export default function SiftCaseStudyContent() {
           >
             A deck of reflection cards<span style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 700, letterSpacing: 0 }}>,</span> right at checkout.
           </h3>
-          <p className="text-[17px] lg:text-[18px] leading-relaxed mb-4" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}>
+          <p className="text-[16px] leading-relaxed mb-4" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}>
             Sift is a Chrome extension that fans out a deck of reflection cards at checkout. It gives shoppers a moment to reconnect with their intentions, without judging what they decide next.
           </p>
           </Reveal>
@@ -175,7 +175,7 @@ export default function SiftCaseStudyContent() {
         <Reveal>
         <section id="process" className="scroll-mt-8 mb-16">
           <h2
-            className="text-[17px] lg:text-[18px] mb-[2px]"
+            className="text-[16px] mb-[2px]"
             style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', fontWeight: 400, color: 'var(--text-muted)', opacity: 0.8 }}
           >
             Process
@@ -197,7 +197,7 @@ export default function SiftCaseStudyContent() {
             '/images/sift/process-notes-2.webp',
           ]} />
           <div className="lg:flex lg:items-start lg:gap-8 mt-[72px] mb-6">
-            <p className="quote-line mb-4 lg:mb-0 lg:w-[288px] lg:flex-none pl-4 text-[20px] sm:text-[22px] lg:text-[24px] leading-snug font-bold" style={{ ...pDark }}>Four findings shaped how I<br className="hidden lg:block" /> approached Sift:</p>
+            <p className="quote-line mb-4 lg:mb-0 lg:w-[288px] lg:flex-none pl-4 text-[20px] leading-snug font-bold" style={{ ...pDark }}>Four findings shaped how I<br className="hidden lg:block" /> approached Sift:</p>
             <FindingAccordion
               className="lg:flex-1 lg:min-w-0"
               items={[
@@ -209,7 +209,7 @@ export default function SiftCaseStudyContent() {
             />
           </div>
 
-          <p className="quote-line mb-4 mt-[72px] pl-4 text-[19px] sm:text-[20px] lg:text-[22px] font-bold" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}>Who is Sift for?</p>
+          <p className="quote-line mb-4 mt-[72px] pl-4 text-[20px] font-bold" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}>Who is Sift for?</p>
           <div className="lg:w-[88%] xl:w-[75%] lg:ml-auto">
             <Persona />
           </div>
@@ -219,12 +219,12 @@ export default function SiftCaseStudyContent() {
               Source order (heading, table, takeaway) is also the phone order. */}
           <div className="mt-[72px] lg:grid lg:grid-cols-[288px_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-8">
             <div className="quote-line mb-4 lg:mb-0 pl-4 lg:col-start-1 lg:row-start-1">
-              <p className="text-[19px] sm:text-[20px] lg:text-[22px] font-bold" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}>Why current tools aren&rsquo;t enough:</p>
+              <p className="text-[20px] font-bold" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}>Why current tools aren&rsquo;t enough:</p>
             </div>
             <div className="lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:min-w-0">
               <ToolsComparison />
             </div>
-            <div className="mt-6 lg:mt-6 lg:col-start-1 lg:row-start-2 lg:self-end text-[17px] lg:text-[18px] leading-relaxed" style={pDark}>
+            <div className="mt-6 lg:mt-6 lg:col-start-1 lg:row-start-2 lg:self-end text-[16px] leading-relaxed" style={pDark}>
               <p style={{ margin: 0, fontWeight: 700 }}>These tools helped me identify two priorities:</p>
               <div className="mt-2 flex items-start gap-3">
                 <PixelNumber n={1} />
@@ -246,7 +246,7 @@ export default function SiftCaseStudyContent() {
         <Reveal>
         <section id="testing" className="scroll-mt-8 mb-16">
           <h2
-            className="text-[17px] lg:text-[18px] mb-[2px]"
+            className="text-[16px] mb-[2px]"
             style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', fontWeight: 400, color: 'var(--text-muted)', opacity: 0.8 }}
           >
             Testing
@@ -270,7 +270,7 @@ export default function SiftCaseStudyContent() {
           <div className="mt-8 flex flex-col gap-3 lg:grid lg:grid-cols-2">
             <GrayBlock title="What I learned">
               <ArrowBullet>Of the 22 participants who responded, 10 proceeded with their purchase and 12 chose not to. All 22 reported making more intentional decisions and said they&rsquo;d reflect more on future purchases.</ArrowBullet>
-              <p className="text-[16px] lg:text-[16px]" style={{ margin: 0, fontStyle: 'italic' }}>These were self-reported outcomes, not a measured reduction in impulsive buying.</p>
+              <p className="text-[16px] lg:text-[16px]" style={{ margin: 0 }}>These were self-reported outcomes, not a measured reduction in impulsive buying.</p>
             </GrayBlock>
             <GrayBlock title="How it shaped Sift">
               <ArrowBullet>The findings reinforced something important: a meaningful pause didn&rsquo;t have to end in an abandoned purchase.</ArrowBullet>
@@ -304,8 +304,8 @@ export default function SiftCaseStudyContent() {
               { title: 'What changed', body: 'I added a laid-out view that spreads the cards flat, allowing shoppers to see their reflections together without flipping back and forth.' },
             ].map(b => (
               <div key={b.title} className="p-5 sm:p-6" style={{ background: '#F0F0EE', fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}>
-                <p className="mb-4 text-[16px] sm:text-[17px] lg:text-[18px] font-bold leading-snug" style={{ margin: 0, marginBottom: 16 }}>{b.title}</p>
-                <p className="text-[17px] lg:text-[18px] leading-relaxed" style={{ margin: 0 }}>{b.body}</p>
+                <p className="mb-4 text-[16px] sm:text-[16px] font-bold leading-snug" style={{ margin: 0, marginBottom: 16 }}>{b.title}</p>
+                <p className="text-[16px] leading-relaxed" style={{ margin: 0 }}>{b.body}</p>
               </div>
             ))}
           </div>
@@ -319,7 +319,7 @@ export default function SiftCaseStudyContent() {
         <Reveal>
         <section id="design-details" className="scroll-mt-8 mb-16">
           <h2
-            className="text-[17px] lg:text-[18px] mb-[2px]"
+            className="text-[16px] mb-[2px]"
             style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', fontWeight: 400, color: 'var(--text-muted)', opacity: 0.8 }}
           >
             Building with AI
@@ -333,7 +333,7 @@ export default function SiftCaseStudyContent() {
 
           {/* The first paragraph and the Figma design-system image side by side on desktop (stacked on phones and tablets) */}
           <div className="lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-8 lg:items-start mb-4">
-            <p className="text-[17px] lg:text-[18px] leading-relaxed mb-4 lg:mb-0" style={pDark}>
+            <p className="text-[16px] leading-relaxed mb-4 lg:mb-0" style={pDark}>
               I began in Figma, building a reusable design system with components for cards, tooltips, modals, and interaction states. I also considered accessibility guidelines for contrast and keyboard navigation.
             </p>
             <ClickToExpand label="Expand the Sift design system" bordered hint="(Click to expand)" expanded={<>{/* eslint-disable-next-line @next/next/no-img-element */}
@@ -344,7 +344,7 @@ export default function SiftCaseStudyContent() {
           </div>
           {/* The second paragraph and the workflow diagram side by side on desktop, in the same columns as the row above */}
           <div className="lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-8 lg:items-start mb-6">
-            <p className="text-[17px] lg:text-[18px] leading-relaxed mb-4 lg:mb-0" style={pDark}>
+            <p className="text-[16px] leading-relaxed mb-4 lg:mb-0" style={pDark}>
               Using Figma MCP and Claude Code, I translated the designs into a working Chrome extension.
             </p>
             <ClickToExpand label="Expand the workflow diagram" bordered hint="(Click to expand)"><WorkflowDiagram /></ClickToExpand>
@@ -353,7 +353,7 @@ export default function SiftCaseStudyContent() {
           {/* The third paragraph and the three motion studies side by side on desktop, in the same columns as the rows above.
               Phones and tablets stack everything. */}
           <div className="lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-8 lg:items-start">
-            <p className="text-[17px] lg:text-[18px] leading-relaxed mb-6 lg:mb-0" style={pDark}>
+            <p className="text-[16px] leading-relaxed mb-6 lg:mb-0" style={pDark}>
               The process became a continuous loop of designing, building, reviewing, and refining. Seeing interactions in the browser helped me catch awkward transitions, adjust timing, and refine details that were difficult to evaluate in static designs.
             </p>
             {/* One gray box: two columns. Left: the first tall video with the wide one under it (same width as the first). Right: the second tall video, in a column 0.954x as wide so it comes out exactly as tall as the first (their heights differ by that ratio). */}
@@ -380,7 +380,7 @@ export default function SiftCaseStudyContent() {
         <Reveal>
         <section id="impact" className="scroll-mt-8 mb-16">
           <h2
-            className="text-[17px] lg:text-[18px] mb-[2px]"
+            className="text-[16px] mb-[2px]"
             style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', fontWeight: 400, color: 'var(--text-muted)', opacity: 0.8 }}
           >
             Potential Impact
@@ -413,7 +413,7 @@ export default function SiftCaseStudyContent() {
         <Reveal>
         <section id="reflection" className="scroll-mt-8 mb-16">
           <h2
-            className="text-[17px] lg:text-[18px] mb-[2px]"
+            className="text-[16px] mb-[2px]"
             style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', fontWeight: 400, color: 'var(--text-muted)', opacity: 0.8 }}
           >
             Reflection
@@ -439,7 +439,7 @@ export default function SiftCaseStudyContent() {
             </div>
             <figure className="m-0 w-[64%] sm:w-[46%] lg:w-[36%] lg:flex-none min-w-0 lg:relative lg:self-end">
               <LazyImg src="/images/sift/final-jury.webp" alt="Tanya presenting at her final jury, standing in front of a slide about textile waste" style={{ display: 'block', width: '100%', height: 'auto' }} />
-              <figcaption className="mt-2 lg:absolute lg:left-0 lg:top-full lg:w-full text-[16px] lg:text-[16px]" style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
+              <figcaption className="mt-2 lg:absolute lg:left-0 lg:top-full lg:w-full text-[16px] lg:text-[16px]" style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', color: 'var(--text-muted)', opacity: 0.75 }}>
                 me @ my final jury :)
               </figcaption>
             </figure>

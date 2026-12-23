@@ -10,7 +10,7 @@ const linkStyle = { color: 'var(--text)', fontFamily: 'var(--font-dm-sans)' };
 export default function CvActions() {
   return (
     <div className="mx-auto min-[100rem]:ml-0 flex max-w-[816px] flex-wrap items-center justify-between gap-x-6 gap-y-2">
-      <span className="text-[16px] lg:text-[18px]" style={{ ...linkStyle, color: 'var(--text-muted)', opacity: 0.6 }}>Last updated: {RESUME_UPDATED}</span>
+      <span className="text-[16px] lg:text-[18px]" style={{ ...linkStyle, color: 'var(--text-muted)', opacity: 0.75 }}>Last updated: {RESUME_UPDATED}</span>
       <div className="ml-auto flex flex-wrap items-center gap-x-6 gap-y-2">
       <a href={RESUME_PDF} target="_blank" rel="noopener noreferrer" className={linkCls} style={linkStyle} data-cuelume-tap="" data-cuelume-emphasis="subtle">
         Open PDF

@@ -55,7 +55,7 @@ export default function SayHiHooks() {
     color: hover === i ? 'var(--text)' : 'var(--text-muted)',
     fontFamily: 'var(--font-dm-sans)',
     fontWeight: 400,
-    fontSize: '17px',
+    fontSize: '15px',
     transition: 'color 180ms ease',
     background: 'none',
     border: 'none',
@@ -79,7 +79,7 @@ export default function SayHiHooks() {
 
   return (
     <div className="flex flex-col">
-      <span style={{ color: 'var(--text)', fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', fontWeight: 400, fontSize: '17px', letterSpacing: '0.03em', paddingBottom: '8px', paddingLeft: '2px' }}>
+      <span style={{ color: 'var(--text)', fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', fontWeight: 400, fontSize: '15px', letterSpacing: '0.03em', paddingBottom: '8px', paddingLeft: '2px' }}>
         Connect
       </span>
 

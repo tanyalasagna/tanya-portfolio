@@ -8,13 +8,13 @@ import type { Project } from '@/data/projects';
 import { clearCoverTransition, getCoverTransition, landCoverTransition, startCoverTransition } from './CoverTransition';
 import type { FrostState } from './CoverTransition';
 
-// The site's pixel sparkle between the tags: 20px, in the dark text colour
+// The site's pixel sparkle between the kind of project and the year: 18px, in the same lighter grey as the text beside it
 function Sparkle() {
   return (
     <span
       aria-hidden
       style={{
-        display: 'inline-block', width: 20, height: 20, flexShrink: 0, backgroundColor: 'var(--text)',
+        display: 'inline-block', width: 18, height: 18, flexShrink: 0, backgroundColor: 'var(--text-muted)',
         WebkitMaskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")', maskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")',
         WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center',
       }}
@@ -199,7 +199,7 @@ function Thumbnail({ project }: { project: Project }) {
             onMouseEnter={() => setTitleHovered(true)}
             onMouseLeave={() => setTitleHovered(false)}
           >
-            <p className="text-[18px]" style={{ color: hovered || titleHovered ? 'var(--text-muted)' : 'var(--text)', fontFamily: 'var(--font-dm-sans), sans-serif', fontWeight: 700, lineHeight: 1.25, opacity: hovered || titleHovered ? 0.85 : 1, transition: 'color 400ms ease, opacity 400ms ease' }}>
+            <p className="text-[16px]" style={{ color: hovered || titleHovered ? 'var(--text-muted)' : 'var(--text)', fontFamily: 'var(--font-dm-sans), sans-serif', fontWeight: 700, lineHeight: 1.25, opacity: hovered || titleHovered ? 0.85 : 1, transition: 'color 400ms ease, opacity 400ms ease' }}>
               {project.mobileTitle ? (
                 <>
                   <span className="lg:hidden">{project.mobileTitle}</span>
@@ -208,15 +208,12 @@ function Thumbnail({ project }: { project: Project }) {
               ) : project.title}
             </p>
           </Link>
-          {/* Under the title, with the original 2px gap, the tags in one line with a sparkle between each: the kind of project and year in the lighter grey, the others in dark text */}
-          <p className="text-[18px]" style={{ lineHeight: 1.3, display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '5px', fontFamily: 'var(--font-dm-sans), sans-serif', fontStyle: 'normal' }}>
-            {[
-              { text: project.tags.join(', '), color: 'var(--text-muted)' },
-              ...(project.description ? project.description.split(' \\ ').map(text => ({ text, color: 'var(--text)' })) : []),
-            ].map((part, i, arr) => (
+          {/* Under the title: the kind of project and year ("Graduate capstone ✦ 2026"), in the lighter grey, 15px */}
+          <p className="text-[15px]" style={{ lineHeight: 1.3, display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '5px', color: 'var(--text-muted)', fontFamily: 'var(--font-dm-sans), sans-serif', fontStyle: 'normal' }}>
+            {project.tags.join(', ').split(', ').map((part, i) => (
               <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                <span style={{ color: part.color }}>{part.text}</span>
-                {i < arr.length - 1 && <Sparkle />}
+                {i > 0 && <Sparkle />}
+                {part}
               </span>
             ))}
           </p>
@@ -302,9 +299,9 @@ export default function StaggeredGrid() {
         </div>
       </div>
 
-      {/* lg only: single column (thumbnails too small for two columns at this width), filling the space 32px from the left panel and 32px from the page edge */}
+      {/* lg only: single column (thumbnails too small for two columns at this width), 32px from the left panel, no wider than 520px so the thumbnails stay about the size they are in two columns and the spare width stays as white space on the right */}
       <div className="hidden lg:block xl:hidden pb-20" style={{ paddingLeft: '32px', paddingRight: '32px', paddingTop: '100px' }}>
-        <div ref={desktopSingle} style={{ display: 'flex', flexDirection: 'column', gap: '64px' }}>
+        <div ref={desktopSingle} style={{ display: 'flex', flexDirection: 'column', gap: '64px', maxWidth: '520px' }}>
           {projects.map((p) => (
             <div key={p.slug} style={{ opacity: 0 }}>
               <Thumbnail project={p} />

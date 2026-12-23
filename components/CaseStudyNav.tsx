@@ -143,7 +143,7 @@ export default function CaseStudyNav({ sections = defaultSections }: { sections?
     <nav aria-label="Case study sections" className="flex flex-col">
       <span style={{
         color: 'var(--text-muted)',
-        fontSize: '17px',
+        fontSize: '15px',
         fontFamily: 'var(--font-dm-sans)',
         fontStyle: 'italic',
         fontWeight: 400,
@@ -191,11 +191,11 @@ export default function CaseStudyNav({ sections = defaultSections }: { sections?
               onBlur={() => setFocusInside(false)}
               style={{
                 color: isDark ? 'var(--text)' : 'var(--text-muted)',
-                fontSize: '17px',
+                fontSize: '15px',
                 fontFamily: 'var(--font-dm-sans)',
                 fontWeight: 400,
                 // the muted colour is nearly as dark as the text colour, so the unselected items are lightened to a visible grey
-                opacity: isDark ? 1 : 0.5,
+                opacity: isDark ? 1 : 0.7,
                 transition: 'color 180ms ease, opacity 180ms ease',
                 paddingLeft: '20px',
                 paddingTop: '5px',

@@ -37,7 +37,7 @@ export default function ArtifactGallery({ images, columns = 3, prompt = 'Click a
     return (
       <figure key={src} className="m-0">
         {caption && (
-          <figcaption className="mb-2 text-[16px] lg:text-[16px]" style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
+          <figcaption className="mb-2 text-[16px] lg:text-[16px]" style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', color: 'var(--text-muted)', opacity: 0.75 }}>
             {caption}
           </figcaption>
         )}
@@ -53,7 +53,7 @@ export default function ArtifactGallery({ images, columns = 3, prompt = 'Click a
           <LazyImg src={src} alt={alt} className="w-full" style={{ border }} />
         </button>
         {captionHint && (
-          <div className="mt-2 text-right text-[16px] lg:text-[16px]" style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.6 }}>
+          <div className="mt-2 text-right text-[16px] lg:text-[16px]" style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', color: 'var(--text-muted)', opacity: 0.75 }}>
             {captionHint}
           </div>
         )}

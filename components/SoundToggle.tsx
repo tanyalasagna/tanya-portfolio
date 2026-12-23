@@ -18,7 +18,7 @@ export default function SoundToggle() {
       onClick={e => { e.stopPropagation(); toggle(); }}
       aria-label={on ? 'Mute sounds' : 'Unmute sounds'}
       title={on ? 'Mute sounds' : 'Unmute sounds'}
-      className="text-[var(--text-muted)] opacity-60 hover:text-[var(--text)] hover:opacity-100 transition-[color,opacity] duration-150"
+      className="text-[var(--text-muted)] opacity-75 hover:text-[var(--text)] hover:opacity-100 transition-[color,opacity] duration-150"
       style={{ cursor: 'pointer', background: 'none', border: 'none', padding: 0, display: 'flex', alignItems: 'center' }}
     >
       {on ? <Volume2 size={18} strokeWidth={1.5} aria-hidden /> : <VolumeX size={18} strokeWidth={1.5} aria-hidden />}

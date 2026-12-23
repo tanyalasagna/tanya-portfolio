@@ -21,7 +21,7 @@ type Which = 'crochet' | 'film' | null;
 
 const underline = 'underline decoration-dotted decoration-[1.5px] decoration-current underline-offset-[4px] cursor-pointer';
 const captionCls = 'mt-3 text-[16px] min-[1280px]:text-center'; // centred under the pictures when they float over the story
-const captionStyle = { color: 'var(--text-muted)', fontStyle: 'italic', opacity: 0.8, lineHeight: 1.35 } as const;
+const captionStyle = { color: 'var(--text-muted)', fontStyle: 'normal', opacity: 0.8, lineHeight: 1.35 } as const;
 
 // The last line of the About text. "crocheting gifts for friends" and "capturing places I <3 on film" are underlined; hovering (or tapping, on a phone) one of them
 // shows its pictures in the space beside the text: the crochet pieces close together like a small pile of prints, or the film photos taking turns.
@@ -101,7 +101,7 @@ export default function AboutHoverLine() {
 
   return (
     <div ref={wrapRef} className="relative mb-4">
-      <p className="text-[17px] lg:text-[18px] leading-relaxed" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)', margin: 0 }}>
+      <p className="text-[16px] leading-relaxed" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)', margin: 0 }}>
         Outside of design, you&rsquo;ll find me{' '}
         <a
           href={INSTAGRAM} target="_blank" rel="noopener noreferrer"

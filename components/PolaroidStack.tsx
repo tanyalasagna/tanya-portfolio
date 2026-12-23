@@ -117,8 +117,8 @@ export default function PolaroidStack({ photos }: { photos: Photo[] }) {
               }}
             >
               <span aria-hidden className="flex-none" style={{ marginTop: '-1px' }}><PixelNumber n={p.number ?? i + 1} size={20} /></span>
-              {/* The site's black, italic. Only the text is italic; the icons are line drawings and stay upright. */}
-              <span className="text-left" style={{ color: 'var(--text)', fontStyle: 'italic' }}>{p.caption}</span>
+              {/* The site's black, upright. */}
+              <span className="text-left" style={{ color: 'var(--text)', fontStyle: 'normal' }}>{p.caption}</span>
             </div>
           </div>
         );

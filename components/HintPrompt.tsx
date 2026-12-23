@@ -1,9 +1,9 @@
-// A centred italic call-to-action line, set in parentheses like the other "(Click to expand)" hints
+// A centred call-to-action line, set in parentheses like the other "(Click to expand)" hints
 export default function HintPrompt({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
     <p
-      className={`text-center text-[16px] lg:text-[18px] leading-relaxed ${className}`}
-      style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', color: 'var(--text)' }}
+      className={`text-center text-[16px] leading-relaxed ${className}`}
+      style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', color: 'var(--text)' }}
     >
       ({children})
     </p>

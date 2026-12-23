@@ -25,6 +25,7 @@ export const circleRuns = CIRCLE.flatMap((row, y) => {
 // Symbols drawn cell by cell on the same 9x9 grid as the circle, instead of set in type
 const GLYPHS: Record<string, [number, number][]> = {
   '!': [[4, 2], [4, 3], [4, 4], [4, 6]],
+  '-': [[3, 4], [4, 4], [5, 4]],
 };
 
 export default function PixelNumber({ n, size = 27, color = '#F0F0EE', fill = '#383636' }: { n: number | string; size?: number; color?: string; fill?: string }) {

@@ -24,13 +24,15 @@ function Period({ from, to }: { from: [number, number]; to?: [number, number] })
 }
 
 // The same type as the page's "A little about me" heading
-const headlineCls = 'text-[26px] sm:text-[30px] lg:text-[36px]';
+const headlineCls = 'text-[26px] sm:text-[29px] lg:text-[34px]';
 const headlineStyle = { fontFamily: "'Dreamer TM', serif", fontFeatureSettings: '"ss01"', letterSpacing: '0.07em', lineHeight: 1.15, color: 'var(--text)' };
 
-const textCls = 'text-[16px] lg:text-[17px] leading-relaxed';
+const textCls = 'text-[16px] leading-relaxed';
 const font = { fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' };
 // The roles and dates: italic, in the same grey as the bio in the left panel (the muted colour at 80%)
 const soft = { fontStyle: 'italic', fontWeight: 350, color: 'var(--text-muted)', opacity: 0.8 } as const;
+// The dates are the same grey but upright
+const softDate = { ...soft, fontStyle: 'normal' } as const;
 
 // A four-leaf clover for luck: the same shape and thin line as the Lucide icons in the photo captions above, with its leaves filled pastel green.
 const LEAVES = 'M4.02 12a2.827 2.827 0 1 1 3.81-4.17A2.827 2.827 0 1 1 12 4.02a2.827 2.827 0 1 1 4.17 3.81A2.827 2.827 0 1 1 19.98 12a2.827 2.827 0 1 1-3.81 4.17A2.827 2.827 0 1 1 12 19.98a2.827 2.827 0 1 1-4.17-3.81A1 1 0 1 1 4 12';
@@ -54,7 +56,7 @@ export default function RolesSoFar() {
 
       {/* On phones: two columns, company and title, with the dates under the title. From 640px up the dates get a third column */}
       {/* From 640px up the spare width is shared equally between the two gaps, so the three columns are evenly spaced. The type is a step smaller on phones so each title fits on one line */}
-      <ul className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 text-[16px] sm:grid-cols-[auto_auto_auto] sm:justify-between sm:gap-x-4 sm:gap-y-1.5 xl:gap-x-5 sm:text-[16px] lg:text-[17px]">
+      <ul className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 text-[16px] sm:grid-cols-[auto_auto_auto] sm:justify-between sm:gap-x-4 sm:gap-y-1.5 xl:gap-x-5">
         {ROLES.map(({ company, role, short, detail, from, to }) => (
           <li key={company} className="col-span-2 grid grid-cols-subgrid items-start sm:col-span-3 sm:items-center">
             <span className="whitespace-nowrap">{company}</span>
@@ -63,7 +65,7 @@ export default function RolesSoFar() {
               {short ? <><span className="min-[1400px]:hidden">{short}</span><span className="hidden min-[87.5rem]:inline">{role}</span></> : role}
               {detail && <> <span className="sm:inline-block">{detail}</span></>}
             </span>
-            <span className="col-start-2 sm:col-start-auto sm:text-right min-[87.5rem]:whitespace-nowrap" style={soft}>{from && <Period from={from} to={to} />}</span>
+            <span className="col-start-2 sm:col-start-auto sm:text-right min-[87.5rem]:whitespace-nowrap" style={softDate}>{from && <Period from={from} to={to} />}</span>
           </li>
         ))}
         {/* A last row in the same columns, set further apart from the roles (32px). Below 1280px the sentence fills the titles column (on phones, 80% of it). From 1280px up it is broken into three set lines, a little wider than the titles column; its zero width stops it from stretching that column. */}

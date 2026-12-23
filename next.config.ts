@@ -6,7 +6,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/work/capstone", destination: "/work/frogslayer", permanent: true },
       { source: "/work/project-three", destination: "/work/loopyloop", permanent: true },
-      { source: "/work/project-four", destination: "/work/return-on-imagination", permanent: true },
+      { source: "/work/project-four", destination: "/", permanent: true },
+      { source: "/work/return-on-imagination", destination: "/", permanent: true },
     ];
   },
 };

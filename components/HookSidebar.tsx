@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, useReducedMotion } from 'framer-motion';
+import PixelNumber from './PixelNumber';
 
 const CORNER = 6;
 const DASH = 'repeating-linear-gradient(to top, transparent 0 2px, currentColor 2px 4px)';
@@ -110,7 +111,7 @@ export default function HookSidebar({ plain = false }: { plain?: boolean }) {
 
   return (
     <nav aria-label="Navigation" className="flex flex-col">
-      <span className="text-[17px]" style={{
+      <span className="text-[15px]" style={{
         color: 'var(--text)',
         fontFamily: 'var(--font-dm-sans)',
         fontStyle: 'italic',
@@ -153,7 +154,7 @@ export default function HookSidebar({ plain = false }: { plain?: boolean }) {
                 onFocus={() => { setHoverIndex(index); setFocusInside(true); setTipOpen(true); }}
                 onBlur={() => { setFocusInside(false); setTipOpen(false); }}
                 onClick={tapTip}
-                className="text-[17px]"
+                className="text-[15px]"
                 style={{
                   color: plain ? 'var(--text)' : 'var(--text-muted)',
                   fontFamily: 'var(--font-dm-sans)',
@@ -172,16 +173,23 @@ export default function HookSidebar({ plain = false }: { plain?: boolean }) {
                   style={{ display: 'inline-flex', alignItems: 'center', pointerEvents: 'auto', cursor: 'default', padding: '2px 0', margin: '-2px 0', position: 'relative' }}
                 >
                   <span style={{ position: 'relative' }}>{item.label}</span>
+                  {/* No box: the pixel circle used for the numbered bullets, with a dash inside, then the words */}
                   <span
                     role="tooltip"
                     style={{
-                      position: 'absolute', left: '100%', top: '50%', marginLeft: '12px', whiteSpace: 'nowrap',
-                      background: '#F0F0EE', color: 'var(--text)', fontSize: '15px', lineHeight: 1, padding: '7px 10px',
-                      opacity: tipOpen ? 1 : 0, transform: `translateY(-50%) translateX(${tipOpen ? 0 : -4}px)`,
-                      transition: 'opacity 180ms ease, transform 180ms ease', pointerEvents: 'none', zIndex: 30,
+                      position: 'absolute', left: '100%', top: '50%', marginLeft: '14px', whiteSpace: 'nowrap',
+                      display: 'inline-flex', alignItems: 'center', gap: '6px',
+                      color: 'var(--text)', fontFamily: 'var(--font-dm-sans)', fontSize: '15px', fontWeight: 400, fontStyle: 'normal', lineHeight: 1,
+                      opacity: tipOpen ? 1 : 0, filter: tipOpen ? 'blur(0px)' : 'blur(6px)',
+                      transform: `translateY(calc(-50% + ${tipOpen ? 0 : 6}px))`,
+                      transition: 'opacity 300ms ease, filter 300ms ease, transform 300ms ease', pointerEvents: 'none', zIndex: 30,
                     }}
                   >
-                    Coming soon
+                    {/* The website's lighter grey, as in the bio: the muted colour at 80% */}
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--text-muted)', opacity: 0.8 }}>
+                      <PixelNumber n="-" size={14} fill="var(--text-muted)" />
+                      Coming soon
+                    </span>
                   </span>
                 </span>
               </div>
@@ -197,7 +205,7 @@ export default function HookSidebar({ plain = false }: { plain?: boolean }) {
               data-cuelume-emphasis="subtle"
               onFocus={() => { setHoverIndex(index); setFocusInside(true); }}
               onBlur={() => setFocusInside(false)}
-              className="text-[17px]"
+              className="text-[15px]"
               style={{
                 color: isActive || plain ? 'var(--text)' : 'var(--text-muted)',
                 fontFamily: 'var(--font-dm-sans)',

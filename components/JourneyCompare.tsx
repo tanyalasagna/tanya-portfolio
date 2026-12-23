@@ -19,7 +19,7 @@ function Note({ pos, reduced, noun }: { pos: number; reduced: boolean | null; no
   const fade = reduced ? 'none' : 'color 180ms ease';
   return (
     <div style={{ fontFamily: 'var(--font-dm-sans)' }}>
-      <p className="text-[16px] lg:text-[16px]" style={{ margin: 0, fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.8 }}>
+      <p className="text-[16px] lg:text-[16px]" style={{ margin: 0, fontStyle: 'normal', color: 'var(--text-muted)', opacity: 0.8 }}>
         Drag the handle left to see the <span style={{ fontWeight: 600 }}>Before</span> {noun}, or right to explore the <span style={{ fontWeight: 600 }}>After</span> {noun}.
       </p>
       <div className="mt-2 flex items-center justify-between text-[16px] lg:text-[16px]" style={{ fontWeight: 600 }}>
@@ -213,7 +213,7 @@ export default function JourneyCompare({ initial = 50, before, after, width, hei
           type="button"
           onClick={() => setOpen(true)}
           className="mt-2 block ml-auto border-0 bg-transparent p-0 text-[16px]"
-          style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.7, cursor: 'pointer' }}
+          style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', color: 'var(--text-muted)', opacity: 0.7, cursor: 'pointer' }}
         >
           (Tap to expand)
         </button>
@@ -254,7 +254,7 @@ export default function JourneyCompare({ initial = 50, before, after, width, hei
               <CompareBox pos={pos} setPos={setPos} scale={EXPANDED_SCALE} touched={touched} layers={layers} radius={radius} />
             </div>
           </div>
-          <p className="px-4 pb-4 text-center text-[16px]" style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.7 }} onClick={e => e.stopPropagation()}>
+          <p className="px-4 pb-4 text-center text-[16px]" style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', color: 'var(--text-muted)', opacity: 0.7 }} onClick={e => e.stopPropagation()}>
             Scroll sideways to see the whole {layers.noun}.
           </p>
         </div>,

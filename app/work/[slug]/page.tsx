@@ -7,9 +7,8 @@ import SiftCaseStudyContent from '@/components/SiftCaseStudyContent';
 import FrogslayerCaseStudyContent from '@/components/FrogslayerCaseStudyContent';
 import LoopyloopCaseStudyContent from '@/components/LoopyloopCaseStudyContent';
 import PixelNumber from '@/components/PixelNumber';
-import EbookCaseStudyContent from '@/components/EbookCaseStudyContent';
 import ReachOutLink from '@/components/ContactDialog';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -38,14 +37,14 @@ export default async function CaseStudyPage({ params }: Props) {
 
         {/* Title + subtitle */}
         <div>
-          <h1 className="leading-none mb-2 text-[18px] lg:text-[20px]" style={{ color: 'var(--text)', fontFamily: 'var(--font-dm-sans)', fontWeight: 500, fontStyle: 'normal' }}>
+          <h1 className="leading-none mb-2 text-[18px]" style={{ color: 'var(--text)', fontFamily: 'var(--font-dm-sans)', fontWeight: 500, fontStyle: 'normal' }}>
             {project.displayTitle ?? project.title}
             {project.tags.length > 0 && (
               <span style={{ opacity: 0.8, fontWeight: 400, fontStyle: 'normal' }}>{' '}({project.tags.join(', ')})</span>
             )}
           </h1>
           {project.subtitle && (
-            <p className="mb-6 lg:mb-8 text-[32px] lg:text-[44px]" style={{ color: 'var(--text-muted)', fontFamily: "'Dreamer TM', serif", fontFeatureSettings: '"ss01"', fontWeight: 900, letterSpacing: '0.045em', lineHeight: 1.1 }}>
+            <p className="mb-6 lg:mb-8 text-[32px] lg:text-[40px]" style={{ color: 'var(--text-muted)', fontFamily: "'Dreamer TM', serif", fontFeatureSettings: '"ss01"', fontWeight: 400, letterSpacing: '0.045em', lineHeight: 1.1 }}>
               {project.subtitle.split('-').map((part, i, arr) => (
                 <span key={i}>{part}{i < arr.length - 1 && <span style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, letterSpacing: 0 }}>-</span>}</span>
               ))}
@@ -63,8 +62,8 @@ export default async function CaseStudyPage({ params }: Props) {
               { label: project.toolsLabel ?? 'Tools', value: project.tools.join('\n') },
             ].map(({ label, value }) => (
               <div key={label} style={{ padding: '20px 18px', background: '#F0F0EE' }}>
-                <div className="mb-3 text-[17px] lg:text-[18px]" style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>{label}</div>
-                <div className="text-[17px] lg:text-[18px]" style={{ color: 'var(--text)', fontFamily: 'var(--font-dm-sans), sans-serif', lineHeight: 1.5, whiteSpace: 'pre-line' }}>{value}</div>
+                <div className="mb-3 text-[16px]" style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>{label}</div>
+                <div className="text-[16px]" style={{ color: 'var(--text)', fontFamily: 'var(--font-dm-sans), sans-serif', lineHeight: 1.5, whiteSpace: 'pre-line' }}>{value}</div>
               </div>
             ))}
           </div>
@@ -72,38 +71,16 @@ export default async function CaseStudyPage({ params }: Props) {
           {/* LoopyLoop only: what this write-up covers. A full-width block under the four above, the same 12px gap away and styled the same */}
           {project.slug === 'loopyloop' && (
             <div className="mt-3" style={{ padding: '20px 18px', background: '#F0F0EE' }}>
-              <div className="mb-3 flex items-center gap-2 text-[17px] lg:text-[18px]" style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>
+              <div className="mb-3 flex items-center gap-2 text-[16px]" style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>
                 <PixelNumber n="!" size={18} />
                 Note
               </div>
-              <div className="text-[17px] lg:text-[18px]" style={{ color: 'var(--text)', fontFamily: 'var(--font-dm-sans), sans-serif', lineHeight: 1.5 }}>
+              <div className="text-[16px]" style={{ color: 'var(--text)', fontFamily: 'var(--font-dm-sans), sans-serif', lineHeight: 1.5 }}>
                 <p style={{ margin: '0 0 12px' }}>
-                  LoopyLoop was designed as a complete marketplace where fiber artists could buy, sell, and manage their creative projects. <span style={{ fontWeight: 500 }}>This case study highlights two flagship features: the <em>Material Identifier</em> and <em>Pattern Writing Tool</em>.</span>
+                  LoopyLoop was designed as a complete marketplace where fiber artists could buy, sell, and manage their creative projects. <span style={{ fontWeight: 500 }}>This case study highlights two flagship features: the Material Identifier and Pattern Writing Tool.</span>
                 </p>
                 <p style={{ margin: 0 }}>
                   For a closer look at the rest of the platform, <ReachOutLink topic="LoopyLoop">feel free to reach out</ReachOutLink>
-                  <ArrowRight size={18} strokeWidth={1.75} aria-hidden style={{ display: 'inline', verticalAlign: 'middle', position: 'relative', top: '-1px', marginLeft: '6px' }} />
-                </p>
-              </div>
-            </div>
-          )}
-
-          {/* eBook only: confidentiality note, same block style as the LoopyLoop note */}
-          {project.slug === 'return-on-imagination' && (
-            <div className="mt-3" style={{ padding: '20px 18px', background: '#F0F0EE' }}>
-              <div className="mb-3 flex items-center gap-2 text-[17px] lg:text-[18px]" style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>
-                <PixelNumber n="!" size={18} />
-                Note
-              </div>
-              <div className="text-[17px] lg:text-[18px]" style={{ color: 'var(--text)', fontFamily: 'var(--font-dm-sans), sans-serif', lineHeight: 1.5 }}>
-                <p style={{ margin: '0 0 12px' }}>
-                  This project was completed for a client during my time at{' '}
-                  <a href="https://www.tossthe.co.in/marketing-studio/cx-branding/" target="_blank" rel="noopener noreferrer" data-cuelume-tap="" data-cuelume-emphasis="subtle" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline px-[2px] -mx-[2px] rounded-[2px]">
-                    Toss the Coin<ArrowUpRight size={14} strokeWidth={1.75} aria-hidden style={{ display: 'inline', verticalAlign: 'middle', position: 'relative', top: '-1px', marginLeft: '2px' }} />
-                  </a>, a marketing agency. Identifying details have been omitted for confidentiality.
-                </p>
-                <p style={{ margin: 0 }}>
-                  To learn more, <ReachOutLink topic="Return on Imagination">feel free to reach out</ReachOutLink>
                   <ArrowRight size={18} strokeWidth={1.75} aria-hidden style={{ display: 'inline', verticalAlign: 'middle', position: 'relative', top: '-1px', marginLeft: '6px' }} />
                 </p>
               </div>
@@ -117,8 +94,6 @@ export default async function CaseStudyPage({ params }: Props) {
           <FrogslayerCaseStudyContent />
         ) : project.slug === 'loopyloop' ? (
           <LoopyloopCaseStudyContent />
-        ) : project.slug === 'return-on-imagination' ? (
-          <EbookCaseStudyContent />
         ) : (
           <>
             {/* Research */}
