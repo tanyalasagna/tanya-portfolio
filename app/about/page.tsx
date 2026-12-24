@@ -46,7 +46,7 @@ export default function AboutPage() {
       <div>
       {/* Body text */}
       <p className={pCls} style={pStyle}>
-        Growing up, I was always tinkering with clay, fabric, and scraps, filling journals and designing little web blogs. These interests have taken different forms over the years. Here&rsquo;s the (ongoing) story:
+        Growing up, I was always tinkering with clay, fabric, and scraps, filling journals and designing little web blogs. These interests have taken different forms over the years. Here&rsquo;s the (ongoing) journey:
       </p>
       {/* The story: each step marked with the pixel sparkle */}
       <ul className="about-peek-blur mb-4 flex flex-col gap-4" style={{ listStyle: 'none', padding: 0, margin: '0 0 16px' }}>
