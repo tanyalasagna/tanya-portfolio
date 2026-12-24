@@ -7,7 +7,7 @@ import { gsap } from 'gsap';
 const FROM = { opacity: 0, filter: 'blur(6px)' };
 const TO = { opacity: 1, filter: 'blur(0px)', duration: 0.65, ease: 'power2.out' };
 
-export default function BlurInStagger({ children, stagger = 0.12, delay = 0.05 }: { children: React.ReactNode; stagger?: number; delay?: number }) {
+export default function BlurInStagger({ children, stagger = 0.12, delay = 0.05, className, itemClassNames }: { children: React.ReactNode; stagger?: number; delay?: number; className?: string; itemClassNames?: string[] }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -26,9 +26,9 @@ export default function BlurInStagger({ children, stagger = 0.12, delay = 0.05 }
   }, [stagger, delay]);
 
   return (
-    <div ref={ref}>
+    <div ref={ref} className={className}>
       {Children.toArray(children).map((child, i) => (
-        <div key={i} style={{ opacity: 0 }}>{child}</div>
+        <div key={i} className={itemClassNames?.[i]} style={{ opacity: 0 }}>{child}</div>
       ))}
     </div>
   );

@@ -49,14 +49,14 @@ function PastelClover() {
 
 export default function RolesSoFar() {
   return (
-    <section aria-labelledby="roles-heading" className={`${textCls} mt-16 md:mt-20`} style={font}>
-      <h2 id="roles-heading" className={`${headlineCls} mb-4`} style={headlineStyle}>
-        Roles so far<span style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 700 }}>,</span>
+    <section aria-labelledby="roles-heading" className={`${textCls} mt-16 md:mt-20 xl:grid xl:grid-cols-subgrid xl:col-span-2 xl:items-baseline`} style={font}>
+      <h2 id="roles-heading" className={`${headlineCls} mb-4 xl:mb-0 xl:col-start-1`} style={headlineStyle}>
+        Roles so far
       </h2>
 
       {/* On phones: two columns, company and title, with the dates under the title. From 640px up the dates get a third column */}
       {/* From 640px up the spare width is shared equally between the two gaps, so the three columns are evenly spaced. The type is a step smaller on phones so each title fits on one line */}
-      <ul className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 text-[16px] sm:grid-cols-[auto_auto_auto] sm:justify-between sm:gap-x-4 sm:gap-y-1.5 xl:gap-x-5">
+      <ul className="xl:col-start-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 text-[16px] sm:grid-cols-[auto_auto_auto] sm:justify-between sm:gap-x-4 sm:gap-y-1.5 xl:gap-x-5">
         {ROLES.map(({ company, role, short, detail, from, to }) => (
           <li key={company} className="col-span-2 grid grid-cols-subgrid items-start sm:col-span-3 sm:items-center">
             <span className="whitespace-nowrap">{company}</span>

@@ -102,7 +102,7 @@ export default function AboutHoverLine() {
   return (
     <div ref={wrapRef} className="relative mb-4">
       <p className="text-[16px] leading-relaxed" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)', margin: 0 }}>
-        Outside of design, you&rsquo;ll find me{' '}
+        Outside of design, I enjoy{' '}
         <a
           href={INSTAGRAM} target="_blank" rel="noopener noreferrer"
           // The underline goes away while the phrase is highlighted and its pictures are showing
@@ -115,7 +115,7 @@ export default function AboutHoverLine() {
           {/* With a mouse, a small diagonal arrow appears after "friends" while it is highlighted: this one is a link to another site */}
           {open === 'crochet' && !isTouch && <ArrowUpRight size={12} strokeWidth={1.75} aria-hidden style={{ display: 'inline', verticalAlign: 'middle', position: 'relative', top: '-1px', marginLeft: '3px' }} />}
         </a>{' '}
-        or{' '}
+        and{' '}
         <span
           tabIndex={0}
           // Not a link, so it keeps the ordinary arrow pointer on a mouse, so people can tell it can't be clicked

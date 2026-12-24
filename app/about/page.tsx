@@ -24,28 +24,36 @@ export const metadata: Metadata = { title: 'Info', alternates: { canonical: '/ab
 export default function AboutPage() {
   return (
     // Centred in the right panel at the case-study width. The band beside the wordmark stays empty: the content starts level with the first line of the bio (100px down: the top of its capital letters).
-    <div className="px-4 lg:px-5 xl:px-8 min-[100rem]:pl-20 lg:w-[max(75%,min(100%,760px))] lg:mx-auto min-[100rem]:mx-0 min-[100rem]:w-auto pb-32 lg:pb-20 pt-6 lg:pt-[100px]">
-      {/* From tablet up the whole page is one column centred in the middle (70% of the space). On very large screens (1600px and up) it starts 80px from the left panel, like the Work and CV pages, at a fixed 600px */}
-      <div className="md:mx-auto md:w-[76%] xl:w-[86%] min-[100rem]:mx-0 min-[100rem]:w-[680px]">
-      <BlurInStagger>
+    <div className="px-4 lg:pl-16 lg:pr-8 pb-32 lg:pb-20 pt-6 lg:pt-[100px]">
+      {/* Starts 64px from the left panel from desktop (1024px) up. From 1280px the page is a grid of two columns (the right one up to 664px) with three rows that line up: the photos on the right; "A little about me..." on the left level with "Growing up..." on the right; and "Roles so far," on the left level with the first role (Purdue University) on the right. Narrower than that it is one column. */}
+      <div className="md:mx-auto md:w-[70%] lg:mx-0 lg:w-full lg:max-w-[664px] xl:max-w-none">
+      <BlurInStagger
+        className="xl:grid xl:grid-cols-[minmax(150px,280px)_minmax(0,664px)] xl:gap-x-12 xl:items-baseline"
+        itemClassNames={['xl:col-start-2 xl:row-start-1 xl:mb-10', 'hidden xl:block xl:col-start-1 xl:row-start-2', 'xl:hidden', 'xl:col-start-2 xl:row-start-2', 'xl:col-span-2 xl:row-start-3 xl:grid xl:grid-cols-subgrid']}
+      >
       {/* Three Polaroid-style photos in a loose stack that fans out on hover */}
       <PolaroidStack photos={PHOTOS} />
 
-      {/* Headline: Dreamer TM in ss01, with the m and e of "me" switched to ss02. No hover states. */}
-      <h1 className={`${headlineCls} mt-14 md:mt-10 mb-4`} style={{ ...headlineStyle, letterSpacing: '0.07em' }}>
-        A little about <span style={{ fontFeatureSettings: '"ss02"' }}>me</span>...
+      {/* Headline: Dreamer TM in ss01, with the m and e of "me" switched to ss02. No hover states. On desktop it sits in the left column. */}
+      <h1 className={headlineCls} style={{ ...headlineStyle, letterSpacing: '0.07em', marginBottom: 0 }}>
+        A little about <span style={{ fontFeatureSettings: '"ss02"' }}>me</span>
       </h1>
+      {/* The same headline, between the photos and the text, where it sits when there is only one column */}
+      <p aria-hidden className={`${headlineCls} mt-14 md:mt-10 mb-4`} style={{ ...headlineStyle, letterSpacing: '0.07em' }}>
+        A little about <span style={{ fontFeatureSettings: '"ss02"' }}>me</span>
+      </p>
 
+      <div>
       {/* Body text */}
       <p className={pCls} style={pStyle}>
-        Growing up, I was always tinkering with clay, fabric, and scraps, filling journals and designing little web blogs. These interests have taken different forms over the years. Here&rsquo;s a snippet of my (ongoing) journey:
+        Growing up, I was always tinkering with clay, fabric, and scraps, filling journals and designing little web blogs. These interests have taken different forms over the years. Here&rsquo;s the (ongoing) story:
       </p>
       {/* The story: each step marked with the pixel sparkle */}
       <ul className="about-peek-blur mb-4 flex flex-col gap-4" style={{ listStyle: 'none', padding: 0, margin: '0 0 16px' }}>
         {[
-          <>My interests in writing, media, and storytelling led me to study Communication, English, and Psychology before becoming a content writer.</>,
+          <>My interests in media and storytelling led me to study Communication, English, and Psychology before starting my career in content.</>,
           <>Working alongside designers at a marketing agency, I loved seeing how ideas took shape through experimentation, iteration, and countless little decisions. Before long, I&rsquo;d unofficially made my way onto the design team.</>,
-          <>Writing still shapes my design process, but I wanted to explore design more deeply. So I decided to make things official, so to speak, with a master&rsquo;s in Human-Computer Interaction at Purdue.</>,
+          <>Eager to get more involved in the design process, I decided to make things official, so to speak, with a master&rsquo;s in Human-Computer Interaction at Purdue.</>,
         ].map((item, i) => (
           <li key={i} className={`${pCls.replace('mb-4', '')} flex items-start gap-2.5`} style={pStyle}>
             <span
@@ -63,6 +71,7 @@ export default function AboutPage() {
       </ul>
       {/* The last line: two of its phrases are underlined and reveal pictures beside the text on hover */}
       <AboutHoverLine />
+      </div>
       <RolesSoFar />
       </BlurInStagger>
       </div>
