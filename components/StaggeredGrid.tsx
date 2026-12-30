@@ -142,13 +142,13 @@ function Thumbnail({ project }: { project: Project }) {
               className="block print:hidden"
               onLoadedData={() => setReady(true)}
               muted loop={!project.videoPlayOnce} playsInline preload="none"
-              style={{ position: 'relative', width: '100%', height: '100%', objectFit: 'cover', transform: hovered ? 'scale(1.008)' : 'scale(1)', transition: 'transform 3000ms cubic-bezier(0.19, 1, 0.22, 1)' }}
+              style={{ position: 'relative', width: '100%', height: '100%', objectFit: 'cover', transform: hovered ? 'scale(1.04)' : 'scale(1)', transition: 'transform 3000ms cubic-bezier(0.19, 1, 0.22, 1)' }}
               onEnded={project.videoEndOnFirstFrame ? () => { if (videoRef.current) videoRef.current.currentTime = 0; } : undefined}
             />
             </>
           ) : (
             /* eslint-disable-next-line @next/next/no-img-element */
-            <img ref={imgRef} onLoad={() => setReady(true)} src={project.thumbnail} alt={project.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transform: hovered ? 'scale(1.008)' : 'scale(1)', transition: 'transform 3000ms cubic-bezier(0.19, 1, 0.22, 1)' }} />
+            <img ref={imgRef} onLoad={() => setReady(true)} src={project.thumbnail} alt={project.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transform: hovered ? 'scale(1.04)' : 'scale(1)', transition: 'transform 3000ms cubic-bezier(0.19, 1, 0.22, 1)' }} />
           )}
           {/* A shimmering gray placeholder until there is something to show; it then fades away */}
           <div aria-hidden className={`thumb-skeleton${ready ? ' thumb-skeleton-done' : ''}`} />
@@ -176,18 +176,18 @@ function Thumbnail({ project }: { project: Project }) {
             transition: 'opacity 1800ms cubic-bezier(0.19, 1, 0.22, 1)',
             pointerEvents: 'none',
           }} />
-          {/* Bottom blur overlay: switched off (no blur on hover); kept so the click-through cover reads its state */}
+          {/* Bottom blur overlay: a soft blur along the bottom edge that comes in on hover */}
           <div ref={bottomRef} style={{
             position: 'absolute', bottom: 0, left: 0, right: 0, height: '36%',
             backdropFilter: 'blur(3px)', WebkitBackdropFilter: 'blur(3px)',
             maskImage: 'linear-gradient(to top, black 0%, transparent 100%)',
             WebkitMaskImage: 'linear-gradient(to top, black 0%, transparent 100%)',
-            opacity: 0,
+            opacity: hovered ? 1 : 0,
             transition: 'opacity 1800ms cubic-bezier(0.19, 1, 0.22, 1)',
             pointerEvents: 'none',
           }} />
           {/* Hairline outline drawn on top: a 0.5px CSS border gets rounded up to 1px, an inset shadow keeps it as thin as the nav pill's */}
-          <div style={{ position: 'absolute', inset: 0, boxShadow: 'inset 0 0 0 0.5px #F0F0EE', pointerEvents: 'none' }} />
+          <div style={{ position: 'absolute', inset: 0, boxShadow: 'inset 0 0 0 0.5px #F0F0EE', transition: 'box-shadow 300ms ease', pointerEvents: 'none' }} />
         </div>
       </Link>
         {/* Only the thumbnail and the title are links; the kind of project and year under it is plain text with the default pointer */}
@@ -199,7 +199,7 @@ function Thumbnail({ project }: { project: Project }) {
             onMouseEnter={() => setTitleHovered(true)}
             onMouseLeave={() => setTitleHovered(false)}
           >
-            <p className="text-[16px]" style={{ color: hovered || titleHovered ? 'var(--text-muted)' : 'var(--text)', fontFamily: 'var(--font-dm-sans), sans-serif', fontWeight: 700, lineHeight: 1.25, opacity: hovered || titleHovered ? 0.85 : 1, transition: 'color 400ms ease, opacity 400ms ease' }}>
+            <p className="text-[16px]" style={{ color: hovered || titleHovered ? 'var(--text-muted)' : 'var(--text)', fontFamily: 'var(--font-dm-sans), sans-serif', fontWeight: 700, lineHeight: 1.25, opacity: hovered || titleHovered ? 0.6 : 1, transition: 'color 400ms ease, opacity 400ms ease' }}>
               {project.mobileTitle ? (
                 <>
                   <span className="lg:hidden">{project.mobileTitle}</span>
