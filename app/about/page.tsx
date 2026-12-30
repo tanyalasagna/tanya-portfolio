@@ -5,7 +5,7 @@ import PolaroidStack from '@/components/PolaroidStack';
 import AboutHoverLine from '@/components/AboutHoverLine';
 import RolesSoFar from '@/components/RolesSoFar';
 
-const headlineCls = 'text-[26px] sm:text-[29px] lg:text-[34px]';
+const headlineCls = 'text-[26px] sm:text-[29px] lg:text-[32px]';
 const headlineStyle = { fontFamily: "'Dreamer TM', serif", fontFeatureSettings: '"ss01"', letterSpacing: '0.045em', lineHeight: 1.15, color: 'var(--text)' };
 const pCls = 'text-[16px] leading-relaxed mb-4';
 const pStyle = { fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' };
@@ -45,7 +45,7 @@ export default function AboutPage() {
 
       <div>
       {/* Body text */}
-      <p className={pCls} style={pStyle}>
+      <p className={`${pCls} about-peek-blur`} style={pStyle}>
         Growing up, I was always tinkering with clay, fabric, and scraps, filling journals and designing little web blogs. These interests have taken different forms over the years. Here&rsquo;s the (ongoing) journey:
       </p>
       {/* The story: each step marked with the pixel sparkle */}

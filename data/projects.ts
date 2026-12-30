@@ -28,7 +28,7 @@ export const projects: Project[] = [
     subtitle: 'Designing a browser extension for more intentional shopping',
     tags: ['Graduate capstone, 2026'],
     description: 'Web extension \\ AI prototyping',
-    thumbnail: '/images/Sift-Slower.mp4',
+    thumbnail: '/images/Sift-Checkout-Pause.mp4',
     poster: '/images/thumbnails/sift.webp', // the still: shown while the video loads and if it can't load
     thumbnailAspect: '3/2',
     role: ['Product designer'],

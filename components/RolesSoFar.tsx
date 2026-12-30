@@ -24,7 +24,7 @@ function Period({ from, to }: { from: [number, number]; to?: [number, number] })
 }
 
 // The same type as the page's "A little about me" heading
-const headlineCls = 'text-[26px] sm:text-[29px] lg:text-[34px]';
+const headlineCls = 'text-[26px] sm:text-[29px] lg:text-[32px]';
 const headlineStyle = { fontFamily: "'Dreamer TM', serif", fontFeatureSettings: '"ss01"', letterSpacing: '0.07em', lineHeight: 1.15, color: 'var(--text)' };
 
 const textCls = 'text-[16px] leading-relaxed';
