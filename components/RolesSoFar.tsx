@@ -29,10 +29,13 @@ const headlineStyle = { fontFamily: "'Dreamer TM', serif", fontFeatureSettings: 
 
 const textCls = 'text-[16px] leading-relaxed';
 const font = { fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' };
-// The roles and dates: italic, in the same grey as the bio in the left panel (the muted colour at 80%)
+// The grey for the institutions and dates: in the same grey as the bio in the left panel (the muted colour at 80%)
 const soft = { fontStyle: 'italic', fontWeight: 350, color: 'var(--text-muted)', opacity: 0.8 } as const;
 // The dates are the same grey but upright
 const softDate = { ...soft, fontStyle: 'normal' } as const;
+// The institutions are in that grey too; the roles are in the darker main text colour. Both upright.
+const softName = softDate;
+const darkRole = { fontStyle: 'normal', fontWeight: 400, color: 'var(--text)' } as const;
 
 // A four-leaf clover for luck: the same shape and thin line as the Lucide icons in the photo captions above, with its leaves filled pastel green.
 const LEAVES = 'M4.02 12a2.827 2.827 0 1 1 3.81-4.17A2.827 2.827 0 1 1 12 4.02a2.827 2.827 0 1 1 4.17 3.81A2.827 2.827 0 1 1 19.98 12a2.827 2.827 0 1 1-3.81 4.17A2.827 2.827 0 1 1 12 19.98a2.827 2.827 0 1 1-4.17-3.81A1 1 0 1 1 4 12';
@@ -59,9 +62,9 @@ export default function RolesSoFar() {
       <ul className="xl:col-start-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 text-[16px] sm:grid-cols-[auto_auto_auto] sm:justify-between sm:gap-x-4 sm:gap-y-1.5 xl:gap-x-5">
         {ROLES.map(({ company, role, short, detail, from, to }) => (
           <li key={company} className="col-span-2 grid grid-cols-subgrid items-start sm:col-span-3 sm:items-center">
-            <span className="whitespace-nowrap">{company}</span>
+            <span className="whitespace-nowrap" style={softName}>{company}</span>
             {/* `short` replaces the title below 1400px. On phones the title and its detail always stay on one line */}
-            <span className="min-[360px]:whitespace-nowrap" style={soft}>
+            <span className="min-[360px]:whitespace-nowrap" style={darkRole}>
               {short ? <><span className="min-[1400px]:hidden">{short}</span><span className="hidden min-[87.5rem]:inline">{role}</span></> : role}
               {detail && <> <span className="sm:inline-block">{detail}</span></>}
             </span>
@@ -70,8 +73,8 @@ export default function RolesSoFar() {
         ))}
         {/* A last row in the same columns, set further apart from the roles (32px). Below 1280px the sentence fills the titles column (on phones, 80% of it). From 1280px up it is broken into three set lines, a little wider than the titles column; its zero width stops it from stretching that column. */}
         <li className="col-span-2 mt-5 grid grid-cols-subgrid items-start sm:col-span-3 sm:mt-[26px]">
-          <span>Currently:</span>
-          <span className="w-0 min-w-[80%] sm:min-w-full xl:min-w-0 xl:whitespace-nowrap" style={{ fontStyle: 'italic' }}>
+          <span style={{ fontStyle: 'italic' }}>Currently:</span>
+          <span className="w-0 min-w-[80%] sm:min-w-full xl:min-w-0 xl:whitespace-nowrap" style={{ fontStyle: 'normal' }}>
             Growing this portfolio with new <br className="hidden xl:inline" />
             experiments and projects, volunteering, <br className="hidden xl:inline" />
             and looking for my next{' '}
