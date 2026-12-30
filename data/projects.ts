@@ -38,10 +38,10 @@ export const projects: Project[] = [
   },
   {
     slug: 'frogslayer',
-    title: 'Prototyping and testing arcade kiosk interfaces to develop UX guidelines',
+    title: 'Prototyping and testing arcade kiosks to inform design guidelines',
     displayTitle: 'Frogslayer',
-    subtitle: 'Prototyping and testing arcade kiosk interfaces to develop UX guidelines',
-    mobileTitle: 'Prototyping and testing arcade kiosk interfaces to develop UX guidelines',
+    subtitle: 'Prototyping and testing arcade kiosks to inform design guidelines',
+    mobileTitle: 'Prototyping and testing arcade kiosks to inform design guidelines',
     tags: ['Apprenticeship, 2025'],
     description: 'Design research \\ Usability testing',
     thumbnail: '/images/thumbnails/frogslayer.webp',
