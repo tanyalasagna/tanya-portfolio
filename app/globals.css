@@ -166,7 +166,3 @@ a:focus-visible svg.lucide-arrow-up-right {
   a svg.lucide-arrow-up-right { transition: none; }
 }
 
-/* No bottom blur on the landing page */
-body:has([data-landing]) .page-bottom-blur {
-  display: none !important;
-}

@@ -52,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <LeftPanel />
           </div>
 
-          {/* A soft blur over the bottom 32px of the page (desktop), so content that runs past the edge reads as continuing; fades out upward (switched off on the landing page, see globals.css) */}
+          {/* A soft blur over the bottom 32px of the page (desktop), so content that runs past the edge reads as continuing; fades out upward */}
           <div
             aria-hidden
             className="page-bottom-blur hidden lg:block fixed bottom-0 right-0 left-[328px] h-8 z-40 pointer-events-none"
