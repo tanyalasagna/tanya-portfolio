@@ -1,8 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { X } from 'lucide-react';
-import { PixelPill } from './PixelEdge';
 import HintPrompt from './HintPrompt';
 import LazyImg from './LazyImg';
 
@@ -89,13 +87,11 @@ export default function ArtifactGallery({ images, columns = 3, prompt = 'Click a
             onClick={() => setOpen(null)}
             aria-label="Close"
             className="absolute top-4 right-4 sm:top-6 sm:right-6 inline-flex items-center gap-1.5 border-0 bg-transparent text-[16px]"
-            style={{ position: 'absolute', padding: '8px 12px', color: '#FFFFFF', fontFamily: 'var(--font-dm-sans)', cursor: 'pointer' }}
+            style={{ position: 'absolute', padding: '8px 12px', color: 'var(--text)', fontFamily: 'var(--font-dm-sans)', cursor: 'pointer' }}
             data-cuelume-close=""
             data-cuelume-emphasis="subtle"
           >
-            <PixelPill fill="#383636" stroke="#FFFFFF" strokeWidth={0.3} />
-            <span style={{ position: 'relative' }}>Close</span>
-            <X size={16} strokeWidth={1.5} aria-hidden style={{ position: 'relative' }} />
+            <span className="underline decoration-[1.5px] underline-offset-[4px]">Close</span>
           </button>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img

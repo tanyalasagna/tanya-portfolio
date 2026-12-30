@@ -337,9 +337,9 @@ export default function SiftCaseStudyContent() {
               I began in Figma, building a reusable design system with components for cards, tooltips, modals, and interaction states. I also considered accessibility guidelines for contrast and keyboard navigation.
             </p>
             <ClickToExpand label="Expand the Sift design system" bordered hint="(Click to expand)" expanded={<>{/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/sift/figma-design-system.png" alt="" style={{ display: 'block', margin: '0 auto', maxWidth: '100%', maxHeight: '85vh', width: 'auto' }} /></>}>
+                <img src="/images/sift/sift-design-system.webp" alt="" style={{ display: 'block', margin: '0 auto', maxWidth: '100%', maxHeight: '85vh', width: 'auto' }} /></>}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <LazyImg src="/images/sift/figma-design-system.png" alt="The Sift design system in Figma: tooltip, card and modal components, colour swatches and text styles" className="w-full" />
+              <LazyImg src="/images/sift/sift-design-system.webp" alt="The Sift design system: colour palette, typography, playing cards, controls and history, with spacing and corner sizes" className="w-full" />
             </ClickToExpand>
           </div>
           {/* The second paragraph and the workflow diagram side by side on desktop, in the same columns as the row above */}
@@ -356,17 +356,16 @@ export default function SiftCaseStudyContent() {
             <p className="text-[16px] leading-relaxed mb-6 lg:mb-0" style={pDark}>
               The process became a continuous loop of designing, building, reviewing, and refining. Seeing interactions in the browser helped me catch awkward transitions, adjust timing, and refine details that were difficult to evaluate in static designs.
             </p>
-            {/* One gray box: two columns. Left: the first tall video with the wide one under it (same width as the first). Right: the second tall video, in a column 0.954x as wide so it comes out exactly as tall as the first (their heights differ by that ratio). */}
+            {/* One gray box: the two tall videos side by side on top, with the wide one along the bottom, the whole width. The right column is 0.954x as wide so the two tall videos come out exactly the same height (they differ by that ratio). */}
             <div className="p-4 sm:p-5 lg:p-6" style={{ background: '#F0F0EE' }}>
               <div className="grid grid-cols-[1fr_0.954fr] gap-3 items-start">
-                <div className="flex flex-col gap-3">
-                  {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-                  <LazyVideo src="/images/sift/design-video-1.mp4" className="w-full" style={{ display: 'block' }} />
-                  {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-                  <LazyVideo src="/images/sift/design-video-2.mp4" className="w-full" style={{ display: 'block' }} />
-                </div>
                 {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-                <LazyVideo src="/images/sift/design-video-3.mp4" className="w-full" style={{ display: 'block' }} />
+                <LazyVideo src="/images/design-video-1.mp4" className="w-full" style={{ display: 'block' }} />
+                {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+                <LazyVideo src="/images/design-video-3.mp4" className="w-full" style={{ display: 'block' }} />
+                {/* The wide video runs along the bottom, the whole width of the box */}
+                {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+                <LazyVideo src="/images/design-video-2.mp4" className="w-full col-span-2" style={{ display: 'block' }} />
               </div>
             </div>
           </div>

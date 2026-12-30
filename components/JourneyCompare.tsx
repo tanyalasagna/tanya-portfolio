@@ -2,9 +2,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import JourneyMap, { MAP_H, MAP_W } from './JourneyMap';
-import { PixelPill } from './PixelEdge';
 
 const LIGHT_GREY = '#A9A7A5';
 
@@ -242,11 +241,9 @@ export default function JourneyCompare({ initial = 50, before, after, width, hei
               onClick={() => setOpen(false)}
               aria-label="Close"
               className="relative flex-none inline-flex items-center gap-1.5 border-0 bg-transparent text-[16px]"
-              style={{ padding: '8px 12px', color: '#FFFFFF', fontFamily: 'var(--font-dm-sans)', cursor: 'pointer' }}
+              style={{ padding: '8px 12px', color: 'var(--text)', fontFamily: 'var(--font-dm-sans)', cursor: 'pointer' }}
             >
-              <PixelPill fill="#383636" stroke="#FFFFFF" strokeWidth={0.3} />
-              <span style={{ position: 'relative' }}>Close</span>
-              <X size={16} strokeWidth={1.5} aria-hidden style={{ position: 'relative' }} />
+              <span className="underline decoration-[1.5px] underline-offset-[4px]">Close</span>
             </button>
           </div>
           <div ref={scrollerRef} className="flex-1 min-h-0 flex items-center" style={{ overflowX: 'auto' }}>
