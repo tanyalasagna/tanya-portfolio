@@ -1,5 +1,4 @@
 'use client';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -15,7 +14,7 @@ export default function MobileBio() {
       <p className="leading-[1.6] text-[15px]" style={{ color: 'var(--text)' }}>
         I&rsquo;m a product designer with experience across research, content, and digital product design, having worked with agency clients at{' '}
         <a href="https://www.tossthe.co.in/marketing-studio/cx-branding/" data-cuelume-tap="" data-cuelume-emphasis="subtle" target="_blank" rel="noopener noreferrer" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline px-[2px] -mx-[2px] rounded-[2px]">Toss the <span style={{ whiteSpace: 'nowrap' }}>Coin{externalIcon}</span></a>,{' '}
-        <span style={{ whiteSpace: 'nowrap' }}>in&#8209;house</span> teams at <a href="https://ankogcc.com/" data-cuelume-tap="" data-cuelume-emphasis="subtle" target="_blank" rel="noopener noreferrer" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline px-[2px] -mx-[2px] rounded-[2px]"><span style={{ whiteSpace: 'nowrap' }}>Anko{externalIcon}</span></a>, and <Link href="/resume" data-cuelume-navigate="" data-cuelume-emphasis="subtle" className="underline decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit hover:no-underline px-[2px] -mx-[2px] rounded-[2px]">more</Link>.
+        <span style={{ whiteSpace: 'nowrap' }}>in&#8209;house</span> teams at <a href="https://ankogcc.com/" data-cuelume-tap="" data-cuelume-emphasis="subtle" target="_blank" rel="noopener noreferrer" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline px-[2px] -mx-[2px] rounded-[2px]"><span style={{ whiteSpace: 'nowrap' }}>Anko{externalIcon}</span></a>, and more.
       </p>
     </div>
   );

@@ -108,6 +108,11 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+/* On phones and tablets, text with no size of its own is 15px (desktop keeps the browser's 16px) */
+@media (max-width: 1023.98px) {
+  body { font-size: 15px; }
+}
+
 * {
   transition: border-color 0.3s ease;
 }

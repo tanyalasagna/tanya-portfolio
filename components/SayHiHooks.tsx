@@ -28,7 +28,8 @@ function Hook({ y, solid }: { y: number; solid: boolean }) {
   );
 }
 
-export default function SayHiHooks() {
+// `plain` is the phone menu: every link in the dark text colour, like the Navigation list there
+export default function SayHiHooks({ plain = false }: { plain?: boolean }) {
   const listRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
   const [centers, setCenters] = useState<number[]>([]);
@@ -52,7 +53,7 @@ export default function SayHiHooks() {
   };
 
   const itemStyle = (i: number): React.CSSProperties => ({
-    color: hover === i ? 'var(--text)' : 'var(--text-muted)',
+    color: plain || hover === i ? 'var(--text)' : 'var(--text-muted)',
     fontFamily: 'var(--font-dm-sans)',
     fontWeight: 400,
     fontSize: '15px',

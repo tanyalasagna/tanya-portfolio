@@ -41,7 +41,7 @@ const rows: { label: string; cells: [string, string] }[] = [
 ];
 
 // The table keeps its desktop layout on every screen; on phones the type and padding just shrink, like a scaled-down picture of it
-const cellText = 'text-[11px] min-[420px]:text-[12px] sm:text-[16px] leading-[1.45] sm:leading-relaxed';
+const cellText = 'text-[11px] min-[420px]:text-[12px] sm:text-[15px] lg:text-[16px] leading-[1.45] sm:leading-relaxed';
 const font = { fontFamily: 'var(--font-dm-sans)' };
 
 export default function ToolsComparison() {
@@ -59,7 +59,7 @@ export default function ToolsComparison() {
                   <div style={{ maxWidth: 220 }}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={t.logo} alt={t.name} className="block w-full" style={{ borderRadius: 8 }} />
-                    <div className="mt-1 sm:mt-2 text-center text-[10px] min-[420px]:text-[11px] sm:text-[16px] leading-tight" style={{ fontStyle: 'italic', fontWeight: 400, color: 'var(--text-muted)', opacity: 0.8 }}>({t.kind})</div>
+                    <div className="mt-1 sm:mt-2 text-center text-[10px] min-[420px]:text-[11px] sm:text-[15px] lg:text-[16px] leading-tight" style={{ fontStyle: 'italic', fontWeight: 400, color: 'var(--text-muted)', opacity: 0.8 }}>({t.kind})</div>
                   </div>
                 </th>
               ))}

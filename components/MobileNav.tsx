@@ -1,15 +1,12 @@
 'use client';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { play } from 'cuelume';
 import { motion, AnimatePresence } from 'framer-motion';
-import { gsap } from 'gsap';
-import PixelNumber from './PixelNumber';
-import { ArrowUpRight, ChevronUp, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
-const externalIcon = <ArrowUpRight size={12} strokeWidth={1.75} style={{ display: 'inline', verticalAlign: 'middle', position: 'relative', top: '-1px', marginLeft: '2px' }} aria-hidden />;
-import ContactLinks from './ContactLinks';
+import SayHiHooks from './SayHiHooks';
 import HookSidebar from './HookSidebar';
 import { pixelNotchClip, PixelEdgeLine } from './PixelEdge';
 
@@ -27,20 +24,10 @@ const wordmarkLetters: { ch: string; set: 'ss01' | 'ss02' }[] = [
   { ch: 'h', set: 'ss02' },
 ];
 
-const colophonLines = [
-  { before: 'Type set in ', links: [{ label: 'Dreamer TM', href: 'https://typemania.eu/products/dreamer-tm' }, { label: 'IBM Plex Sans', href: 'https://fonts.google.com/specimen/IBM+Plex+Sans?categoryFilters=Sans+Serif:%2FSans%2FNeo+Grotesque&preview.script=Latn&query=ibm+plex+sans' }], join: ' and ' },
-  { before: 'Sounds via ', links: [{ label: 'Cuelume', href: 'https://cuelume.dev/' }] },
-  { before: 'Hosted on ', links: [{ label: 'Vercel', href: 'https://vercel.com/' }] },
-  { before: 'Source on ', links: [{ label: 'Github', href: 'https://github.com/tanyalasagna/tanya-portfolio' }] },
-  { before: 'Coded with ', links: [{ label: 'Claude', href: 'https://claude.ai/code' }] },
-];
-
 export default function MobileNav() {
   const [isOpen, setIsOpen] = useState(false);
-  const [colophonOpen, setColophonOpen] = useState(false);
   const [nameHovered, setNameHovered] = useState(false);
   const [barHidden, setBarHidden] = useState(false);
-  const colophonRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   // Close menu on route change
   useEffect(() => { setIsOpen(false); }, [pathname]);
@@ -66,20 +53,6 @@ export default function MobileNav() {
     document.body.style.overflow = isOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [isOpen]);
-
-  useEffect(() => {
-    if (!colophonRef.current) return;
-    if (colophonOpen) {
-      gsap.fromTo(colophonRef.current,
-        { opacity: 0, filter: 'blur(8px)', y: 8, pointerEvents: 'none' },
-        { opacity: 1, filter: 'blur(0px)', y: 0, duration: 0.4, ease: 'power2.out', pointerEvents: 'auto' }
-      );
-    } else {
-      gsap.to(colophonRef.current,
-        { opacity: 0, filter: 'blur(8px)', y: 8, duration: 0.2, ease: 'power2.in', pointerEvents: 'none' }
-      );
-    }
-  }, [colophonOpen]);
 
   return (
     <>
@@ -140,75 +113,13 @@ export default function MobileNav() {
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="lg:hidden fixed top-0 left-0 right-0 z-40 flex flex-col px-4 pt-20 pb-10"
             style={{ background: 'var(--bg)', height: 'fit-content', clipPath: pixelNotchClip('bottom') }}
-            onClick={() => setColophonOpen(false)}
           >
             <PixelEdgeLine edge="bottom" />
 
-            {/* Nav */}
-            <div className="mb-8" style={{ opacity: colophonOpen ? 0 : 1, transition: 'opacity 200ms ease' }}>
+            {/* Navigation and Contact side by side */}
+            <div className="grid grid-cols-2 gap-x-4 items-start">
               <HookSidebar plain />
-            </div>
-
-            <div className="mb-8" style={{ borderTop: '1px dashed color-mix(in srgb, var(--ink) 22%, transparent)' }} />
-
-            {/* Bottom row: two aligned columns */}
-            <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
-              {/* Left column: year + colophon (the location and clock are off for now: components/LiveClock.tsx is kept to bring back) */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                {/* Row 2: year + colophon */}
-                <div className="text-[16px] sm:text-[17px]" style={{ color: 'var(--text)', fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', fontWeight: 400, display: 'flex', alignItems: 'center', gap: '5px' }}>
-                  <span>2026</span>
-                  <span
-                    aria-hidden
-                    style={{
-                      display: 'inline-block', width: 16, height: 16, flexShrink: 0,
-                      backgroundColor: 'var(--text)', // the same dark as the text on either side of it
-                      WebkitMaskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")', maskImage: 'url("/images/Chunky Black Pixel Sparkle Icon (1).png")',
-                      WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center',
-                    }}
-                  />
-                  <button
-                    onClick={e => { e.stopPropagation(); play(colophonOpen ? 'close' : 'open', { theme: 'bubble', emphasis: 'subtle' }); setColophonOpen(v => !v); }}
-                    aria-expanded={colophonOpen}
-                    className="underline decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit hover:no-underline px-[2px] -mx-[2px] rounded-[2px]"
-                    style={{ border: 'none', padding: 0, cursor: 'pointer', fontFamily: 'inherit', fontSize: 'inherit', fontStyle: 'italic', fontWeight: 'inherit' }}
-                  >
-                    Colophon
-                    <ChevronUp size={15} strokeWidth={1.5} aria-hidden style={{ display: 'inline', verticalAlign: 'middle', position: 'relative', top: '-1px', marginLeft: '3px', transform: colophonOpen ? 'rotate(180deg)' : 'none', transition: 'transform 200ms ease' }} />
-                  </button>
-                </div>
-              </div>
-              {/* Right column: Copy email (row 1) + LinkedIn (row 2), right-aligned */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'flex-end' }}>
-                <ContactLinks sizeCls="text-[16px] sm:text-[17px]" stacked />
-              </div>
-            </div>
-
-            {/* Colophon dialog */}
-            <div
-              ref={colophonRef}
-              onClick={e => e.stopPropagation()}
-              style={{ position: 'absolute', left: '16px', bottom: '78px', width: 'fit-content', maxWidth: 'calc(100% - 32px)', background: '#F0F0EE', padding: '16px 20px', zIndex: 20, opacity: 0, pointerEvents: 'none' }}
-            >
-              <div style={{ position: 'relative', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                <span className="text-[16px] sm:text-[17px] lg:text-[17px]" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)', fontStyle: 'italic', fontWeight: 400 }}>Colophon</span>
-              </div>
-              <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                {colophonLines.map((line, i) => (
-                  <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-                  <span aria-hidden style={{ flex: 'none', marginTop: '0px' }}><PixelNumber n={i + 1} size={20} /></span>
-                  <p className="text-[16px] sm:text-[17px]" style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontStyle: 'normal', color: 'var(--text)', lineHeight: 1.4 }}>
-                    {line.before}
-                    {line.links.map((lk, j) => (
-                      <span key={j}>
-                        {j > 0 && <><br />{(line.join ?? ' and ').trimStart()}</>}
-                        <a href={lk.href} target="_blank" rel="noopener noreferrer" className="decoration-[1.5px] decoration-current underline-offset-[4px] text-inherit no-underline px-[2px] -mx-[2px] rounded-[2px]">{lk.label}{externalIcon}</a>
-                      </span>
-                    ))}
-                  </p>
-                </div>
-                ))}
-              </div>
+              <SayHiHooks plain />
             </div>
           </motion.div>
         )}

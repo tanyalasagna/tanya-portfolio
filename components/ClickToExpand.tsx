@@ -37,7 +37,7 @@ export default function ClickToExpand({ children, expanded, label = 'Expand', hi
       >
         {bordered ? <div style={{ border: '0.5px solid var(--text)' }}>{children}</div> : children}
         {hint && (
-          <div className="mt-2 text-right text-[16px] lg:text-[16px]" style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', color: 'var(--text-muted)', opacity: 0.75 }}>
+          <div className="mt-2 text-right text-[15px] lg:text-[16px]" style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', color: 'var(--text-muted)', opacity: 0.75 }}>
             {hint}
           </div>
         )}
@@ -63,7 +63,7 @@ export default function ClickToExpand({ children, expanded, label = 'Expand', hi
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Close"
-            className="absolute top-4 right-4 sm:top-6 sm:right-6 inline-flex items-center gap-1.5 border-0 bg-transparent text-[16px]"
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 inline-flex items-center gap-1.5 border-0 bg-transparent text-[15px] lg:text-[16px]"
             style={{ position: 'absolute', padding: '8px 12px', color: 'var(--text)', fontFamily: 'var(--font-dm-sans)', cursor: 'pointer', zIndex: 1 }}
             data-cuelume-close=""
             data-cuelume-emphasis="subtle"

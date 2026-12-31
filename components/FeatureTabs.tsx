@@ -117,7 +117,7 @@ export default function FeatureTabs({ items }: { items: Feature[] }) {
               }}
             >
               <span
-                className="block text-[16px] leading-snug"
+                className="block text-[15px] lg:text-[16px] leading-snug"
                 style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'normal', fontWeight: 400 }}
               >
                 {f.label}
@@ -158,7 +158,7 @@ export default function FeatureTabs({ items }: { items: Feature[] }) {
                   {f.lead}
                 </p>
               )}
-              <p className="text-[16px] leading-relaxed" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}>
+              <p className="text-[15px] lg:text-[16px] leading-relaxed" style={{ fontFamily: 'var(--font-dm-sans)', color: 'var(--text)' }}>
                 {f.body}
               </p>
             </div>
@@ -209,7 +209,7 @@ export default function FeatureTabs({ items }: { items: Feature[] }) {
             style={{ accentColor: '#383636', cursor: 'pointer', height: '16px' }}
           />
           <span
-            className="flex-none text-[16px] lg:text-[16px]"
+            className="flex-none text-[15px] lg:text-[16px]"
             style={{ fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', color: 'var(--text-muted)', opacity: 0.8, fontVariantNumeric: 'tabular-nums', minWidth: '5.2em', textAlign: 'right' }}
           >
             {fmt(time)} / {fmt(duration)}
